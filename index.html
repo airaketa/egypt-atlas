@@ -17,15 +17,21 @@
 <body>
   <a class="skip-link" href="#app-main">К содержанию</a>
   <header class="app-header">
-    <button class="icon-button header-back" id="back-button" type="button" aria-label="Назад" hidden>
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+    <button class="icon-button country-menu-button" id="country-menu-button" type="button" aria-label="Выбрать страну">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
     </button>
-    <a class="brand" href="#/" aria-label="Atlas — на главную">
-      <span class="brand-mark">✦</span>
-      <span><strong>ATLAS</strong><small>аудиогид</small></span>
+    <a class="brand" id="brand-link" href="#/" aria-label="Atlas — к карте страны">
+      <span class="brand-lockup" aria-hidden="true">
+        <svg class="brand-pyramids" viewBox="0 0 52 34">
+          <path d="M1 30L13 10l12 20H1z"/>
+          <path d="M15 30L32 2l17 28H15z"/>
+          <path d="M32 2l-5 28" fill="none"/>
+        </svg>
+        <strong>Atlas</strong>
+      </span>
     </a>
     <div class="header-actions">
-      <span class="network-state" id="network-state" title="Состояние сети"></span>
+      <span class="network-state" id="network-state" title="Состояние сети" hidden></span>
       <button class="icon-button" id="downloads-button" type="button" aria-label="Загрузки и настройки">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 20h14"/></svg>
       </button>
@@ -40,14 +46,18 @@
   </main>
 
   <nav class="bottom-nav" aria-label="Основная навигация">
-    <a href="#/" data-nav="explore">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 4v10l-7 4-7-4V7l7-4zm0 0v18M5 7l7 4 7-4"/></svg>
-      <span>Маршруты</span>
+    <a href="#/" data-nav="map" id="map-nav">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 6.5l5-2.5 7 3 5-2.5v13l-5 2.5-7-3-5 2.5v-13zm5-2.5v13m7-10v13"/></svg>
+      <span>Карта</span>
     </a>
-    <button type="button" data-nav="downloads" id="downloads-nav">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0l-4-4m4 4l4-4M5 20h14"/></svg>
-      <span>Офлайн</span>
-    </button>
+    <a href="#/" data-nav="list" id="list-nav">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>
+      <span>Список</span>
+    </a>
+    <a href="#/" data-nav="radio" id="radio-nav">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14v-2a8 8 0 0116 0v2M4 14h3v6H5a1 1 0 01-1-1v-5zm16 0h-3v6h2a1 1 0 001-1v-5z"/></svg>
+      <span>Радио</span>
+    </a>
   </nav>
 
   <section class="audio-dock" id="audio-dock" hidden aria-label="Аудиоплеер">
@@ -60,7 +70,7 @@
       </div>
       <div class="dock-copy">
         <strong id="dock-title">Рассказ</strong>
-        <div class="dock-progress"><span id="dock-progress"></span></div>
+        <input class="dock-progress" id="dock-progress" type="range" min="0" max="100" step="0.1" value="0" aria-label="Позиция воспроизведения">
         <small><span id="dock-current">0:00</span> · <span id="dock-duration">0:00</span></small>
       </div>
       <button class="dock-close" id="dock-close" type="button" aria-label="Закрыть плеер">×</button>
@@ -70,8 +80,15 @@
   </section>
 
   <dialog class="point-dialog" id="point-dialog" aria-labelledby="point-dialog-title">
+    <div class="point-sheet-handle" aria-hidden="true"></div>
     <button class="point-dialog-close" id="point-dialog-close" type="button" aria-label="Закрыть точку">×</button>
     <div id="point-dialog-content"></div>
+  </dialog>
+
+  <dialog class="city-dialog" id="city-dialog" aria-labelledby="city-dialog-title">
+    <div class="point-sheet-handle" aria-hidden="true"></div>
+    <button class="point-dialog-close" id="city-dialog-close" type="button" aria-label="Закрыть город">×</button>
+    <div id="city-dialog-content"></div>
   </dialog>
 
   <dialog class="manager-dialog" id="downloads-dialog" aria-labelledby="downloads-title">
@@ -91,6 +108,18 @@
       <small id="download-progress-note"></small>
     </div>
     <div id="package-manager-list"></div>
+  </dialog>
+
+  <dialog class="country-dialog" id="country-dialog" aria-labelledby="country-dialog-title">
+    <div class="dialog-head">
+      <div>
+        <span class="eyebrow">Atlas</span>
+        <h2 id="country-dialog-title">Выберите страну</h2>
+      </div>
+      <button class="icon-button" id="country-dialog-close" type="button" aria-label="Закрыть">×</button>
+    </div>
+    <p class="dialog-intro">Цвета, карты и офлайн-контент меняются вместе со страной.</p>
+    <div class="country-selector-list" id="country-selector-list"></div>
   </dialog>
 
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>

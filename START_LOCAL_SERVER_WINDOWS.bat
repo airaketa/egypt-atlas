@@ -17,5 +17,5 @@ if errorlevel 1 (
   pause
   exit /b 1
 )
-%PY% tools\serve_site.py --directory _site --port 8000
+%PY% tools\serve_site.py --directory _site --port 8000 --open
 pause

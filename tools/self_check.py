@@ -6,9 +6,20 @@ from __future__ import annotations
 import hashlib
 import json
 from pathlib import Path
+import re
 import sys
 
 from content_model import ContentTree, ROOT
+
+
+HEX_COLOR = re.compile(r"^#[0-9a-fA-F]{6}$")
+APP_THEME_KEYS = {"ink", "muted", "paper", "surface", "line", "primary", "primary_alt", "soft", "accent", "sand"}
+MAP_THEME_KEYS = {
+    "background", "earth", "landcover", "landuse", "sand", "barren", "urban", "farmland",
+    "forest", "grass", "scrub", "park", "wetland", "glacier", "aerodrome",
+    "water", "building", "building_outline",
+    "road_casing", "road", "boundary", "poi", "marker", "marker_approximate", "marker_secondary", "route",
+}
 
 
 def fail(message: str) -> None:
@@ -22,6 +33,28 @@ def main() -> int:
         fail(f"Unexpected migrated Egypt baseline: {summary}")
 
     point_ids = {point.meta["id"] for point in tree.points}
+    for country in tree.countries:
+        theme = country.manifest.get("theme", {})
+        if not isinstance(theme, dict):
+            fail(f"Country theme must be an object: {country.manifest['country_id']}")
+        for key in APP_THEME_KEYS & theme.keys():
+            if not isinstance(theme[key], str) or not HEX_COLOR.fullmatch(theme[key]):
+                fail(f"Invalid country theme color: {country.manifest['country_id']} theme.{key}")
+        map_theme = theme.get("map", {})
+        if not isinstance(map_theme, dict):
+            fail(f"Country map theme must be an object: {country.manifest['country_id']}")
+        for key in MAP_THEME_KEYS & map_theme.keys():
+            if not isinstance(map_theme[key], str) or not HEX_COLOR.fullmatch(map_theme[key]):
+                fail(f"Invalid country map color: {country.manifest['country_id']} theme.map.{key}")
+        country_map = country.manifest.get("map", {})
+        center = country_map.get("center", [])
+        bounds = country_map.get("navBounds", [])
+        if len(center) != 2 or not all(isinstance(value, (int, float)) for value in center):
+            fail(f"Country lacks a usable map center: {country.manifest['country_id']}")
+        if len(bounds) != 2 or any(len(corner) != 2 for corner in bounds):
+            fail(f"Country lacks usable map bounds: {country.manifest['country_id']}")
+        if not country_map.get("archive"):
+            fail(f"Country lacks an offline map archive path: {country.manifest['country_id']}")
     for point in tree.points:
         for name, narration in point.meta["narrations"].items():
             text = (point.path / narration["text"]).read_text(encoding="utf-8").strip()
@@ -34,15 +67,14 @@ def main() -> int:
         center = map_data.get("center", [])
         if len(center) != 2 or not all(isinstance(value, (int, float)) for value in center):
             fail(f"Attraction lacks a usable city-map center: {attraction.manifest['id']}")
-        if map_data.get("defaultView") != "plan":
-            geo_ids = set(map_data.get("geoPoints", {}))
-            located_ids = {
-                point.meta["id"] for point in tree.points
-                if point.attraction.path == attraction.path and point.meta.get("location")
-            }
-            missing_map_points = local_ids - geo_ids - located_ids
-            if missing_map_points:
-                fail(f"Live-map attraction has unmapped points: {attraction.manifest['id']} {sorted(missing_map_points)}")
+        geo_ids = set(map_data.get("geoPoints", {}))
+        located_ids = {
+            point.meta["id"] for point in tree.points
+            if point.attraction.path == attraction.path and point.meta.get("location")
+        }
+        foreign_map_points = (geo_ids | located_ids) - local_ids
+        if foreign_map_points:
+            fail(f"Attraction map references foreign points: {attraction.manifest['id']} {sorted(foreign_map_points)}")
         for filename in (attraction.manifest["full_program"], attraction.manifest["must_see_program"]):
             program = json.loads((attraction.path / filename).read_text(encoding="utf-8"))
             referenced = set(program.get("ordered_point_ids", [])) | set(program.get("optional_point_ids", []))
@@ -64,6 +96,7 @@ def main() -> int:
     if (ROOT / "Atlas_Content_Pack_v2").exists():
         fail("Atlas_Content_Pack_v2 must be empty/removed after migration")
     app_source = (ROOT / "app.js").read_text(encoding="utf-8")
+    map_source = (ROOT / "map-logic.js").read_text(encoding="utf-8")
     if "EgyptAtlasCatalog" in app_source or "catalog.js" in (ROOT / "index.html").read_text(encoding="utf-8"):
         fail("Legacy hard-coded catalog is still wired into the app")
     workflow = (ROOT / ".github" / "workflows" / "pages.yml").read_text(encoding="utf-8")
@@ -76,6 +109,8 @@ def main() -> int:
             fail(f"Service worker lacks generated-version support: {expected}")
     if "BUILD_INFO_URL" not in app_source:
         fail("App does not display generated build metadata")
+    if "type:'fill',source,'source-layer':'water',filter:['==',['geometry-type'],'Polygon']" not in map_source:
+        fail("Local map water fill must exclude line features")
     ignored = (ROOT / ".gitignore").read_text(encoding="utf-8")
     for expected in ("/content/**/audio/*.mp3", "/content/**/photo.jpg", "/content/**/map.pmtiles", "/atlas-media.zip"):
         if expected not in ignored:

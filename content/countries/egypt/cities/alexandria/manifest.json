@@ -5,8 +5,9 @@
   "city_id": "alexandria",
   "country_id": "egypt",
   "title": "Александрия",
+  "summary": "Средиземноморский город с античным наследием, библиотекой, крепостью Кайт-Бей и многослойной историей.",
   "language": "ru",
-  "revision": "evergreen-draft-2026-11-09",
+  "revision": "evergreen-draft-2026-11-11-nav5",
   "requires": [
     {
       "package_id": "egypt-common",
@@ -29,11 +30,11 @@
   "factcheck_status": "pending_historical_review",
   "stories": "stories/manifest.json",
   "map": {
-    "center": [29.8975, 31.195],
-    "zoom": 12,
+    "center": [29.93, 31.19],
+    "zoom": 11,
     "navBounds": [
-      [29.87, 31.165],
-      [29.925, 31.225]
+      [29.72, 31.08],
+      [30.12, 31.33]
     ],
     "maxZoom": 13,
     "archive": "content/countries/egypt/cities/alexandria/map.pmtiles"

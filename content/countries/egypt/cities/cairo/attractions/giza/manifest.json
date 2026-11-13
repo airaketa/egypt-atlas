@@ -49,10 +49,10 @@
   "content_type": "attraction",
   "map": {
     "center": [
-      31.1328,
-      29.9754
+      31.128,
+      29.973
     ],
-    "zoom": 15.3,
+    "zoom": 14.2,
     "geoPoints": {
       "GIZ-02": {
         "lng": 31.1342,
@@ -143,15 +143,15 @@
     "geoCount": 7,
     "navBounds": [
       [
-        31.119296,
-        29.962939
+        31.105,
+        29.955
       ],
       [
-        31.145244,
-        29.98618
+        31.15,
+        29.99
       ]
     ],
-    "navPaddingMeters": 550,
+    "navPaddingMeters": 1500,
     "nearbyRadiusMeters": 650,
     "archive": "content/countries/egypt/cities/cairo/attractions/giza/map.pmtiles"
   }

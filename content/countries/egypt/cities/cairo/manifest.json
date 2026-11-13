@@ -5,8 +5,9 @@
   "city_id": "cairo",
   "country_id": "egypt",
   "title": "Каир и Гиза",
+  "summary": "Столица Египта и плато Гизы: древние пирамиды, новый музей и исторические кварталы по обе стороны Нила.",
   "language": "ru",
-  "revision": "evergreen-draft-2026-11-09",
+  "revision": "evergreen-draft-2026-11-11-nav5",
   "requires": [
     {
       "package_id": "egypt-common",
@@ -29,11 +30,11 @@
   "factcheck_status": "pending_historical_review",
   "stories": "stories/manifest.json",
   "map": {
-    "center": [31.19, 30.0125],
-    "zoom": 11,
+    "center": [31.2, 30.025],
+    "zoom": 10,
     "navBounds": [
-      [31.09, 29.95],
-      [31.29, 30.075]
+      [30.95, 29.84],
+      [31.45, 30.21]
     ],
     "maxZoom": 13,
     "archive": "content/countries/egypt/cities/cairo/map.pmtiles"

@@ -8,7 +8,7 @@ if errorlevel 1 (
 ) else (
   set "PY=py -3"
 )
-echo Atlas: downloading every offline attraction map found under content\...
+echo Atlas: downloading country, city and attraction maps found under content\...
 %PY% download_offline_maps.py --all %*
 if errorlevel 1 (
   echo ERROR: Offline map download failed. Review the messages above.
@@ -16,5 +16,5 @@ if errorlevel 1 (
   exit /b 1
 )
 echo.
-echo Done. Each offline map is stored beside its attraction manifest.
+echo Done. Each offline map is stored beside its own manifest.
 pause

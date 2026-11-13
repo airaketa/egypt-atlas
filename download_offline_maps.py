@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Prepare city and attraction Protomaps PMTiles extracts for Atlas.
+"""Prepare country, city and attraction Protomaps PMTiles extracts for Atlas.
 
 The generated .pmtiles files are DATA ONLY: the PWA still needs a local
 PMTiles renderer/style/font assets and an explicit offline-download flow.
@@ -56,6 +56,20 @@ def load_attractions() -> list[dict]:
             raise ValueError(f"Attraction {attraction.get('id')} has invalid bounds: {bounds}")
         attractions.append(attraction)
     return attractions
+
+
+def load_countries() -> list[dict]:
+    countries = []
+    for asset in ContentTree().country_maps():
+        countries.append({
+            "id": asset.country.manifest["country_id"],
+            "kind": "country",
+            "title": asset.country.catalog["title"],
+            "map": {"navBounds": asset.bounds},
+            "output": asset.output,
+            "maxzoom": asset.max_zoom,
+        })
+    return countries
 
 
 def load_cities() -> list[dict]:
@@ -215,23 +229,29 @@ def bbox(tour:dict) -> str:
 def main(argv:list[str]|None=None)->int:
     ap=argparse.ArgumentParser(description=__doc__,formatter_class=argparse.RawDescriptionHelpFormatter)
     targets=ap.add_mutually_exclusive_group(required=True)
-    targets.add_argument("--all",action="store_true",help="all city and attraction areas discovered in content/")
+    targets.add_argument("--all",action="store_true",help="all country, city and attraction areas discovered in content/")
+    targets.add_argument("--country",action="append",metavar="ID",help="a single country ID (can repeat)")
     targets.add_argument("--attraction",action="append",metavar="ID",help="a single attraction ID (can repeat)")
     targets.add_argument("--city",action="append",metavar="ID",help="a single city ID (can repeat)")
-    targets.add_argument("--list",action="store_true",help="show city/attraction IDs and bounding boxes")
+    targets.add_argument("--list",action="store_true",help="show country/city/attraction IDs and bounding boxes")
     ap.add_argument("--source",help="Source Protomaps daily .pmtiles URL (auto-discovery if missing)")
     ap.add_argument("--pmtiles",help="Path to installed pmtiles CLI (Windows CLI auto-installer if missing)")
-    ap.add_argument("--maxzoom",type=int,default=15,choices=range(8,16),metavar="8..15",help="maximum basemap zoom; default 15, zoom 16-18 can overscale")
+    ap.add_argument("--maxzoom",type=int,default=15,choices=range(5,16),metavar="5..15",help="maximum basemap zoom; each content manifest may impose a lower limit")
     ap.add_argument("--force",action="store_true",help="replace existing local archives")
     ap.add_argument("--dry-run",action="store_true",help="print planned extraction commands; no downloads")
     args=ap.parse_args(argv)
-    attractions=load_attractions();cities=load_cities()
-    attraction_by_id={item["id"]:item for item in attractions};city_by_id={item["id"]:item for item in cities}
+    countries=load_countries();attractions=load_attractions();cities=load_cities()
+    country_by_id={item["id"]:item for item in countries};attraction_by_id={item["id"]:item for item in attractions};city_by_id={item["id"]:item for item in cities}
     if args.list:
-        for item in cities+attractions:
+        for item in countries+cities+attractions:
             print(f"{item['kind']:10s} {item['id']:18s} {bbox(item)}  {item['title']}")
         return 0
-    if args.all: selected=cities+attractions
+    if args.all: selected=countries+cities+attractions
+    elif args.country:
+        unknown=sorted(set(args.country)-set(country_by_id))
+        if unknown:
+            ap.error(f"Unknown country IDs: {', '.join(unknown)}; see --list")
+        selected=[item for item in countries if item["id"] in set(args.country)]
     elif args.city:
         unknown=sorted(set(args.city)-set(city_by_id))
         if unknown:
@@ -281,7 +301,7 @@ def main(argv:list[str]|None=None)->int:
         except Exception:
             temp.unlink(missing_ok=True)
             raise
-    print("\nMap preparation complete. Each PMTiles archive is stored beside its attraction manifest.")
+    print("\nMap preparation complete. Each PMTiles archive is stored beside its own manifest.")
     return 0
 
 

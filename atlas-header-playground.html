@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Atlas — настройка логотипа</title>
+
+  <style>
+    /* ================================================================
+       МЕНЯЙТЕ ЭТИ ЗНАЧЕНИЯ
+       ================================================================ */
+    :root {
+      --pyramids-width: 43px;   /* ширина пирамид */
+      --pyramids-height: 30px;  /* высота пирамид */
+      --atlas-size: 31px;       /* размер надписи Atlas */
+
+      --pyramids-x: 0px;        /* + вправо, - влево */
+      --pyramids-y: 0px;        /* + вниз, - вверх */
+      --pyramids-gap: 7px;      /* расстояние между пирамидами и текстом */
+
+      --atlas-x: 0px;           /* + вправо, - влево */
+      --atlas-y: 0px;           /* + вниз, - вверх */
+
+      --header-height: 78px;
+      --header-padding: 18px;
+
+      --paper: #f8f0e4;
+      --ink: #2f2016;
+      --gold: #c47f25;
+      --gold-fill: #f8f0e4;
+      --line: rgba(47, 32, 22, 0.12);
+    }
+
+    /* Ниже ничего менять не обязательно. */
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #fff;
+      color: var(--ink);
+      font-family: Arial, sans-serif;
+    }
+
+    .header {
+      min-height: var(--header-height);
+      padding: 0 var(--header-padding);
+      display: grid;
+      grid-template-columns: 40px minmax(0, 1fr) 40px;
+      align-items: center;
+      gap: 12px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+    }
+
+    .icon-button {
+      width: 40px;
+      height: 40px;
+      padding: 0;
+      display: grid;
+      place-items: center;
+      border: 0;
+      background: transparent;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .icon-button svg {
+      width: 22px;
+      height: 22px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.7;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .logo {
+      width: max-content;
+      display: inline-flex;
+      align-items: center;
+      color: var(--ink);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: var(--atlas-size);
+      font-weight: 500;
+      line-height: 1;
+      letter-spacing: -0.065em;
+      white-space: nowrap;
+    }
+
+    .logo__pyramids {
+      width: var(--pyramids-width);
+      height: var(--pyramids-height);
+      margin-right: var(--pyramids-gap);
+      flex: none;
+      overflow: visible;
+      transform: translate(var(--pyramids-x), var(--pyramids-y));
+      fill: var(--gold-fill);
+      stroke: var(--gold);
+      stroke-width: 1.7;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .logo__text {
+      display: block;
+      transform: translate(var(--atlas-x), var(--atlas-y));
+    }
+
+    @media (max-width: 420px) {
+      .header {
+        padding-inline: 8px;
+        gap: 8px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="header">
+    <button class="icon-button" type="button" aria-label="Меню">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M4 6h16M4 12h16M4 18h16"/>
+      </svg>
+    </button>
+
+    <div class="logo" aria-label="Atlas">
+      <svg class="logo__pyramids" viewBox="0 0 52 34" aria-hidden="true">
+        <path d="M1 30L13 10l12 20H1z"/>
+        <path d="M15 30L32 2l17 28H15z"/>
+        <path d="M32 2l-5 28" fill="none"/>
+      </svg>
+
+      <span class="logo__text">Atlas</span>
+    </div>
+
+    <button class="icon-button" type="button" aria-label="Скачать">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 3v12m0 0-4-4m4 4 4-4M5 20h14"/>
+      </svg>
+    </button>
+  </header>
+</body>
+</html>

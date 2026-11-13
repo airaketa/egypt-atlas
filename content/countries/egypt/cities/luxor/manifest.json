@@ -5,8 +5,9 @@
   "city_id": "luxor",
   "country_id": "egypt",
   "title": "Луксор",
+  "summary": "Город храмов и царских некрополей: Карнак, Луксорский храм и памятники западного берега Нила.",
   "language": "ru",
-  "revision": "evergreen-draft-2026-11-09",
+  "revision": "evergreen-draft-2026-11-11-nav5",
   "requires": [
     {
       "package_id": "egypt-common",
@@ -29,11 +30,11 @@
   "factcheck_status": "pending_historical_review",
   "stories": "stories/manifest.json",
   "map": {
-    "center": [32.63, 25.7225],
-    "zoom": 12,
+    "center": [32.62, 25.72],
+    "zoom": 11,
     "navBounds": [
-      [32.585, 25.687],
-      [32.675, 25.758]
+      [32.50, 25.61],
+      [32.76, 25.83]
     ],
     "maxZoom": 13,
     "archive": "content/countries/egypt/cities/luxor/map.pmtiles"

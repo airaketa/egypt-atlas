@@ -60,6 +60,16 @@ def compile_country(tree: ContentTree, country) -> dict:
     hero_asset = country_hero_asset(country)
     if hero_asset:
         public_manifest["hero"]["art"] = web_path(hero_asset)
+    cities_by_id = {
+        city.manifest["city_id"]: city for city in tree.cities if city.country.path == country.path
+    }
+    for city in public_manifest.get("cities", []):
+        city_node = cities_by_id.get(city.get("id"))
+        center = city_node.manifest.get("map", {}).get("center") if city_node else None
+        if center:
+            city["location"] = copy.deepcopy(center)
+        if city_node and city_node.manifest.get("summary"):
+            city["summary"] = city_node.manifest["summary"]
     return {
         "schema_version": 2,
         "package": {
@@ -97,6 +107,9 @@ def compile_city(tree: ContentTree, city) -> dict:
         if attraction.city.path != city.path:
             continue
         item = copy.deepcopy(attraction.manifest)
+        map_data = item.get("map", {})
+        for key in ("image", "source", "note", "points", "venueLabel", "planKind", "defaultView", "geoCount"):
+            map_data.pop(key, None)
         item["programs"] = {
             "full": read_json(attraction.path / attraction.manifest["full_program"]),
             "must_see": read_json(attraction.path / attraction.manifest["must_see_program"]),
@@ -119,6 +132,7 @@ def compile_city(tree: ContentTree, city) -> dict:
         "city": {
             "id": city.manifest["city_id"],
             "title": city.manifest["title"],
+            "summary": city.manifest.get("summary", ""),
             "language": city.manifest.get("language", tree.catalog.get("language", "ru")),
             "content_status": city.manifest.get("content_status"),
             "factcheck_status": city.manifest.get("factcheck_status"),
@@ -139,18 +153,6 @@ def copy_tracked_package_assets(tree: ContentTree, site_root: Path) -> None:
             continue
         destination.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(source, destination)
-    for attraction in tree.attractions:
-        image = attraction.manifest.get("map", {}).get("image")
-        if not image:
-            continue
-        source = ROOT / image.removeprefix("./")
-        destination = site_root / image.removeprefix("./")
-        if source.resolve() == destination.resolve():
-            continue
-        destination.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copy2(source, destination)
-
-
 def expected_package_assets(tree: ContentTree) -> dict[str, list[tuple[str, str]]]:
     result: dict[str, list[tuple[str, str]]] = {}
     for country in tree.countries:
@@ -166,9 +168,6 @@ def expected_package_assets(tree: ContentTree) -> dict[str, list[tuple[str, str]
         result[photo.package_id].append((web_path(photo.output), "photo"))
     for map_asset in tree.maps():
         result[map_asset.package_id].append((web_path(map_asset.output), "map"))
-        image = map_asset.attraction.manifest.get("map", {}).get("image")
-        if image:
-            result[map_asset.package_id].append(("./" + image.removeprefix("./"), "map-plan"))
     for map_asset in tree.city_maps():
         result[map_asset.package_id].append((web_path(map_asset.output), "city-map"))
     return result
@@ -187,6 +186,7 @@ def build_catalog(tree: ContentTree) -> dict:
                     "title": city.manifest["title"],
                     "package_id": city.manifest["id"],
                     "package_url": package_web_path(city.manifest["id"]),
+                    "summary": city.manifest.get("summary", ""),
                     "requires": [item["package_id"] for item in city.manifest.get("requires", [])],
                     "attraction_count": len(city.manifest.get("attractions", [])),
                     "story_count": len(tree.city_stories(city)[0].get("episodes", [])),

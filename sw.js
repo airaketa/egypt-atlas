@@ -1,15 +1,17 @@
-/* Atlas v2 service worker: small shell plus explicit country/city packages. */
+/* Atlas v2 service worker: app shell with overview maps plus explicit city packages. */
 'use strict';
 
 const BUILD_ID='__ATLAS_BUILD_ID__';
 const SHELL=`atlas-shell-${BUILD_ID}`;
 const CONTENT='atlas-content-v2';
 const ROOT=new URL('./',self.registration.scope);
+const CORE_MAP_FILES=__ATLAS_CORE_MAP_FILES__;
 const SHELL_FILES=[
  './','./index.html','./styles.css','./app.js','./map-logic.js','./manifest.webmanifest',
  './content-data/catalog.json','./content-data/offline-packages.json','./content-data/build-info.json',
  './vendor/maplibre-gl.js','./vendor/maplibre-gl.css','./vendor/pmtiles.js',
- './icons/icon-192.png','./icons/icon-512.png'
+ './icons/icon-192.png','./icons/icon-512.png',
+ ...CORE_MAP_FILES
 ];
 
 self.addEventListener('install',event=>event.waitUntil((async()=>{
@@ -46,7 +48,8 @@ self.addEventListener('fetch',event=>{
 
  const isRangeAsset=url.pathname.endsWith('.mp3')||url.pathname.endsWith('.pmtiles');
  if(isRangeAsset){event.respondWith((async()=>{
-  const content=await caches.open(CONTENT),cached=await content.match(url.href);
+  const content=await caches.open(CONTENT),shell=await caches.open(SHELL);
+  const cached=await content.match(url.href)||await shell.match(url.href);
   if(cached)return rangeResponse(request,cached);
   try{return await fetch(request);}catch(_){return Response.error();}
  })());return;}

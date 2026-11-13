@@ -13,9 +13,27 @@ const DEFAULT_THEME = {
   ink:'#17231d',muted:'#69746e',paper:'#f5f2e9',surface:'#fffdf8',line:'#ded9cc',
   primary:'#254f3d',primary_alt:'#39755a',soft:'#dce9df',accent:'#c6923d',sand:'#eadcc3',
 };
+const DEFAULT_MAP_THEME = {
+  background:'#f2ead9',earth:'#eee5d2',landcover:'#e5dfd4',landuse:'#e5dfd4',water:'#a9d5df',
+  sand:'#ead5aa',barren:'#e5d7bd',urban:'#e5dfd4',farmland:'#b8c985',forest:'#729d6c',
+  grass:'#a7c979',scrub:'#bdc185',park:'#88b972',wetland:'#72aa96',glacier:'#f4f7f6',aerodrome:'#ded6c7',
+  building:'#d3c3aa',building_outline:'#b8a78e',road_casing:'#b8a990',road:'#fffaf0',
+  boundary:'#a89070',poi:'#8c4f35',marker:'#254f3d',marker_approximate:'#9c713a',
+  marker_secondary:'#c6923d',route:'#168f89',
+};
 const THEME_PROPERTIES = {
   ink:'--ink',muted:'--muted',paper:'--paper',surface:'--surface',line:'--line',
   primary:'--green',primary_alt:'--green-2',soft:'--mint',accent:'--gold',sand:'--sand',
+};
+const MAP_THEME_PROPERTIES = {
+  background:'--map-background',earth:'--map-earth',landcover:'--map-landcover',landuse:'--map-landuse',
+  sand:'--map-sand',barren:'--map-barren',urban:'--map-urban',farmland:'--map-farmland',
+  forest:'--map-forest',grass:'--map-grass',scrub:'--map-scrub',park:'--map-park',
+  wetland:'--map-wetland',glacier:'--map-glacier',aerodrome:'--map-aerodrome',
+  water:'--map-water',building:'--map-building',building_outline:'--map-building-outline',
+  road_casing:'--map-road-casing',road:'--map-road',boundary:'--map-boundary',poi:'--map-poi',
+  marker:'--map-marker',marker_approximate:'--map-marker-approximate',
+  marker_secondary:'--map-marker-secondary',route:'--map-route',
 };
 const state = {
   catalog: null,
@@ -27,7 +45,9 @@ const state = {
   toastTimer: null,
   downloading: false,
   playback: null,
+  autoNext: null,
   speedIndex: 1,
+  cityDialogToken: 0,
 };
 
 function escapeHtml(value='') {
@@ -39,6 +59,10 @@ function safeThemeColor(value,fallback) {
 function applyTheme(theme={}) {
   for(const [name,property] of Object.entries(THEME_PROPERTIES)){
     document.documentElement.style.setProperty(property,safeThemeColor(theme[name],DEFAULT_THEME[name]));
+  }
+  const mapTheme=theme.map||{};
+  for(const [name,property] of Object.entries(MAP_THEME_PROPERTIES)){
+    document.documentElement.style.setProperty(property,safeThemeColor(mapTheme[name],DEFAULT_MAP_THEME[name]));
   }
 }
 function safeExternalUrl(value='') {
@@ -111,6 +135,10 @@ async function cityData(countryId,cityId) {
 function parseRoute() {
   const parts=(location.hash.replace(/^#\/?/,'')||'').split('/').filter(Boolean).map(decodeURIComponent);
   if(!parts.length)return {name:'home'};
+  if((parts[0]==='map'||parts[0]==='list')&&parts[1])return {
+    name:parts[0],countryId:parts[1],cityId:parts[2]||null,attractionId:parts[3]||null,
+  };
+  if(parts[0]==='radio'&&parts[1])return {name:'radio',countryId:parts[1],cityId:parts[2]||null};
   if(parts[0]==='country'&&parts[1])return {name:'country',countryId:parts[1]};
   if(parts[0]==='city'&&parts[1]&&parts[2])return {name:'city',countryId:parts[1],cityId:parts[2]};
   if(parts[0]==='attraction'&&parts[1]&&parts[2]&&parts[3])return {name:'attraction',countryId:parts[1],cityId:parts[2],attractionId:parts[3]};
@@ -119,17 +147,41 @@ function parseRoute() {
   return {name:'not-found'};
 }
 function href(...parts) { return '#/'+parts.map(part=>encodeURIComponent(part)).join('/'); }
+function hierarchyHref(tab,route) {
+  const countryId=route.countryId||state.catalog?.countries?.[0]?.id;
+  if(!countryId)return '#/';
+  return href(tab,countryId,...(route.cityId?[route.cityId]:[]),...(route.attractionId?[route.attractionId]:[]));
+}
+function normalizedRoute(route) {
+  const firstCountry=state.catalog?.countries?.[0]?.id;
+  if(route.name==='home'&&firstCountry)return href('map',firstCountry);
+  if(route.name==='country')return href('map',route.countryId);
+  if(route.name==='city')return href('map',route.countryId,route.cityId);
+  if(route.name==='attraction')return href('map',route.countryId,route.cityId,route.attractionId);
+  return '';
+}
 function parentRoute(route) {
+  if(route.name==='map'||route.name==='list'){
+    if(route.attractionId)return href(route.name,route.countryId,route.cityId);
+    if(route.cityId)return href(route.name,route.countryId);
+    return hierarchyHref('map',route);
+  }
   if(route.name==='country')return '#/';
   if(route.name==='city')return href('country',route.countryId);
   if(route.name==='attraction')return href('city',route.countryId,route.cityId);
-  if(route.name==='point')return href('attraction',route.countryId,route.cityId,route.attractionId);
-  if(route.name==='story')return route.cityId?href('city',route.countryId,route.cityId):href('country',route.countryId);
+  if(route.name==='point')return href('list',route.countryId,route.cityId,route.attractionId);
+  if(route.name==='story')return route.cityId?href('radio',route.countryId,route.cityId):href('radio',route.countryId);
   return '#/';
 }
 function breadcrumb(items) {
   return `<nav class="breadcrumb" aria-label="Навигационная цепочка">${items.map((item,index)=>
     index===items.length-1?`<span>${escapeHtml(item.title)}</span>`:`<a href="${item.url}">${escapeHtml(item.title)}</a><span>›</span>`
+  ).join('')}</nav>`;
+}
+function listSectionBreadcrumb(items) {
+  if(!items.length)return '';
+  return `<nav class="list-section-breadcrumb" aria-label="Родительские разделы">${items.map((item,index)=>
+    `${index?'<span aria-hidden="true">›</span>':''}<a href="${item.url}">${escapeHtml(item.title)}</a>`
   ).join('')}</nav>`;
 }
 
@@ -194,6 +246,198 @@ async function renderCountry(route) {
   </div>`;
 }
 
+function programSwitch(attraction,mode) {
+  return `<div class="program-switch" role="group" aria-label="Программа экскурсии">
+    <button type="button" data-program="must_see" class="${mode==='must_see'?'active':''}">Главное · ${attraction.programs.must_see.ordered_point_ids.length}</button>
+    <button type="button" data-program="full" class="${mode==='full'?'active':''}">Полная · ${attraction.programs.full.ordered_point_ids.length+(attraction.programs.full.optional_point_ids||[]).length}</button>
+  </div>`;
+}
+function programModeKey(route,attraction) {
+  return `${route.countryId}/${route.cityId}/${attraction.id}`;
+}
+function selectedProgramMode(route,attraction) {
+  const key=programModeKey(route,attraction),available=attraction.programs||{};
+  let mode=state.programModes.get(key);
+  if(!mode){
+    try { mode=localStorage.getItem(`atlas-program:${key}`); } catch (_) { /* Storage may be unavailable. */ }
+  }
+  if(!available[mode])mode=available.full?'full':Object.keys(available)[0];
+  state.programModes.set(key,mode);
+  return mode;
+}
+function bindProgramSwitch(route,attraction) {
+  document.querySelectorAll('[data-program]').forEach(button=>button.addEventListener('click',()=>{
+    const key=programModeKey(route,attraction),mode=button.dataset.program;
+    state.programModes.set(key,mode);
+    try { localStorage.setItem(`atlas-program:${key}`,mode); } catch (_) { /* Keep the in-memory selection. */ }
+    renderRoute(false);
+  }));
+}
+function attractionThumbnail(attraction) {
+  return attraction.points.find(point=>point.media?.photo?.path)?.media.photo.path||'';
+}
+function pointList(route,attraction,points) {
+  return `<div class="points-list">${points.map((point,index)=>`<a class="point-card" href="${href('point',route.countryId,route.cityId,attraction.id,point.id)}">
+    <span class="point-index">${index+1}</span><span><h3>${escapeHtml(point.title)}</h3><p>${escapeHtml(point.summary||point.where_to_listen||'Открыть рассказ')}</p></span><span class="chevron">›</span></a>`).join('')}</div>`;
+}
+function cityPreviewPhoto(data) {
+  for(const attraction of data?.attractions||[]){
+    const photo=attractionThumbnail(attraction);
+    if(photo)return photo;
+  }
+  return '';
+}
+function showCityDialog(dialog) {
+  dialog.scrollTop=0;
+  if(typeof dialog.show==='function'&&!dialog.open)dialog.show();else if(!dialog.open)dialog.setAttribute('open','');
+}
+async function openCityDialog(countryId,cityId) {
+  const ref=cityRef(countryId,cityId);if(!ref)return;
+  const token=++state.cityDialogToken,dialog=$('city-dialog');
+  $('city-dialog-close').setAttribute('aria-label','Закрыть город');
+  $('city-dialog-content').innerHTML=`<article class="city-dialog-card city-dialog-loading"><span class="eyebrow">Город</span><h2 id="city-dialog-title">${escapeHtml(ref.title)}</h2><p>Загружаем карточку города…</p></article>`;
+  showCityDialog(dialog);
+  try {
+    const data=await cityData(countryId,cityId);if(token!==state.cityDialogToken||!dialog.open)return;
+    const image=cityPreviewPhoto(data),summary=data.city?.summary||ref.summary||`Аудиогид по городу ${ref.title}: главные места, маршруты и истории.`;
+    const attractionCount=data.attractions?.length||ref.attraction_count||0;
+    const pointCount=(data.attractions||[]).reduce((sum,attraction)=>sum+(attraction.points?.length||0),0);
+    const storyCount=data.stories?.episodes?.length||ref.story_count||0;
+    $('city-dialog-content').innerHTML=`<article class="city-dialog-card">
+      ${image?`<div class="city-dialog-photo"><img src="${escapeHtml(image)}" alt="${escapeHtml(ref.title)}"></div>`:''}
+      <div class="city-dialog-copy"><span class="eyebrow">Город</span><h2 id="city-dialog-title">${escapeHtml(ref.title)}</h2><p class="city-dialog-summary">${escapeHtml(summary)}</p>
+        <div class="city-dialog-stats" aria-label="Статистика города"><span><strong>${attractionCount}</strong> достопримечательностей</span><span><strong>${pointCount}</strong> точек</span><span><strong>${storyCount}</strong> историй</span></div>
+        <div class="city-dialog-actions"><a class="primary-button" href="${href('radio',countryId,cityId)}">Радио города</a><a class="secondary-button" href="${href('map',countryId,cityId)}">Перейти на карту →</a></div>
+      </div></article>`;
+    dialog.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>dialog.close()));
+  } catch(error) {
+    if(token!==state.cityDialogToken||!dialog.open)return;
+    $('city-dialog-content').innerHTML=`<article class="city-dialog-card city-dialog-loading"><span class="eyebrow">Город</span><h2 id="city-dialog-title">${escapeHtml(ref.title)}</h2><p>${escapeHtml(ref.summary||'Подробности о городе станут доступны после подключения к интернету или загрузки пакета.')}</p><div class="city-dialog-actions"><a class="primary-button" href="${href('radio',countryId,cityId)}">Радио города</a><a class="secondary-button" href="${href('map',countryId,cityId)}">Перейти на карту →</a></div></article>`;
+    dialog.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>dialog.close()));
+  }
+}
+
+function openAttractionDialog(route,data,attractionId) {
+  const attraction=data.attractions?.find(item=>item.id===attractionId);if(!attraction)return;
+  state.cityDialogToken++;
+  const dialog=$('city-dialog'),image=attractionThumbnail(attraction),pointCount=attraction.points?.length||0;
+  const mustSeeCount=attraction.programs?.must_see?.ordered_point_ids?.length||0;
+  const photoCount=(attraction.points||[]).filter(point=>point.media?.photo?.path).length;
+  const summary=attraction.summary||attraction.description||`${attraction.title} — аудиомаршрут по ${pointCount} точкам с короткой и полной программой.`;
+  const hasMap=window.AtlasMap?.hasAttractionMap?.(attraction)??true;
+  const destination=hasMap?href('map',route.countryId,route.cityId,attraction.id):href('list',route.countryId,route.cityId,attraction.id);
+  const actionLabel=hasMap?'Перейти к осмотру →':'Открыть список точек →';
+  $('city-dialog-close').setAttribute('aria-label','Закрыть достопримечательность');
+  $('city-dialog-content').innerHTML=`<article class="city-dialog-card">
+    ${image?`<div class="city-dialog-photo"><img src="${escapeHtml(image)}" alt="${escapeHtml(attraction.title)}"></div>`:''}
+    <div class="city-dialog-copy"><span class="eyebrow">Достопримечательность</span><h2 id="city-dialog-title">${escapeHtml(attraction.title)}</h2><p class="city-dialog-summary">${escapeHtml(summary)}</p>
+      <div class="city-dialog-stats" aria-label="Статистика достопримечательности"><span><strong>${pointCount}</strong> точек</span><span><strong>${mustSeeCount}</strong> в главном</span><span><strong>${photoCount}</strong> фото</span></div>
+      <div class="city-dialog-actions city-dialog-actions-single"><a class="primary-button" href="${destination}">${actionLabel}</a></div>
+    </div></article>`;
+  dialog.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>dialog.close()));
+  showCityDialog(dialog);
+}
+
+async function renderCountryMap(route) {
+  const ref=countryRef(route.countryId),data=await countryData(route.countryId);
+  $('app-main').innerHTML=`<div class="map-fullscreen-page">
+    <div class="map-stage" id="country-map"></div>
+  </div>`;
+  if(window.AtlasMap)window.AtlasMap.mountCountry($('country-map'),data,{
+    openCity:cityId=>openCityDialog(route.countryId,cityId),
+  });
+}
+async function renderCityMap(route) {
+  const country=countryRef(route.countryId),city=cityRef(route.countryId,route.cityId),data=await cityData(route.countryId,route.cityId);
+  $('app-main').innerHTML=`<div class="map-fullscreen-page">
+    <div class="map-stage" id="city-map"></div>
+    <a class="map-screen-back" href="${href('map',country.id)}" aria-label="Вернуться к карте ${escapeHtml(country.title)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>
+  </div>`;
+  if(window.AtlasMap)window.AtlasMap.mountCity($('city-map'),data,attractionId=>openAttractionDialog(route,data,attractionId));
+}
+async function renderAttractionMap(route) {
+  const country=countryRef(route.countryId),city=cityRef(route.countryId,route.cityId);
+  const {attraction}=await attractionContext(route),mode=selectedProgramMode(route,attraction),points=orderedPoints(attraction,mode);
+  if(window.AtlasMap?.hasAttractionMap&&!window.AtlasMap.hasAttractionMap(attraction)){
+    location.replace(href('list',country.id,city.id,attraction.id));return;
+  }
+  $('app-main').innerHTML=`<div class="map-fullscreen-page">
+    <div class="map-stage" id="attraction-map"></div>
+    <a class="map-screen-back" href="${href('map',country.id,city.id)}" aria-label="Вернуться к карте ${escapeHtml(city.title)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>
+    <div class="map-program-overlay">${programSwitch(attraction,mode)}</div>
+  </div>`;
+  bindProgramSwitch(route,attraction);
+  if(window.AtlasMap)window.AtlasMap.mount($('attraction-map'),attraction,pointId=>openPointDialog(route,attraction,points,pointId),points);
+}
+async function renderMapRoute(route) {
+  if(!route.cityId)return renderCountryMap(route);
+  if(!route.attractionId)return renderCityMap(route);
+  return renderAttractionMap(route);
+}
+
+async function renderCountryList(route) {
+  const ref=countryRef(route.countryId),data=await countryData(route.countryId);
+  const hero=data.country.manifest.hero||{},palette=Array.isArray(hero.palette)?hero.palette:[];
+  const heroStyle=`--hero-start:${safeThemeColor(palette[0],'#17291f')};--hero-middle:${safeThemeColor(palette[1],'#315b44')};--hero-end:${safeThemeColor(palette[2],'#9b7a42')}`;
+  const heroArt=hero.art?`<img class="country-hero-art" src="${escapeHtml(hero.art)}" alt="" aria-hidden="true">`:'';
+  $('app-main').innerHTML=`<div class="page list-tab-page">
+    <section class="hero country-hero" style="${heroStyle}">${heroArt}<span class="eyebrow">Страна</span><h1>${escapeHtml(ref.title)}</h1><p>Выберите город, чтобы увидеть его достопримечательности.</p>
+      <div class="hero-stats"><span>${ref.cities.length} города</span><span>${ref.story_count} общих историй</span></div></section>
+    <div class="hierarchy-list country-list-after-hero">${ref.cities.map((city,index)=>`<a class="hierarchy-card" href="${href('list',route.countryId,city.id)}">
+      <span class="hierarchy-index">${String(index+1).padStart(2,'0')}</span><span><strong>${escapeHtml(city.title)}</strong><small>${city.attraction_count} достопримечательности · ${city.story_count} историй</small></span>${packageBadge(city.package_id)}<span class="chevron">›</span>
+    </a>`).join('')}</div>
+  </div>`;
+}
+async function renderCityList(route) {
+  const country=countryRef(route.countryId),city=cityRef(route.countryId,route.cityId),data=await cityData(route.countryId,route.cityId);
+  $('app-main').innerHTML=`<div class="page list-tab-page">
+    ${listSectionBreadcrumb([{title:country.title,url:href('list',country.id)}])}
+    <div class="list-page-head"><h1 class="page-title">${escapeHtml(city.title)}</h1><p class="page-lead">Выберите достопримечательность, чтобы открыть список её точек.</p></div>
+    <div class="hierarchy-list">${data.attractions.map((attraction,index)=>{const image=attractionThumbnail(attraction);return `<a class="hierarchy-card attraction-list-card" href="${href('list',route.countryId,route.cityId,attraction.id)}">
+      ${image?`<img src="${escapeHtml(image)}" alt="" loading="lazy">`:`<span class="hierarchy-index">${String(index+1).padStart(2,'0')}</span>`}<span><strong>${escapeHtml(attraction.title)}</strong><small>${attraction.points.length} точек · полный и must-see</small></span><span class="chevron">›</span>
+    </a>`;}).join('')}</div>
+  </div>`;
+}
+async function renderAttractionList(route) {
+  const country=countryRef(route.countryId),city=cityRef(route.countryId,route.cityId);
+  const {attraction}=await attractionContext(route),mode=selectedProgramMode(route,attraction),points=orderedPoints(attraction,mode);
+  const hasMap=window.AtlasMap?.hasAttractionMap?.(attraction)??true;
+  $('app-main').innerHTML=`<div class="page list-tab-page">
+    ${listSectionBreadcrumb([{title:country.title,url:href('list',country.id)},{title:city.title,url:href('list',country.id,city.id)}])}
+    <div class="list-page-head"><h1 class="page-title">${escapeHtml(attraction.title)}</h1><p class="page-lead">Нажмите на точку, чтобы открыть информацию и аудио.</p></div>
+    ${programSwitch(attraction,mode)}${pointList(route,attraction,points)}
+  </div>`;
+  if(!hasMap){
+    $('map-nav').href=href('map',country.id,city.id);
+    $('map-nav').setAttribute('aria-label',`Открыть карту города ${city.title}`);
+  }
+  bindProgramSwitch(route,attraction);
+}
+async function renderListRoute(route) {
+  if(!route.cityId)return renderCountryList(route);
+  if(!route.attractionId)return renderCityList(route);
+  return renderAttractionList(route);
+}
+
+async function renderRadio(route) {
+  const ref=countryRef(route.countryId),country=await countryData(route.countryId);
+  const cityRadios=await Promise.all(ref.cities.map(async city=>{
+    try { return {ref:city,data:await cityData(route.countryId,city.id),error:null}; }
+    catch(error) { return {ref:city,data:null,error}; }
+  }));
+  $('app-main').innerHTML=`<div class="page radio-tab-page">
+    <div class="radio-page-head"><span class="eyebrow">Радио</span><h1>Эфир ${escapeHtml(ref.title)}</h1><p>Общие рассказы о стране и отдельные выпуски её городов.</p></div>
+    <section class="radio-country-section" id="radio-country"><div class="section-head"><div><span class="eyebrow">Страна</span><h2>${escapeHtml(country.stories.title)}</h2></div><p>${country.stories.episodes.length} выпусков о культуре и практической стороне путешествия.</p></div>
+      ${storySections(country.stories,route.countryId)}
+    </section>
+    <div class="section-head radio-cities-head"><div><span class="eyebrow">Города</span><h2>Местный эфир</h2></div><p>Откройте нужный город, чтобы выбрать выпуск.</p></div>
+    <div class="radio-city-groups">${cityRadios.map(({ref:city,data,error})=>{
+      if(error)return `<article class="radio-city-unavailable" id="radio-city-${escapeHtml(city.id)}"><div><strong>${escapeHtml(city.title)}</strong><small>Радио недоступно без загруженного пакета.</small></div><button class="small-button" type="button" data-install="${escapeHtml(city.package_id)}">Скачать</button></article>`;
+      return `<details class="radio-city-group" id="radio-city-${escapeHtml(city.id)}" ${route.cityId===city.id?'open':''}><summary><span><strong>${escapeHtml(data.stories.title||city.title)}</strong><small>${data.stories.episodes.length} выпусков · ${escapeHtml(city.title)}</small></span><span class="radio-city-toggle" aria-hidden="true">+</span></summary><div class="radio-city-content">${storySections(data.stories,route.countryId,city.id)}</div></details>`;
+    }).join('')}</div>
+  </div>`;
+}
+
 async function renderCity(route) {
   const cref=countryRef(route.countryId),ref=cityRef(route.countryId,route.cityId),data=await cityData(route.countryId,route.cityId);
   const manifest=offlinePackage(ref.package_id),installed=isCityInstalled(ref.package_id);
@@ -210,7 +454,7 @@ async function renderCity(route) {
     <div class="section-head"><div><span class="eyebrow">Аудиожурнал</span><h2>${escapeHtml(data.stories.title)}</h2></div><p>Истории города не привязаны к GPS — слушайте когда удобно.</p></div>
     ${storySections(data.stories,route.countryId,route.cityId)}
   </div>`;
-  if(window.AtlasMap)window.AtlasMap.mountCity($('city-map'),data,attractionId=>{location.hash=href('attraction',route.countryId,route.cityId,attractionId).slice(1);});
+  if(window.AtlasMap)window.AtlasMap.mountCity($('city-map'),data,attractionId=>href('attraction',route.countryId,route.cityId,attractionId));
 }
 
 async function attractionContext(route) {
@@ -227,19 +471,24 @@ function orderedPoints(attraction,mode) {
 }
 function openPointDialog(route,attraction,programPoints,pointId) {
   const point=attraction.points.find(item=>item.id===pointId);if(!point)return;
+  window.AtlasMap?.setActivePoint?.(pointId);
   const sequence=programPoints.some(item=>item.id===pointId)?programPoints:attraction.points;
-  const index=sequence.findIndex(item=>item.id===pointId),nextPoint=index>=0?sequence[index+1]:null;
+  const index=sequence.findIndex(item=>item.id===pointId),nextPoint=sequence.length>1&&index>=0?sequence[(index+1)%sequence.length]:null;
   const photo=point.media?.photo||{},main=point.narrations.main,more=point.narrations.learn_more;
   const sources=(point.source_candidates_unchecked||[]).map(url=>safeExternalUrl(url)).filter(Boolean);
   $('point-dialog-content').innerHTML=`<article class="point-dialog-card">
-    ${photo.path?`<div class="point-dialog-photo"><img src="${escapeHtml(photo.path)}" alt="${escapeHtml(point.title)}"></div>`:''}
-    <div class="point-dialog-copy"><span class="eyebrow">Точка ${index>=0?index+1:'—'} из ${sequence.length}</span><h2 id="point-dialog-title">${escapeHtml(point.title)}</h2>
-      <p class="listen-note"><strong>Где слушать:</strong> ${escapeHtml(point.where_to_listen||'У памятника, не мешая проходу.')}</p>
+    <div class="point-dialog-overview ${photo.path?'has-photo':''}">
+      ${photo.path?`<div class="point-dialog-photo"><img src="${escapeHtml(photo.path)}" alt="${escapeHtml(point.title)}"></div>`:''}
+      <div class="point-dialog-heading"><span class="eyebrow">Точка ${index>=0?index+1:'—'} из ${sequence.length}</span><h2 id="point-dialog-title">${escapeHtml(point.title)}</h2>
+        ${point.summary?`<p class="point-dialog-summary">${escapeHtml(point.summary)}</p>`:''}
+        <p class="point-dialog-location"><strong>Где слушать:</strong> ${escapeHtml(point.where_to_listen||'У памятника, не мешая проходу.')}</p>
+      </div>
+    </div>
+    <div class="point-dialog-body">
       <div class="point-dialog-actions"><button class="primary-button" type="button" data-play="${escapeHtml(main.audio)}" data-title="${escapeHtml(point.title)}" data-next-play="${escapeHtml(more.audio)}" data-next-title="${escapeHtml(point.title)} · Хочу узнать больше"><span data-play-glyph>▶</span> Основной рассказ</button>
       <button class="secondary-button" type="button" data-play="${escapeHtml(more.audio)}" data-title="${escapeHtml(point.title)} · Хочу узнать больше"><span data-play-glyph>▶</span> Хочу узнать больше</button></div>
-      <details class="point-dialog-text"><summary>Текст основного рассказа</summary><p class="narration-text">${escapeHtml(main.text)}</p></details>
-      <details class="point-dialog-text"><summary>Текст продолжения</summary><p class="narration-text">${escapeHtml(more.text)}</p>${sources.length?`<p>${sources.map(url=>`<a class="source-link" href="${escapeHtml(url)}" target="_blank" rel="noopener">Источник-кандидат ↗</a>`).join('<br>')}</p>`:''}</details>
-      <div class="point-dialog-footer"><a class="source-link" href="${href('point',route.countryId,route.cityId,route.attractionId,point.id)}">Открыть отдельную страницу ↗</a>${nextPoint?`<button class="primary-button" type="button" data-dialog-next="${escapeHtml(nextPoint.id)}">Следующая точка · ${escapeHtml(nextPoint.title)} →</button>`:''}</div>
+      <details class="point-dialog-text"><summary>Подробнее и тексты рассказов</summary><p class="point-dialog-details-location"><strong>Где слушать:</strong> ${escapeHtml(point.where_to_listen||'У памятника, не мешая проходу.')}</p><h3>Основной рассказ</h3><p class="narration-text">${escapeHtml(main.text)}</p><h3>Хочу узнать больше</h3><p class="narration-text">${escapeHtml(more.text)}</p>${sources.length?`<p>${sources.map(url=>`<a class="source-link" href="${escapeHtml(url)}" target="_blank" rel="noopener">Источник-кандидат ↗</a>`).join('<br>')}</p>`:''}</details>
+      <div class="point-dialog-footer">${nextPoint?`<button class="primary-button" type="button" data-dialog-next="${escapeHtml(nextPoint.id)}" aria-label="Следующая точка: ${escapeHtml(nextPoint.title)}">Следующая точка →</button>`:''}</div>
     </div></article>`;
   const dialog=$('point-dialog');dialog.scrollTop=0;
   dialog.querySelector('[data-dialog-next]')?.addEventListener('click',event=>openPointDialog(route,attraction,programPoints,event.currentTarget.dataset.dialogNext));
@@ -249,7 +498,7 @@ function openPointDialog(route,attraction,programPoints,pointId) {
 async function renderAttraction(route) {
   const cref=countryRef(route.countryId),cityRefValue=cityRef(route.countryId,route.cityId);
   const {attraction}=await attractionContext(route);
-  const mode=state.programModes.get(attraction.id)||'full',points=orderedPoints(attraction,mode);
+  const mode=selectedProgramMode(route,attraction),points=orderedPoints(attraction,mode);
   $('app-main').innerHTML=`<div class="page">
     ${breadcrumb([{title:cref.title,url:href('country',cref.id)},{title:cityRefValue.title,url:href('city',cref.id,cityRefValue.id)},{title:attraction.title}])}
     <span class="eyebrow">Достопримечательность</span><h1 class="page-title">${escapeHtml(attraction.title)}</h1>
@@ -259,13 +508,17 @@ async function renderAttraction(route) {
       <button type="button" data-program="full" class="${mode==='full'?'active':''}">Полная · ${attraction.programs.full.ordered_point_ids.length+(attraction.programs.full.optional_point_ids||[]).length}</button>
     </div>
     <div id="attraction-map"></div>
-    <div class="points-list">${points.map((point,index)=>`<a class="point-card" href="${href('point',route.countryId,route.cityId,route.attractionId,point.id)}">
-      <span class="point-index">${index+1}</span><div><h3>${escapeHtml(point.title)}</h3><p>${escapeHtml(point.summary||point.where_to_listen||'Открыть рассказ')}</p></div><span class="chevron">›</span></a>`).join('')}</div>
+    <div class="points-list">${points.map((point,index)=>`<button class="point-card" type="button" data-point-dialog="${escapeHtml(point.id)}">
+      <span class="point-index">${index+1}</span><span><h3>${escapeHtml(point.title)}</h3><p>${escapeHtml(point.summary||point.where_to_listen||'Открыть рассказ')}</p></span><span class="chevron">›</span></button>`).join('')}</div>
   </div>`;
   document.querySelectorAll('[data-program]').forEach(button=>button.addEventListener('click',()=>{
-    state.programModes.set(attraction.id,button.dataset.program);renderRoute(false);
+    const key=programModeKey(route,attraction),mode=button.dataset.program;
+    state.programModes.set(key,mode);
+    try { localStorage.setItem(`atlas-program:${key}`,mode); } catch (_) { /* Keep the in-memory selection. */ }
+    renderRoute(false);
   }));
-  if(window.AtlasMap)window.AtlasMap.mount($('attraction-map'),attraction,pointId=>openPointDialog(route,attraction,points,pointId));
+  document.querySelectorAll('[data-point-dialog]').forEach(button=>button.addEventListener('click',()=>openPointDialog(route,attraction,points,button.dataset.pointDialog)));
+  if(window.AtlasMap)window.AtlasMap.mount($('attraction-map'),attraction,pointId=>openPointDialog(route,attraction,points,pointId),points);
 }
 
 async function renderPoint(route) {
@@ -275,9 +528,10 @@ async function renderPoint(route) {
   const photo=point.media?.photo||{},main=point.narrations.main,more=point.narrations.learn_more;
   const sources=(point.source_candidates_unchecked||[]).map(url=>safeExternalUrl(url)).filter(Boolean);
   $('app-main').innerHTML=`<div class="page page-narrow">
-    ${breadcrumb([{title:cref.title,url:href('country',cref.id)},{title:cityRefValue.title,url:href('city',cref.id,cityRefValue.id)},{title:attraction.title,url:href('attraction',cref.id,cityRefValue.id,attraction.id)},{title:point.title}])}
-    <div class="point-hero"><div class="point-photo"><img src="${escapeHtml(photo.path||'')}" alt="${escapeHtml(point.title)}" loading="eager"></div>
-      <div class="point-copy"><span class="eyebrow">Точка интереса · ${escapeHtml(point.id)}</span><h1>${escapeHtml(point.title)}</h1>
+    ${listSectionBreadcrumb([{title:cref.title,url:href('list',cref.id)},{title:cityRefValue.title,url:href('list',cref.id,cityRefValue.id)},{title:attraction.title,url:href('list',cref.id,cityRefValue.id,attraction.id)}])}
+    <div class="point-hero ${photo.path?'has-photo':'no-photo'}">${photo.path?`<div class="point-photo"><img src="${escapeHtml(photo.path)}" alt="${escapeHtml(point.title)}" loading="eager"></div>`:''}
+      <div class="point-copy"><h1>${escapeHtml(point.title)}</h1>
+      ${point.summary?`<p class="point-page-summary">${escapeHtml(point.summary)}</p>`:''}
       <p class="listen-note"><strong>Где слушать:</strong> ${escapeHtml(point.where_to_listen||'У памятника, не мешая проходу.')}</p>
       <button class="primary-button" type="button" data-play="${escapeHtml(main.audio)}" data-title="${escapeHtml(point.title)}" data-next-play="${escapeHtml(more.audio)}" data-next-title="${escapeHtml(point.title)} · Хочу узнать больше"><span data-play-glyph>▶</span> Слушать основной рассказ</button></div></div>
     <details class="narration narration-details"><summary>Текст основного рассказа</summary><div class="narration-details-body"><p class="narration-text">${escapeHtml(main.text)}</p></div></details>
@@ -297,9 +551,9 @@ async function renderStory(route) {
   const data=route.cityId?await cityData(route.countryId,route.cityId):await countryData(route.countryId);
   const story=data.stories.episodes.find(item=>item.id===route.storyId);
   if(!story)throw new Error('Рассказ не найден');
-  const parent=route.cityId?href('city',route.countryId,route.cityId):href('country',route.countryId);
+  const parent=route.cityId?href('radio',route.countryId,route.cityId):href('radio',route.countryId);
   $('app-main').innerHTML=`<div class="page page-narrow">
-    ${breadcrumb([{title:cref.title,url:href('country',cref.id)},...(cityReference?[{title:cityReference.title,url:parent}]:[]),{title:story.title}])}
+    ${breadcrumb([{title:`Радио ${cref.title}`,url:href('radio',cref.id)},...(cityReference?[{title:cityReference.title,url:parent}]:[]),{title:story.title}])}
     <span class="eyebrow">${escapeHtml(story.section||'Аудиоистория')}</span><h1 class="page-title">${escapeHtml(story.title)}</h1>
     <p class="page-lead">≈ ${escapeHtml(story.estimated_min_at_130_wpm||'—')} мин · ${story.mode==='practical'?'Практический рассказ':'История и культура'}</p>
     <article class="narration"><div class="narration-head"><h2>Слушать</h2><button class="primary-button" type="button" data-play="${escapeHtml(story.audio)}" data-title="${escapeHtml(story.title)}"><span data-play-glyph>▶</span> Включить</button></div><p class="narration-text">${escapeHtml(story.text)}</p></article>
@@ -314,20 +568,59 @@ function showError(error) {
   console.error(error);
   $('app-main').innerHTML=`<div class="page"><div class="error-state"><h1>Не удалось открыть раздел</h1><p>${escapeHtml(error.message||error)}</p><button class="primary-button" type="button" onclick="location.reload()">Повторить</button></div></div>`;
 }
+function showLocalServerHelp() {
+  $('app-main').innerHTML=`<div class="page"><div class="error-state">
+    <h1>Откройте Atlas через локальный сервер</h1>
+    <p>Браузер не разрешает загружать каталог, карты и аудио при открытии HTML-файла напрямую.</p>
+    <p>Запустите в папке проекта:</p>
+    <code>START_LOCAL_SERVER_WINDOWS.bat</code>
+    <p>Скрипт соберёт сайт и откроет <strong>http://127.0.0.1:8000/</strong>.</p>
+  </div></div>`;
+}
+function renderCountrySelector(activeId) {
+  const list=$('country-selector-list');if(!list||!state.catalog)return;
+  list.innerHTML=state.catalog.countries.map(country=>{
+    const manifestColor=country.id===activeId?'var(--green)':'var(--line)';
+    return `<button class="country-option ${country.id===activeId?'active':''}" type="button" data-country-select="${escapeHtml(country.id)}" style="--country-option-color:${manifestColor}">
+      <span><strong>${escapeHtml(country.title)}</strong><small>${country.cities.length} города · ${country.story_count} историй страны</small></span><span aria-hidden="true">${country.id===activeId?'✓':'›'}</span>
+    </button>`;
+  }).join('');
+}
+function openCountrySelector() {
+  const route=parseRoute(),dialog=$('country-dialog');
+  renderCountrySelector(route.countryId||state.catalog?.countries?.[0]?.id);
+  if(typeof dialog.showModal==='function'&&!dialog.open)dialog.showModal();else if(!dialog.open)dialog.setAttribute('open','');
+}
 function updateNavigation(route) {
-  const back=$('back-button');back.hidden=route.name==='home'||route.name==='not-found';back.dataset.href=parentRoute(route);
-  document.querySelector('[data-nav="explore"]')?.classList.toggle('active',route.name!=='downloads');
+  const mapUrl=hierarchyHref('map',route),listUrl=hierarchyHref('list',route),radioUrl=route.countryId?href('radio',route.countryId):'#/';
+  const radioActive=route.name==='radio'||route.name==='story';
+  const listActive=route.name==='list'||route.name==='point';
+  $('map-nav').href=mapUrl;$('list-nav').href=listUrl;$('radio-nav').href=radioUrl;$('brand-link').href=route.countryId?href('map',route.countryId):mapUrl;
+  $('map-nav').removeAttribute('aria-label');
+  $('map-nav').classList.toggle('active',route.name==='map');$('list-nav').classList.toggle('active',listActive);$('radio-nav').classList.toggle('active',radioActive);
+  document.body.classList.toggle('map-screen-active',route.name==='map');
+  $('map-nav').setAttribute('aria-current',route.name==='map'?'page':'false');$('list-nav').setAttribute('aria-current',listActive?'page':'false');$('radio-nav').setAttribute('aria-current',radioActive?'page':'false');
+  const country=countryRef(route.countryId);
+  $('brand-link').setAttribute('aria-label',country?`Atlas — к карте страны «${country.title}»`:'Atlas — к карте страны');
+  renderCountrySelector(route.countryId);
 }
 async function renderRoute(scroll=true) {
-  const token=++state.renderToken,route=parseRoute();
+  let route=parseRoute();const redirect=normalizedRoute(route);
+  if(redirect&&redirect!==location.hash){history.replaceState(null,'',redirect);route=parseRoute();}
+  const token=++state.renderToken;
   if($('point-dialog')?.open)$('point-dialog').close();
+  state.cityDialogToken++;
+  if($('city-dialog')?.open)$('city-dialog').close();
   if(window.AtlasMap)window.AtlasMap.unmount();
   updateNavigation(route);showLoading();
   try {
     const themedCountry=route.countryId?await countryData(route.countryId):null;
     if(token!==state.renderToken)return;
     applyTheme(themedCountry?.country?.manifest?.theme);
-    if(route.name==='home')renderHome();
+    if(route.name==='map')await renderMapRoute(route);
+    else if(route.name==='list')await renderListRoute(route);
+    else if(route.name==='radio')await renderRadio(route);
+    else if(route.name==='home')renderHome();
     else if(route.name==='country')await renderCountry(route);
     else if(route.name==='city')await renderCity(route);
     else if(route.name==='attraction')await renderAttraction(route);
@@ -336,7 +629,10 @@ async function renderRoute(scroll=true) {
     else renderNotFound();
     if(token!==state.renderToken)return;
     syncAudioButtons();
-    if(scroll)scrollTo({top:0,behavior:'auto'});
+    if(scroll){
+      if(route.name==='radio'&&route.cityId)document.getElementById(`radio-city-${route.cityId}`)?.scrollIntoView({block:'start',behavior:'auto'});
+      else scrollTo({top:0,behavior:'auto'});
+    }
   } catch(error) { if(token===state.renderToken){applyTheme();showError(error);} }
 }
 
@@ -352,12 +648,32 @@ function syncAudioButtons() {
     button.setAttribute('aria-pressed',String(playing));
   });
 }
+function clearAutoNext(hide=true) {
+  if(state.autoNext){clearTimeout(state.autoNext.timer);clearInterval(state.autoNext.interval);}
+  state.autoNext=null;
+  const button=$('dock-next');button.classList.remove('is-countdown');
+  if(hide)button.hidden=true;
+}
+function scheduleAutoNext(path,title) {
+  if(!path)return;
+  clearAutoNext();
+  const button=$('dock-next');let remaining=5;
+  button.dataset.play=path;button.dataset.title=title;button.hidden=false;button.classList.add('is-countdown');
+  const update=()=>{button.textContent=`Отменить автозапуск · ${title.split(' · ').pop()} · ${remaining} с`;};
+  update();
+  const launch=()=>{
+    const pending=state.autoNext;if(!pending)return;
+    clearAutoNext();playAudio(pending.path,pending.title);
+  };
+  state.autoNext={path,title,remaining,timer:setTimeout(launch,5000),interval:setInterval(()=>{remaining=Math.max(0,remaining-1);if(state.autoNext){state.autoNext.remaining=remaining;update();}},1000)};
+}
 function playAudio(path,title,{nextPath='',nextTitle=''}={}) {
   if(!path){toast('Для этой записи аудио ещё не опубликовано.');return;}
+  clearAutoNext();
   const audio=$('audio-element'),url=new URL(path,ROOT).href;
   if(audio.src===url){
     if(nextPath)state.playback={...(state.playback||{}),url,title,nextPath,nextTitle};
-    $('audio-dock').hidden=false;
+    $('audio-dock').hidden=false;document.body.classList.add('audio-active');
     if(!audio.paused){audio.pause();return;}
     audio.play().catch(()=>toast(navigator.onLine?'Аудио ещё не опубликовано или повреждено.':'Этот аудиопакет не скачан.'));
     return;
@@ -365,40 +681,46 @@ function playAudio(path,title,{nextPath='',nextTitle=''}={}) {
   state.playback={url,title,nextPath,nextTitle};
   $('dock-next').hidden=true;
   audio.src=url;audio.playbackRate=PLAYBACK_RATES[state.speedIndex];
-  $('dock-title').textContent=title;$('audio-dock').hidden=false;
+  $('dock-title').textContent=title;$('audio-dock').hidden=false;document.body.classList.add('audio-active');
   audio.play().catch(()=>toast(navigator.onLine?'Аудио ещё не опубликовано или повреждено.':'Этот аудиопакет не скачан.'));
 }
 function setupPlayer() {
-  const audio=$('audio-element');
+  const audio=$('audio-element'),progress=$('dock-progress');
   $('dock-play').addEventListener('click',()=>audio.paused?audio.play():audio.pause());
   $('dock-rewind').addEventListener('click',()=>{audio.currentTime=Math.max(0,(audio.currentTime||0)-5);});
   $('dock-forward').addEventListener('click',()=>{audio.currentTime=Math.min(Number.isFinite(audio.duration)?audio.duration:Infinity,(audio.currentTime||0)+5);});
+  progress.addEventListener('input',()=>{if(Number.isFinite(audio.duration)&&audio.duration>0)audio.currentTime=audio.duration*Number(progress.value)/100;});
   $('dock-speed').addEventListener('click',()=>{
     state.speedIndex=(state.speedIndex+1)%PLAYBACK_RATES.length;
     audio.playbackRate=PLAYBACK_RATES[state.speedIndex];
     $('dock-speed').textContent=`${PLAYBACK_RATES[state.speedIndex]}×`;
   });
   $('dock-close').addEventListener('click',()=>{
+    clearAutoNext();
     audio.pause();audio.removeAttribute('src');audio.load();state.playback=null;
-    $('audio-dock').hidden=true;$('dock-next').hidden=true;$('dock-progress').style.width='0';
+    $('audio-dock').hidden=true;document.body.classList.remove('audio-active');progress.value='0';
     $('dock-current').textContent='0:00';$('dock-duration').textContent='0:00';syncAudioButtons();
   });
   $('dock-next').addEventListener('click',event=>{
     const button=event.currentTarget;
+    if(state.autoNext){
+      const pending=state.autoNext;clearAutoNext(false);
+      button.dataset.play=pending.path;button.dataset.title=pending.title;button.textContent=`▶ ${pending.title.split(' · ').pop()}`;button.hidden=false;
+      toast('Автозапуск продолжения отменён.');return;
+    }
     playAudio(button.dataset.play,button.dataset.title);
   });
-  audio.addEventListener('play',()=>{$('dock-play').textContent='❚❚';$('dock-next').hidden=true;syncAudioButtons();});
+  audio.addEventListener('play',()=>{clearAutoNext();$('dock-play').textContent='❚❚';syncAudioButtons();});
   audio.addEventListener('pause',()=>{$('dock-play').textContent='▶';syncAudioButtons();});
   audio.addEventListener('ended',()=>{
     $('dock-play').textContent='▶';syncAudioButtons();
     if(state.playback?.nextPath){
-      const next=$('dock-next');next.dataset.play=state.playback.nextPath;next.dataset.title=state.playback.nextTitle;
-      next.textContent=`▶ Продолжить: ${state.playback.nextTitle.split(' · ').pop()}`;next.hidden=false;
+      scheduleAutoNext(state.playback.nextPath,state.playback.nextTitle);
     }
   });
   audio.addEventListener('timeupdate',()=>{
     $('dock-current').textContent=formatTime(audio.currentTime);$('dock-duration').textContent=formatTime(audio.duration);
-    $('dock-progress').style.width=`${audio.duration?audio.currentTime/audio.duration*100:0}%`;
+    progress.value=String(audio.duration?audio.currentTime/audio.duration*100:0);
   });
   audio.addEventListener('loadedmetadata',()=>{$('dock-duration').textContent=formatTime(audio.duration);});
   audio.addEventListener('error',()=>{syncAudioButtons();toast(navigator.onLine?'Не удалось открыть аудио.':'Аудио недоступно офлайн: скачайте пакет города.');});
@@ -418,12 +740,12 @@ function setDownloadProgress(title,done,total,note='') {
   $('download-progress-title').textContent=title;$('download-progress-value').textContent=`${percent}%`;
   $('download-progress-bar').value=percent;$('download-progress-note').textContent=note;
 }
-async function installCity(packageId) {
+async function installPackageSet(cityPackages,title) {
   if(state.downloading)return;
   if(!('caches'in window)||!crypto?.subtle){toast('Этот браузер не поддерживает безопасные офлайн-пакеты.');return;}
-  const cityPackage=offlinePackage(packageId);
-  if(!cityPackage)return;
-  const packageIds=[...cityPackage.requires,packageId],packages=packageIds.map(offlinePackage).filter(Boolean);
+  if(!cityPackages.length)return;
+  const dependencyIds=[...new Set(cityPackages.flatMap(item=>item.requires||[]))];
+  const packages=[...dependencyIds.map(offlinePackage),...cityPackages].filter(Boolean);
   const missing=packages.flatMap(item=>item.missing||[]);
   if(missing.length){toast(`Пакет ещё не опубликован полностью: не хватает ${missing.length} файлов.`);return;}
   state.downloading=true;renderPackageManager();
@@ -434,7 +756,7 @@ async function installCity(packageId) {
     packages.forEach(pack=>pack.files.forEach(file=>{if(!seen.has(file.path)){seen.add(file.path);files.push({...file,packageTitle:pack.title});}}));
     let done=0;
     for(const file of files){
-      setDownloadProgress(`Скачиваем ${cityPackage.title}`,done,files.length,`${done+1}/${files.length} · ${file.path.split('/').pop()}`);
+      setDownloadProgress(`Скачиваем ${title}`,done,files.length,`${done+1}/${files.length} · ${file.path.split('/').pop()}`);
       if(await validCached(cache,file)){done++;continue;}
       const url=new URL(file.path,ROOT).href;
       const response=await fetch(url,{cache:'no-store',headers:{'X-Atlas-Download':'1'}});
@@ -446,14 +768,25 @@ async function installCity(packageId) {
       await cache.put(url,new Response(payload,{status:200,headers}));done++;
     }
     const installed=installedState();
-    installed.cities[packageId]={revision:cityPackage.revision,countryId:cityPackage.country_id,installedAt:new Date().toISOString()};
-    saveInstalled(installed);setDownloadProgress(`${cityPackage.title} готов офлайн`,files.length,files.length,'Можно включать авиарежим.');
-    toast(`${cityPackage.title}: офлайн-пакет установлен.`);
+    cityPackages.forEach(cityPackage=>{
+      installed.cities[cityPackage.id]={revision:cityPackage.revision,countryId:cityPackage.country_id,installedAt:new Date().toISOString()};
+    });
+    saveInstalled(installed);setDownloadProgress(`${title}: готово`,files.length,files.length,'Можно включать авиарежим.');
+    toast(`${title}: офлайн-пакеты установлены.`);
   } catch(error) {
     console.error(error);toast('Загрузка остановилась: '+error.message);
   } finally {
     state.downloading=false;await renderPackageManager();renderRoute(false);
   }
+}
+async function installCity(packageId) {
+  const cityPackage=offlinePackage(packageId);if(!cityPackage)return;
+  return installPackageSet([cityPackage],cityPackage.title);
+}
+async function installCountry(countryId) {
+  const country=countryRef(countryId);if(!country)return;
+  const packages=country.cities.map(city=>offlinePackage(city.package_id)).filter(Boolean);
+  return installPackageSet(packages,`${country.title} · все города`);
 }
 async function deletePackageFiles(cache,manifest) {
   for(const file of manifest.files)await cache.delete(new URL(file.path,ROOT).href);
@@ -499,9 +832,11 @@ async function renderPackageManager() {
   $('package-manager-list').innerHTML=state.catalog.countries.map(country=>{
     const common=offlinePackage(country.package_id);
     const installedIds=countryInstalledCityIds(country.id),commonReady=isCommonInstalled(country);
+    const countryPackages=country.cities.map(city=>offlinePackage(city.package_id)).filter(Boolean);
+    const countryIncomplete=(common?.missing.length||0)+countryPackages.reduce((sum,pack)=>sum+(pack?.missing.length||0),0);
     const commonStatus=commonReady?'На устройстве':installedIds.length?'Требуется обновление':'Не на устройстве';
     return `<section class="manager-country"><div class="manager-country-head"><div><h3>${escapeHtml(country.title)}</h3><small><span class="package-status ${commonReady?'installed':''}">${commonStatus}</span><span>·</span><span>Контент страны: ${formatBytes(common?.bytes||0)}</span></small></div>
-      ${installedIds.length?`<button class="danger-button" type="button" data-remove-country="${escapeHtml(country.id)}" ${state.downloading?'disabled':''}>Удалить всё</button>`:''}</div>
+      ${installedIds.length?`<button class="danger-button" type="button" data-remove-country="${escapeHtml(country.id)}" ${state.downloading?'disabled':''}>Удалить всё</button>`:`<button class="primary-button" type="button" data-install-country="${escapeHtml(country.id)}" ${countryIncomplete||state.downloading?'disabled':''}>Скачать всё</button>`}</div>
       ${country.cities.map(city=>{
         const pack=offlinePackage(city.package_id),ready=isCityInstalled(city.package_id),hasRecord=!!installed.cities[city.package_id];
         const incomplete=(pack?.missing.length||0)+(pack?.requires||[]).reduce((sum,id)=>sum+(offlinePackage(id)?.missing.length||0),0);
@@ -528,13 +863,22 @@ function updateNetwork() {
   $('network-state').title=navigator.onLine?'Есть интернет':'Офлайн';
 }
 function setupEvents() {
-  $('back-button').addEventListener('click',event=>{location.hash=event.currentTarget.dataset.href||'#/';});
+  $('country-menu-button').addEventListener('click',openCountrySelector);
+  $('country-dialog-close').addEventListener('click',()=>$('country-dialog').close());
+  $('country-dialog').addEventListener('click',event=>{if(event.target===$('country-dialog'))$('country-dialog').close();});
+  $('country-selector-list').addEventListener('click',event=>{
+    const button=event.target.closest('[data-country-select]');if(!button)return;
+    $('country-dialog').close();location.hash=href('map',button.dataset.countrySelect);
+  });
   $('point-dialog-close').addEventListener('click',()=>$('point-dialog').close());
+  $('point-dialog').addEventListener('close',()=>window.AtlasMap?.setActivePoint?.(null));
   $('point-dialog').addEventListener('click',event=>{
     if(event.target===$('point-dialog')){$('point-dialog').close();return;}
     const play=event.target.closest('[data-play]');if(play){event.preventDefault();playAudio(play.dataset.play,play.dataset.title,{nextPath:play.dataset.nextPlay||'',nextTitle:play.dataset.nextTitle||''});}
   });
-  $('downloads-button').addEventListener('click',openManager);$('downloads-nav').addEventListener('click',openManager);
+  $('city-dialog-close').addEventListener('click',()=>{$('city-dialog').close();state.cityDialogToken++;});
+  $('city-dialog').addEventListener('click',event=>{if(event.target===$('city-dialog')){$('city-dialog').close();state.cityDialogToken++;}});
+  $('downloads-button').addEventListener('click',openManager);
   $('downloads-close').addEventListener('click',()=>$('downloads-dialog').close());
   $('downloads-dialog').addEventListener('click',event=>{if(event.target===$('downloads-dialog'))$('downloads-dialog').close();});
   $('app-main').addEventListener('click',event=>{
@@ -543,6 +887,7 @@ function setupEvents() {
   });
   $('package-manager-list').addEventListener('click',event=>{
     const install=event.target.closest('[data-install]');if(install)installCity(install.dataset.install);
+    const installCountryButton=event.target.closest('[data-install-country]');if(installCountryButton)installCountry(installCountryButton.dataset.installCountry);
     const remove=event.target.closest('[data-remove]');if(remove)removeCity(remove.dataset.remove);
     const removeCountryButton=event.target.closest('[data-remove-country]');if(removeCountryButton)removeCountry(removeCountryButton.dataset.removeCountry);
   });
@@ -551,6 +896,10 @@ function setupEvents() {
 
 async function init() {
   setupPlayer();setupEvents();updateNetwork();
+  if(location.protocol==='file:'){
+    showLocalServerHelp();
+    return;
+  }
   try {
     [state.catalog,state.offline,state.buildInfo]=await Promise.all([
       fetchJson(CATALOG_URL),fetchJson(OFFLINE_URL),fetchJson(BUILD_INFO_URL),

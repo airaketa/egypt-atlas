@@ -7,6 +7,7 @@ import argparse
 import os
 import re
 import shutil
+import webbrowser
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 
@@ -93,11 +94,31 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--directory", default="_site")
     parser.add_argument("--port", type=int, default=8000)
+    parser.add_argument(
+        "--open",
+        action="store_true",
+        dest="open_browser",
+        help="Open the local preview in the default browser after the server starts.",
+    )
     args = parser.parse_args()
 
     handler = partial(RangeRequestHandler, directory=args.directory)
-    server = ThreadingHTTPServer(("", args.port), handler)
-    print(f"Serving {os.path.abspath(args.directory)} at http://127.0.0.1:{args.port}")
+    preview_url = f"http://127.0.0.1:{args.port}/"
+    try:
+        server = ThreadingHTTPServer(("", args.port), handler)
+    except OSError as error:
+        print(f"Could not start the local server on port {args.port}: {error}")
+        print("Close the previous preview window or stop its server with Ctrl+C, then try again.")
+        return 2
+
+    print(f"Serving {os.path.abspath(args.directory)} at {preview_url}")
+    print("Press Ctrl+C to stop the local server.")
+    if args.open_browser:
+        try:
+            webbrowser.open(preview_url, new=2)
+        except webbrowser.Error as error:
+            print(f"Could not open the browser automatically: {error}")
+            print(f"Open this address manually: {preview_url}")
     try:
         server.serve_forever()
     except KeyboardInterrupt:

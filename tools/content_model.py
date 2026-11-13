@@ -108,6 +108,15 @@ class MapAsset:
 
 
 @dataclass(frozen=True)
+class CountryMapAsset:
+    country: CountryNode
+    output: Path
+    package_id: str
+    bounds: list
+    max_zoom: int
+
+
+@dataclass(frozen=True)
 class CityMapAsset:
     city: CityNode
     output: Path
@@ -269,6 +278,14 @@ class ContentTree:
         assets: list[MapAsset] = []
         for attraction in self.attractions:
             map_data = attraction.manifest.get("map", {})
+            mapped_ids = {
+                point.meta["id"]
+                for point in self.points
+                if point.attraction.path == attraction.path and point.meta.get("location")
+            }
+            mapped_ids.update(map_data.get("geoPoints", {}))
+            if not mapped_ids:
+                continue
             bounds = map_data.get("navBounds")
             archive = map_data.get("archive")
             if not archive or not bounds:
@@ -280,6 +297,25 @@ class ContentTree:
                     package_id=attraction.city.manifest["id"],
                     bounds=bounds,
                     max_zoom=int(map_data.get("maxZoom", 15)),
+                )
+            )
+        return tuple(assets)
+
+    def country_maps(self) -> tuple[CountryMapAsset, ...]:
+        assets: list[CountryMapAsset] = []
+        for country in self.countries:
+            map_data = country.manifest.get("map", {})
+            bounds = map_data.get("navBounds")
+            archive = map_data.get("archive")
+            if not archive or not bounds:
+                raise ValueError(f"Country {country.manifest['country_id']} lacks map archive/bounds")
+            assets.append(
+                CountryMapAsset(
+                    country=country,
+                    output=ROOT / archive,
+                    package_id=country.manifest["id"],
+                    bounds=bounds,
+                    max_zoom=int(map_data.get("maxZoom", 7)),
                 )
             )
         return tuple(assets)
@@ -311,5 +347,5 @@ class ContentTree:
             "points": len(self.points),
             "audio": len(self.audio_tracks()),
             "photos": len(self.photos()),
-            "maps": len(self.maps()) + len(self.city_maps()),
+            "maps": len(self.country_maps()) + len(self.maps()) + len(self.city_maps()),
         }

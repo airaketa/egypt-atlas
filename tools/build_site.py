@@ -28,6 +28,19 @@ SHELL_FILES = (
 SHELL_DIRECTORIES = ("icons", "vendor")
 
 
+def shell_sha256() -> str:
+    digest = hashlib.sha256()
+    paths = [ROOT / name for name in SHELL_FILES]
+    for directory in SHELL_DIRECTORIES:
+        paths.extend(path for path in (ROOT / directory).rglob("*") if path.is_file())
+    for path in sorted(paths, key=lambda item: item.relative_to(ROOT).as_posix()):
+        digest.update(path.relative_to(ROOT).as_posix().encode("utf-8"))
+        digest.update(b"\0")
+        digest.update(path.read_bytes())
+        digest.update(b"\0")
+    return digest.hexdigest()
+
+
 def safe_output(path: Path) -> Path:
     output = path.resolve()
     workspace = ROOT.resolve()
@@ -93,8 +106,9 @@ def git_revision() -> str:
 def build_metadata(tree: ContentTree, media_index: dict | None, release_tag: str) -> dict:
     media_payload = json.dumps(media_index or {}, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
     media_sha256 = hashlib.sha256(media_payload.encode("utf-8")).hexdigest()
+    shell_digest = shell_sha256()
     commit = git_revision()
-    seed = "\n".join((tree.catalog["content_revision"], release_tag, commit, media_sha256))
+    seed = "\n".join((tree.catalog["content_revision"], release_tag, commit, media_sha256, shell_digest))
     build_id = hashlib.sha256(seed.encode("utf-8")).hexdigest()[:12]
     files = (media_index or {}).get("files", [])
     missing = (media_index or {}).get("missing", [])
@@ -109,15 +123,39 @@ def build_metadata(tree: ContentTree, media_index: dict | None, release_tag: str
         "media_files": len(files),
         "media_missing": len(missing),
         "media_sha256": media_sha256,
+        "shell_sha256": shell_digest,
     }
 
 
-def inject_build_id(service_worker: Path, build_id: str) -> None:
+def prepare_core_maps(tree: ContentTree, output: Path, require_complete: bool) -> list[str]:
+    files = []
+    missing = []
+    for asset in tree.country_maps():
+        relative = asset.output.resolve().relative_to(ROOT.resolve())
+        destination = output / relative
+        if not destination.is_file() and asset.output.is_file():
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(asset.output, destination)
+        if destination.is_file():
+            files.append("./" + relative.as_posix())
+        else:
+            missing.append(relative.as_posix())
+    if require_complete and missing:
+        raise ValueError("Core overview maps are missing:\n" + "\n".join("  - " + item for item in missing))
+    return files
+
+
+def inject_service_worker(service_worker: Path, build_id: str, core_map_files: list[str]) -> None:
     source = service_worker.read_text(encoding="utf-8")
-    placeholder = "__ATLAS_BUILD_ID__"
-    if source.count(placeholder) != 1:
+    build_placeholder = "__ATLAS_BUILD_ID__"
+    maps_placeholder = "__ATLAS_CORE_MAP_FILES__"
+    if source.count(build_placeholder) != 1:
         raise ValueError("sw.js must contain exactly one build ID placeholder")
-    service_worker.write_text(source.replace(placeholder, build_id), encoding="utf-8")
+    if source.count(maps_placeholder) != 1:
+        raise ValueError("sw.js must contain exactly one core map placeholder")
+    source = source.replace(build_placeholder, build_id)
+    source = source.replace(maps_placeholder, json.dumps(core_map_files, ensure_ascii=False))
+    service_worker.write_text(source, encoding="utf-8")
 
 
 def build_site(output: Path, media: Path | None, require_complete: bool, release_tag: str) -> dict:
@@ -134,11 +172,13 @@ def build_site(output: Path, media: Path | None, require_complete: bool, release
     media_index = None
     if media:
         media_index = extract_media(media.resolve(), output, tree)
+    core_map_files = prepare_core_maps(tree, output, require_complete)
     result = build_content(output, require_complete=require_complete)
     metadata = build_metadata(tree, media_index, release_tag)
     metadata_path = output / "content-data" / "build-info.json"
     metadata_path.write_text(json.dumps(metadata, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    inject_build_id(output / "sw.js", metadata["build_id"])
+    inject_service_worker(output / "sw.js", metadata["build_id"], core_map_files)
+    result["core_map_files"] = core_map_files
     result["build_info"] = metadata
     print(f"Built site: {output}")
     print(f"Version: {metadata['version']} (build {metadata['build_id']})")
