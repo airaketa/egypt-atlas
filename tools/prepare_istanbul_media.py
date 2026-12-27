@@ -247,6 +247,86 @@ def license_match(photo: dict, ext: dict) -> tuple[bool, str]:
     return bool(expected_url) and expected_url == actual_cc, actual_url
 
 
+# Explicit, file-scoped exceptions independently reviewed on the Commons file
+# pages on 2026-12-28. Match every recorded API/credit field, not merely the
+# point ID; a change in any datum requires manual review again.
+REVIEWED_METADATA = [
+    ({
+        "id": "IST-HAGIA-SOPHIA-04",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Empress_Zoe_mosaic_Hagia_Sophia.jpg",
+        "actual_title": "File:Empress Zoe mosaic Hagia Sophia.jpg",
+        "expected_author": "Myrabella",
+        "actual_author": "Photographer: Myrabella",
+        "actual_author_account_links": ["Myrabella"],
+        "expected_license": "CC0 1.0",
+        "expected_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "actual_license": "Public domain",
+        "actual_license_url": "",
+        "actual_copyrighted": "False",
+        "attribution_required": "false",
+        "author_match": True,
+        "license_match": False,
+    }, "license_match", "Commons Licensing section identifies the underlying artwork as public domain "
+       "and explicitly waives rights in the digital reproduction under CC0 1.0."),
+    ({
+        "id": "IST-FENER-BALAT-02",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Phanar_Greek_Orthodox_College_-_Main_facade.jpg",
+        "actual_title": "File:Phanar Greek Orthodox College - Main facade.jpg",
+        "expected_author": "Alena Belova / Exhibo (https://exhibo.art)",
+        "actual_author": "Alena Belova for Exhibo",
+        "actual_author_account_links": [],
+        "expected_license": "CC BY-SA 4.0",
+        "expected_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "actual_license": "CC BY-SA 4.0",
+        "actual_license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "actual_copyrighted": "True",
+        "attribution_required": "true",
+        "author_match": False,
+        "license_match": True,
+    }, "author_match", "Commons Licensing section explicitly requests the credit "
+       "Alena Belova / Exhibo (https://exhibo.art), rather than the API Artist wording."),
+    ({
+        "id": "IST-GALATA-02",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Karak%C3%B6y_-_Beyo%C4%9Flu_T%C3%BCnel.jpg",
+        "actual_title": "File:Karaköy - Beyoğlu Tünel.jpg",
+        "expected_author": "akk_rus",
+        "actual_author": "https://www.flickr.com/photos/akras/",
+        "actual_author_account_links": [],
+        "expected_license": "CC BY 2.0",
+        "expected_license_url": "https://creativecommons.org/licenses/by/2.0/",
+        "actual_license": "CC BY 2.0",
+        "actual_license_url": "https://creativecommons.org/licenses/by/2.0",
+        "actual_copyrighted": "True",
+        "attribution_required": "true",
+        "author_match": False,
+        "license_match": True,
+    }, "author_match", "Commons Licensing section identifies the original Flickr uploader as akk_rus "
+       "and documents the Flickr CC BY 2.0 license review."),
+]
+
+
+def apply_reviewed_metadata(row: dict) -> None:
+    """Accept only a fully matched, reviewed discrepancy and record the evidence."""
+    for expected, field, reason in REVIEWED_METADATA:
+        if all(row.get(key) == value for key, value in expected.items()):
+            row["api_author_match"] = row["author_match"]
+            row["api_license_match"] = row["license_match"]
+            row[field] = True
+            row["manual_metadata_review"] = {
+                "source_url": row["source_url"], "reviewed_on": "2026-12-28", "reason": reason,
+                "matched_discrepancy": field,
+            }
+            return
+
+
+def commons_image_url(url: str) -> bool:
+    """Allow only the official Commons originals and thumbnails HTTPS CDN hosts."""
+    parsed = urllib.parse.urlsplit(url)
+    return (parsed.scheme == "https"
+            and parsed.netloc in ("upload.wikimedia.org", "thumb.wikimedia.org")
+            and parsed.path.startswith("/wikipedia/commons/"))
+
+
 def prepare_photos() -> None:
     tree = ContentTree()
     assets(tree, "turkey", False)
@@ -294,17 +374,20 @@ def prepare_photos() -> None:
                             "actual_copyrighted": ext.get("Copyrighted", {}).get("value"),
                             "attribution_required": ext.get("AttributionRequired", {}).get("value"),
                             "author_match": auth_ok, "license_match": lic_ok, "mime": info.get("mime")})
-                if not auth_ok or not lic_ok:
+                apply_reviewed_metadata(row)
+                if not row["author_match"] or not row["license_match"]:
                     raise ValueError("Authorship or license mismatch; manual review needed")
                 if p.get("attribution_status") != "verified" or not p.get("credit"):
                     raise ValueError("Missing previously reviewed credit in repository")
                 url = info.get("thumburl") or info["url"]
-                if not url.startswith("https://upload.wikimedia.org/"):
+                if not commons_image_url(url):
                     raise ValueError("Unexpected Commons image URL: " + url)
                 row["image_url"] = url
                 # Do not trust a stray existing image: fetch the matched source.
                 req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Accept": "image/jpeg,image/png,image/webp,image/*"})
                 with open_with_retries(req, timeout=40, retries=4, label="Commons image") as response:
+                    if not commons_image_url(response.geturl()):
+                        raise ValueError("Unexpected redirected Commons image URL: " + response.geturl())
                     mime = response.headers.get("Content-Type", "").split(";", 1)[0].lower()
                     if not mime.startswith("image/"):
                         raise ValueError("Not an image response: " + mime)
