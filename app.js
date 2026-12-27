@@ -285,7 +285,7 @@ function photoCreditHtml(photo,showLegacySource=false) {
   const label=photoCreditLabel(photo);
   if(!label)return showLegacySource&&source?`<a class="source-link" href="${escapeHtml(source)}" target="_blank" rel="noopener">Источник фотографии ↗</a>`:'';
   const title=(photo.source_filename||'Wikimedia Commons').replaceAll('_',' ');
-  return `<p class="source-link">Фото: ${escapeHtml(label)}${source?` · <a href="${escapeHtml(source)}" target="_blank" rel="noopener">${escapeHtml(title)} ↗</a>`:''}${license?` · <a href="${escapeHtml(license)}" target="_blank" rel="noopener">Лицензия ↗</a>`:''}</p>`;
+  return `<p class="source-link">${photo.review_status==='metadata_reviewed_image_unverified'&&photo.accuracy_note?escapeHtml(photo.accuracy_note)+' · ':''}Фото: ${escapeHtml(label)}${source?` · <a href="${escapeHtml(source)}" target="_blank" rel="noopener">${escapeHtml(title)} ↗</a>`:''}${license?` · <a href="${escapeHtml(license)}" target="_blank" rel="noopener">Лицензия ↗</a>`:''}</p>`;
 }
 function pointList(route,attraction,points) {
   return `<div class="points-list">${points.map((point,index)=>`<a class="point-card" href="${href('point',route.countryId,route.cityId,attraction.id,point.id)}">
@@ -497,6 +497,7 @@ function openPointDialog(route,attraction,programPoints,pointId) {
     </div>
     <div class="point-dialog-body">
       ${photoCreditHtml(photo)}
+      ${attraction.map?.qaNotice&&point.location?.note?`<p class="point-dialog-details-location"><strong>Метка на карте:</strong> ${escapeHtml(point.location.note)}</p>`:''}
       <div class="point-dialog-actions"><button class="primary-button" type="button" data-play="${escapeHtml(main.audio)}" data-title="${escapeHtml(point.title)}" data-next-play="${escapeHtml(more.audio)}" data-next-title="${escapeHtml(point.title)} · Хочу узнать больше"><span data-play-glyph>▶</span> Основной рассказ</button>
       <button class="secondary-button" type="button" data-play="${escapeHtml(more.audio)}" data-title="${escapeHtml(point.title)} · Хочу узнать больше"><span data-play-glyph>▶</span> Хочу узнать больше</button></div>
       <details class="point-dialog-text"><summary>Подробнее и тексты рассказов</summary><p class="point-dialog-details-location"><strong>Где слушать:</strong> ${escapeHtml(point.where_to_listen||'У памятника, не мешая проходу.')}</p><h3>Основной рассказ</h3><p class="narration-text">${escapeHtml(main.text)}</p><h3>Хочу узнать больше</h3><p class="narration-text">${escapeHtml(more.text)}</p>${sources.length?`<p>${sources.map(url=>`<a class="source-link" href="${escapeHtml(url)}" target="_blank" rel="noopener">Источник-кандидат ↗</a>`).join('<br>')}</p>`:''}</details>
@@ -545,6 +546,7 @@ async function renderPoint(route) {
       <div class="point-copy"><h1>${escapeHtml(point.title)}</h1>
       ${point.summary?`<p class="point-page-summary">${escapeHtml(point.summary)}</p>`:''}
       <p class="listen-note"><strong>Где слушать:</strong> ${escapeHtml(point.where_to_listen||'У памятника, не мешая проходу.')}</p>
+      ${attraction.map?.qaNotice&&point.location?.note?`<p class="point-dialog-details-location"><strong>Метка на карте:</strong> ${escapeHtml(point.location.note)}</p>`:''}
       <button class="primary-button" type="button" data-play="${escapeHtml(main.audio)}" data-title="${escapeHtml(point.title)}" data-next-play="${escapeHtml(more.audio)}" data-next-title="${escapeHtml(point.title)} · Хочу узнать больше"><span data-play-glyph>▶</span> Слушать основной рассказ</button></div></div>
     <details class="narration narration-details"><summary>Текст основного рассказа</summary><div class="narration-details-body"><p class="narration-text">${escapeHtml(main.text)}</p></div></details>
     <section class="continue-card">

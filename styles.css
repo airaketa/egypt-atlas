@@ -445,3 +445,6 @@ body.audio-active .city-dialog { bottom: calc(205px + var(--safe-bottom)); max-h
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .001ms !important; transition-duration: .001ms !important; }
 }
+
+/* Honest map precision for editorially reviewed, field-unverified routes. */
+.map-stage .map-note.map-qa-note { white-space: normal; overflow: visible; text-overflow: clip; }

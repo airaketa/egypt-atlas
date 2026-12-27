@@ -6,27 +6,29 @@
     "main": {
       "text": "main.txt",
       "status": "source_reviewed",
-      "words": 102,
+      "words": 108,
       "estimated_minutes": 0.8,
       "audio": "audio/main.mp3",
-      "text_sha256": "e2961059b0e7693ba3b1789b971258e97349bf1ed7f3cf67a354112974f33990"
+      "text_sha256": "4c1e3177c80ba40c4b48bc8db2bd3727b484f4d2e88f92b2b214c0867164f7a3"
     },
     "learn_more": {
       "text": "learn_more.txt",
       "status": "source_reviewed",
-      "words": 150,
+      "words": 155,
       "estimated_minutes": 1.2,
       "audio": "audio/learn_more.mp3",
-      "text_sha256": "ea9a81c7de457dbcf4970c98e517ff1afc750d5a3b65070b9441b05e858ef663"
+      "text_sha256": "805e46fbb29654f32e29106aed521f4ae8a90a714fe89f28944d0bbcc4d00a7e"
     }
   },
   "source_candidates_unchecked": [
     "https://ec-patr.org/en/holy-temples/patriarchal-temple/history-of-the-temple-st-george/",
-    "https://goturkiye.com/blog/orthodox-churches-in-istanbul"
+    "https://goturkiye.com/blog/orthodox-churches-in-istanbul",
+    "https://www.vatican.va/content/john-paul-ii/en/letters/2004/documents/hf_jp-ii_let_20041127_consegna-reliquie.html"
   ],
   "sources_checked": [
     "https://ec-patr.org/en/holy-temples/patriarchal-temple/history-of-the-temple-st-george/",
-    "https://goturkiye.com/blog/orthodox-churches-in-istanbul"
+    "https://goturkiye.com/blog/orthodox-churches-in-istanbul",
+    "https://www.vatican.va/content/john-paul-ii/en/letters/2004/documents/hf_jp-ii_let_20041127_consegna-reliquie.html"
   ],
   "factcheck_status": "source_reviewed_field_unverified",
   "summary": "Православная кафедра Константинополя и история храма, ставшего ее домом в начале XVII века.",
@@ -36,7 +38,8 @@
     "lat": 41.02913,
     "note": "Приблизительное положение комплекса, не прохода внутрь.",
     "source": "https://en.wikipedia.org/wiki/Church_of_St._George,_Istanbul",
-    "precision": "approx_plan"
+    "precision": "approx_plan",
+    "qa_basis": "published_object_or_address_anchor"
   },
   "map_note": {
     "status": "B",
@@ -48,13 +51,15 @@
       "source_url": "https://commons.wikimedia.org/wiki/File:Church_of_St._George%2C_Istanbul_%28August_2010%29.jpg",
       "source_filename": "Church of St. George, Istanbul (August 2010).jpg",
       "download_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Church_of_St._George%2C_Istanbul_%28August_2010%29.jpg",
-      "accuracy_note": "Вид объекта; не гарантирует точного совпадения с местом прослушивания. Klearchos Kapoutsis, CC BY 2.0. https://creativecommons.org/licenses/by/2.0/",
+      "accuracy_note": "Вид объекта; не гарантирует точного совпадения с местом прослушивания.",
       "author": "Klearchos Kapoutsis",
       "license": "CC BY 2.0",
       "license_url": "https://creativecommons.org/licenses/by/2.0/",
       "credit": "Klearchos Kapoutsis / Wikimedia Commons / CC BY 2.0 — https://commons.wikimedia.org/wiki/File:Church_of_St._George%2C_Istanbul_%28August_2010%29.jpg",
       "path": "content/countries/turkey/cities/istanbul/attractions/fener-balat/points/IST-FENER-BALAT-01/photo.jpg",
-      "review_status": "candidate"
+      "review_status": "metadata_reviewed_image_unverified",
+      "attribution_status": "verified"
     }
-  }
+  },
+  "qa_review": "editorial_recheck_2026-12-27_field_unverified"
 }

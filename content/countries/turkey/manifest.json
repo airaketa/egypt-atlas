@@ -5,7 +5,7 @@
   "country_id": "turkey",
   "title": "Турция · общий контент",
   "language": "ru",
-  "revision": "istanbul-2026-12-27-source-v1",
+  "revision": "istanbul-2026-12-27-source-v2-qa",
   "type": "content-only",
   "install_policy": "shared_dependency_install_once",
   "gps_optional": true,
@@ -87,5 +87,6 @@
   "factcheck_status": "source_reviewed_field_unverified",
   "editorial_policy": "evergreen_audio_only",
   "stories": "stories/manifest.json",
-  "content_type": "country"
+  "content_type": "country",
+  "qa_review": "editorial_recheck_2026-12-27_field_unverified"
 }

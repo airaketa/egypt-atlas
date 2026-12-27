@@ -28,7 +28,8 @@
   "sources_checked": [
     "https://www.ktb.gov.tr/EN-113764/topkapi-palace.html",
     "https://www.archnet.org/sites/10498",
-    "https://www.archnet.org/sites/14940"
+    "https://www.archnet.org/sites/14940",
+    "https://www.millisaraylar.gov.tr/Lokasyon/2/Topkapi-Sarayi?culture=en-US"
   ],
   "factcheck_status": "source_reviewed_field_unverified",
   "summary": "Сады, камерные павильоны и панорама столицы на границе морей.",
@@ -38,7 +39,8 @@
     "lat": 41.01427,
     "note": "Приблизительная позиция фотографии Багдадского павильона, обозначающая район террасы.",
     "source": "https://commons.wikimedia.org/wiki/File:Istanbul_Topkap%C4%B1_Palace_Baghdad_Kiosk_IMG_8181_1920.jpg",
-    "precision": "approx_plan"
+    "precision": "approx_plan",
+    "qa_basis": "published_object_or_address_anchor"
   },
   "map_note": {
     "status": "B",
@@ -56,7 +58,9 @@
       "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "credit": "Alexxx1979 / Wikimedia Commons — CC BY-SA 4.0",
       "path": "content/countries/turkey/cities/istanbul/attractions/topkapi-palace/points/IST-TOPKAPI-PALACE-07/photo.jpg",
-      "review_status": "candidate"
+      "review_status": "metadata_reviewed_image_unverified",
+      "attribution_status": "verified"
     }
-  }
+  },
+  "qa_review": "editorial_recheck_2026-12-27_field_unverified"
 }

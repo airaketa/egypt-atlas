@@ -9,7 +9,7 @@
       "words": 113,
       "estimated_minutes": 0.9,
       "audio": "audio/main.mp3",
-      "text_sha256": "13a554eee69004ea415444e7a83e259a6ac7d081d9261933b990c4ea9ae8a3bf"
+      "text_sha256": "064e68b9d4e0fa4225e99c8f9e5d03f8ee157dfc1a4cdd85c0edda139149e402"
     },
     "learn_more": {
       "text": "learn_more.txt",
@@ -17,7 +17,7 @@
       "words": 163,
       "estimated_minutes": 1.3,
       "audio": "audio/learn_more.mp3",
-      "text_sha256": "53e6559c2ff882ad04892f8969fe1d3969f11e08c11628681436558c05e83558"
+      "text_sha256": "2d72dbe9058ccb207fed1b926a248876d255bfc525c582aa81691e1b7e830472"
     }
   },
   "source_candidates_unchecked": [
@@ -30,13 +30,14 @@
   ],
   "factcheck_status": "source_reviewed_field_unverified",
   "summary": "Граница двух городских силуэтов и одно из самых узнаваемых мест рыбалки в Стамбуле.",
-  "where_to_listen": "На пешеходной стороне моста, вне потока людей; смотри на Золотой Рог.",
+  "where_to_listen": "На пешеходной стороне моста, вне потока людей; смотрите на Золотой Рог.",
   "location": {
     "lng": 28.973876,
     "lat": 41.020654,
     "note": "Координаты места съемки на мосту из метаданных Commons.",
     "source": "https://commons.wikimedia.org/wiki/File:Fishermen_on_Galata_Bridge.JPG",
-    "precision": "photo_viewpoint"
+    "precision": "photo_viewpoint",
+    "qa_basis": "photograph_camera_location"
   },
   "map_note": {
     "status": "A",
@@ -48,13 +49,15 @@
       "source_url": "https://commons.wikimedia.org/wiki/File:Fishermen_on_Galata_Bridge.JPG",
       "source_filename": "Fishermen on Galata Bridge.JPG",
       "download_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Fishermen_on_Galata_Bridge.JPG",
-      "accuracy_note": "Вид объекта; не гарантирует точного совпадения с местом прослушивания. Martin Falbisoner, CC BY-SA 4.0. https://creativecommons.org/licenses/by-sa/4.0/",
+      "accuracy_note": "Вид объекта; не гарантирует точного совпадения с местом прослушивания.",
       "author": "Martin Falbisoner",
       "license": "CC BY-SA 4.0",
       "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "credit": "Martin Falbisoner / Wikimedia Commons / CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Fishermen_on_Galata_Bridge.JPG",
       "path": "content/countries/turkey/cities/istanbul/attractions/galata/points/IST-GALATA-01/photo.jpg",
-      "review_status": "candidate"
+      "review_status": "metadata_reviewed_image_unverified",
+      "attribution_status": "verified"
     }
-  }
+  },
+  "qa_review": "editorial_recheck_2026-12-27_field_unverified"
 }

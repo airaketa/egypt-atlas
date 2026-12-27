@@ -6,29 +6,31 @@
     "main": {
       "text": "main.txt",
       "status": "source_reviewed",
-      "words": 113,
+      "words": 111,
       "estimated_minutes": 0.9,
       "audio": "audio/main.mp3",
-      "text_sha256": "3bf671b9ddd085c9ef15cf1451a85c981d8fdf846265e3ce0fdbff86f59103ea"
+      "text_sha256": "f568f20ead26e2765f24bece4459d56c7269e3b3249582047cd975e8424e9254"
     },
     "learn_more": {
       "text": "learn_more.txt",
       "status": "source_reviewed",
-      "words": 149,
+      "words": 139,
       "estimated_minutes": 1.1,
       "audio": "audio/learn_more.mp3",
-      "text_sha256": "b6979d84da11cf3736f650ffe1a4c0fe9106b82fd62c304c235fa492ff6285e5"
+      "text_sha256": "646d1cd66c73affdc074480d833d4a32edd6120c32b0ded804807a4ea9fe10e0"
     }
   },
   "source_candidates_unchecked": [
     "https://www.archnet.org/sites/2024",
     "https://www.islamicarchitecturalheritage.com/listings/suleymaniye-mosque",
-    "https://istanbuldakicamiler.com/mosques/suleymaniye-mosque/"
+    "https://istanbuldakicamiler.com/mosques/suleymaniye-mosque/",
+    "https://www.archnet.org/collections/2368?media_content_id=97434"
   ],
   "sources_checked": [
     "https://www.archnet.org/sites/2024",
     "https://www.islamicarchitecturalheritage.com/listings/suleymaniye-mosque",
-    "https://istanbuldakicamiler.com/mosques/suleymaniye-mosque/"
+    "https://istanbuldakicamiler.com/mosques/suleymaniye-mosque/",
+    "https://www.archnet.org/collections/2368?media_content_id=97434"
   ],
   "factcheck_status": "source_reviewed_field_unverified",
   "summary": "Свет, купольная конструкция и пространство общей молитвы.",
@@ -38,7 +40,8 @@
     "lat": 41.0161,
     "note": "Ориентир на местности по положению исторического объекта; не точка входа и не навигация по комнатам.",
     "source": "https://www.geonames.org/6947681/sueleymaniye-moschee.html",
-    "precision": "approx_plan"
+    "precision": "approx_plan",
+    "qa_basis": "published_object_or_address_anchor"
   },
   "map_note": {
     "status": "B",
@@ -56,7 +59,9 @@
       "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
       "credit": "İhsan Deniz Kılıçoğlu / Wikimedia Commons — CC BY-SA 3.0",
       "path": "content/countries/turkey/cities/istanbul/attractions/suleymaniye/points/IST-SULEYMANIYE-02/photo.jpg",
-      "review_status": "candidate"
+      "review_status": "metadata_reviewed_image_unverified",
+      "attribution_status": "verified"
     }
-  }
+  },
+  "qa_review": "editorial_recheck_2026-12-27_field_unverified"
 }

@@ -6,10 +6,10 @@
     "main": {
       "text": "main.txt",
       "status": "source_reviewed",
-      "words": 118,
-      "estimated_minutes": 0.9,
+      "words": 126,
+      "estimated_minutes": 1.0,
       "audio": "audio/main.mp3",
-      "text_sha256": "5a7d12d7cbbe3a4df28c7d896f9774a0e008aa5808ffd2a75fffb3ff46c66a8b"
+      "text_sha256": "d2c981577bca0063d6edf30e6cfc351a5589fb42a11012d6657bad3e1e5c1532"
     },
     "learn_more": {
       "text": "learn_more.txt",
@@ -22,11 +22,13 @@
   },
   "source_candidates_unchecked": [
     "https://next.archnet.org/sites/2017",
-    "https://collections.agakhanmuseum.org/collection/artifact/akm862"
+    "https://collections.agakhanmuseum.org/collection/artifact/akm862",
+    "https://islamansiklopedisi.org.tr/rustem-pasa-kulliyesi--istanbul"
   ],
   "sources_checked": [
     "https://next.archnet.org/sites/2017",
-    "https://collections.agakhanmuseum.org/collection/artifact/akm862"
+    "https://collections.agakhanmuseum.org/collection/artifact/akm862",
+    "https://islamansiklopedisi.org.tr/rustem-pasa-kulliyesi--istanbul"
   ],
   "factcheck_status": "source_reviewed_field_unverified",
   "summary": "Мечеть поднята над торговым кварталом, а не отделена от него.",
@@ -36,7 +38,9 @@
     "lat": 41.01768,
     "note": "Ориентир на местности по положению исторического объекта; не точка входа и не навигация по комнатам.",
     "source": "https://mapcarta.com/37062668",
-    "precision": "approx_plan"
+    "precision": "approx_plan",
+    "qa_basis": "published_object_or_address_anchor",
+    "qa_crosscheck_source": "https://mapcarta.com/W175518494"
   },
   "map_note": {
     "status": "B",
@@ -54,7 +58,9 @@
       "license_url": "https://creativecommons.org/licenses/by/2.0/",
       "credit": "Carol Beatriz / Wikimedia Commons — CC BY 2.0",
       "path": "content/countries/turkey/cities/istanbul/attractions/rustem-pasha/points/IST-RUSTEM-PASHA-01/photo.jpg",
-      "review_status": "candidate"
+      "review_status": "metadata_reviewed_image_unverified",
+      "attribution_status": "verified"
     }
-  }
+  },
+  "qa_review": "editorial_recheck_2026-12-27_field_unverified"
 }

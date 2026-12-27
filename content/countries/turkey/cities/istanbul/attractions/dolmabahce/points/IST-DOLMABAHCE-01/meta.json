@@ -6,10 +6,10 @@
     "main": {
       "text": "main.txt",
       "status": "source_reviewed",
-      "words": 109,
-      "estimated_minutes": 0.8,
+      "words": 114,
+      "estimated_minutes": 0.9,
       "audio": "audio/main.mp3",
-      "text_sha256": "79a0d549211a1abbc968cf1bc3e97074afdae209dfaf3f84c828c6732e3430cb"
+      "text_sha256": "0cc73768a2a8cdad2637cf4e9fad2d5fc43c90a93c398540b2512a2c15606691"
     },
     "learn_more": {
       "text": "learn_more.txt",
@@ -17,26 +17,30 @@
       "words": 157,
       "estimated_minutes": 1.2,
       "audio": "audio/learn_more.mp3",
-      "text_sha256": "c4e76be9e48349bc1d8e3cf9484accada02ea53c8a64f6af1a7d31a88c19c5dd"
+      "text_sha256": "f5234f1431b8668b67c1b7b7f7730d50fecdcc62d1d83224ed151e2a5cf16c47"
     }
   },
   "source_candidates_unchecked": [
     "https://www.millisaraylar.gov.tr/Lokasyon/3/Dolmabahce-Sarayi?culture=en",
-    "https://www.ktb.gov.tr/EN-103973/istanbul---dolmabahce-palace.html"
+    "https://www.ktb.gov.tr/EN-103973/istanbul---dolmabahce-palace.html",
+    "https://www.ktb.gov.tr/EN-113763/dolmabahce-palace.html"
   ],
   "sources_checked": [
     "https://www.millisaraylar.gov.tr/Lokasyon/3/Dolmabahce-Sarayi?culture=en",
-    "https://www.ktb.gov.tr/EN-103973/istanbul---dolmabahce-palace.html"
+    "https://www.ktb.gov.tr/EN-103973/istanbul---dolmabahce-palace.html",
+    "https://www.ktb.gov.tr/EN-113763/dolmabahce-palace.html"
   ],
   "factcheck_status": "source_reviewed_field_unverified",
   "summary": "Ансамбль нового дворца султанов и позднеосманская часовая башня.",
-  "where_to_listen": "У часовой башни в общедоступной зоне перед дворцовой оградой.",
+  "where_to_listen": "У часовой башни или с ближайшего доступного подхода к башне перед дворцом.",
   "location": {
     "lng": 28.996436,
     "lat": 41.037608,
     "note": "Положение башни; конкретный вход зависит от организации посещения.",
     "source": "https://en.wikipedia.org/wiki/Dolmabah%C3%A7e_Clock_Tower",
-    "precision": "approx_plan"
+    "precision": "approx_plan",
+    "qa_basis": "published_object_or_address_anchor",
+    "qa_crosscheck_source": "https://mapcarta.com/W263949143"
   },
   "map_note": {
     "status": "B",
@@ -48,13 +52,15 @@
       "source_url": "https://commons.wikimedia.org/wiki/File:Dolmabah%C3%A7e_Palace_Clock_Tower.jpg",
       "source_filename": "Dolmabahçe Palace Clock Tower.jpg",
       "download_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Dolmabah%C3%A7e_Palace_Clock_Tower.jpg",
-      "accuracy_note": "Вид объекта; не гарантирует точного совпадения с местом прослушивания. Khalid Mahmood, CC BY-SA 3.0. https://creativecommons.org/licenses/by-sa/3.0/",
+      "accuracy_note": "Вид объекта; не гарантирует точного совпадения с местом прослушивания.",
       "author": "Khalid Mahmood",
       "license": "CC BY-SA 3.0",
       "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
       "credit": "Khalid Mahmood / Wikimedia Commons / CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File:Dolmabah%C3%A7e_Palace_Clock_Tower.jpg",
       "path": "content/countries/turkey/cities/istanbul/attractions/dolmabahce/points/IST-DOLMABAHCE-01/photo.jpg",
-      "review_status": "candidate"
+      "review_status": "metadata_reviewed_image_unverified",
+      "attribution_status": "verified"
     }
-  }
+  },
+  "qa_review": "editorial_recheck_2026-12-27_field_unverified"
 }

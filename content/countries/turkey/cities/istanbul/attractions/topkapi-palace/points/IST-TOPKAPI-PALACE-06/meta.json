@@ -14,10 +14,10 @@
     "learn_more": {
       "text": "learn_more.txt",
       "status": "source_reviewed",
-      "words": 153,
+      "words": 155,
       "estimated_minutes": 1.2,
       "audio": "audio/learn_more.mp3",
-      "text_sha256": "506ff3acd800f8d8cddaad586e7a078df6549174c40a9b68a56f8df15510a931"
+      "text_sha256": "db0818e7deb90bba1d8c3e7221844d8bbb7ae41f55e0471ee2fc44cba9089086"
     }
   },
   "source_candidates_unchecked": [
@@ -28,7 +28,8 @@
   "sources_checked": [
     "https://www.ktb.gov.tr/EN-113764/topkapi-palace.html",
     "https://www.archnet.org/sites/10492",
-    "https://goturkiye.com/faith/sacred-relics-topkapi-palace"
+    "https://goturkiye.com/faith/sacred-relics-topkapi-palace",
+    "https://www.millisaraylar.gov.tr/Lokasyon/2/Topkapi-Sarayi?culture=en-US"
   ],
   "factcheck_status": "source_reviewed_field_unverified",
   "summary": "Два разных вида дворцового богатства: драгоценности власти и почитаемые реликвии.",
@@ -38,7 +39,8 @@
     "lat": 41.01359,
     "note": "Метка павильона священных реликвий; сокровищница в другой части третьего двора. Это две тематически объединенные экспозиции, не единое помещение.",
     "source": "https://commons.wikimedia.org/wiki/Category:Chamber_of_the_Holy_Mantle_(Topkap%C4%B1_Saray%C4%B1)",
-    "precision": "approx_plan"
+    "precision": "approx_plan",
+    "qa_basis": "published_object_or_address_anchor"
   },
   "map_note": {
     "status": "B",
@@ -56,7 +58,9 @@
       "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "credit": "LBM1948 / Wikimedia Commons — CC BY-SA 4.0",
       "path": "content/countries/turkey/cities/istanbul/attractions/topkapi-palace/points/IST-TOPKAPI-PALACE-06/photo.jpg",
-      "review_status": "candidate"
+      "review_status": "metadata_reviewed_image_unverified",
+      "attribution_status": "verified"
     }
-  }
+  },
+  "qa_review": "editorial_recheck_2026-12-27_field_unverified"
 }

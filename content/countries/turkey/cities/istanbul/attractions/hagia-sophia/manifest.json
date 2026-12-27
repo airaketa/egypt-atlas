@@ -49,37 +49,42 @@
       "IST-HAGIA-SOPHIA-01": {
         "lng": 28.9789,
         "lat": 41.0083,
-        "note": "Приблизительное положение объекта по плану; метка не указывает точку допуска или точную позицию внутри.",
-        "source": "https://www.archnet.org/sites/1989",
-        "precision": "approx_plan"
+        "note": "Приблизительная внешняя точка обзора здания с западной стороны. Не действующий вход и не координаты самого купола.",
+        "source": "https://www.geonames.org/6947665/hagia-sophia.html",
+        "precision": "approx_plan",
+        "qa_basis": "approximate_plan_not_field_checked"
       },
       "IST-HAGIA-SOPHIA-02": {
         "lng": 28.98006,
         "lat": 41.00859,
         "note": "Приблизительное положение объекта по плану; метка не указывает точку допуска или точную позицию внутри.",
         "source": "https://www.archnet.org/sites/1989",
-        "precision": "approx_plan"
+        "precision": "approx_plan",
+        "qa_basis": "approximate_plan_not_field_checked"
       },
       "IST-HAGIA-SOPHIA-03": {
         "lng": 28.97988,
         "lat": 41.00837,
         "note": "Приблизительное положение объекта по плану; метка не указывает точку допуска или точную позицию внутри.",
         "source": "https://www.sussex.ac.uk/byzantine/mosaic/view/structure/id/1",
-        "precision": "approx_plan"
+        "precision": "approx_plan",
+        "qa_basis": "approximate_plan_not_field_checked"
       },
       "IST-HAGIA-SOPHIA-04": {
         "lng": 28.9804,
         "lat": 41.00843,
         "note": "Приблизительное положение объекта по плану; метка не указывает точку допуска или точную позицию внутри.",
         "source": "https://www.sussex.ac.uk/byzantine/mosaic/view/structure/id/1",
-        "precision": "approx_plan"
+        "precision": "approx_plan",
+        "qa_basis": "approximate_plan_not_field_checked"
       },
       "IST-HAGIA-SOPHIA-05": {
         "lng": 28.9803,
         "lat": 41.00872,
         "note": "Приблизительное положение объекта по плану; метка не указывает точку допуска или точную позицию внутри.",
         "source": "https://www.archnet.org/sites/1989",
-        "precision": "approx_plan"
+        "precision": "approx_plan",
+        "qa_basis": "approximate_plan_not_field_checked"
       }
     },
     "image": "content/countries/turkey/cities/istanbul/attractions/hagia-sophia/map-plan.svg",
@@ -123,6 +128,8 @@
     ],
     "navPaddingMeters": 350,
     "nearbyRadiusMeters": 450,
-    "archive": "content/countries/turkey/cities/istanbul/attractions/hagia-sophia/map.pmtiles"
-  }
+    "archive": "content/countries/turkey/cities/istanbul/attractions/hagia-sophia/map.pmtiles",
+    "qaNotice": "Метки — ориентиры, не точный маршрут."
+  },
+  "qa_review": "editorial_recheck_2026-12-27_field_unverified"
 }

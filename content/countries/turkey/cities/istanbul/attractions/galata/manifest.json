@@ -41,21 +41,26 @@
         "lat": 41.020654,
         "note": "Координаты места съемки на мосту из метаданных Commons.",
         "source": "https://commons.wikimedia.org/wiki/File:Fishermen_on_Galata_Bridge.JPG",
-        "precision": "photo_viewpoint"
+        "precision": "photo_viewpoint",
+        "qa_basis": "photograph_camera_location"
       },
       "IST-GALATA-02": {
         "lng": 28.9739,
         "lat": 41.0228,
         "note": "Положение нижней станции, не точный вход.",
         "source": "https://en.wikipedia.org/wiki/Karak%C3%B6y_(T%C3%BCnel)",
-        "precision": "approx_plan"
+        "precision": "approx_plan",
+        "qa_basis": "published_object_or_address_anchor",
+        "qa_crosscheck_source": "https://mapcarta.com/N31678662"
       },
       "IST-GALATA-03": {
         "lng": 28.974156,
         "lat": 41.025656,
         "note": "Центр сооружения, не вход или смотровая площадка.",
         "source": "https://en.wikipedia.org/wiki/Galata_Tower",
-        "precision": "approx_plan"
+        "precision": "approx_plan",
+        "qa_basis": "published_object_or_address_anchor",
+        "qa_crosscheck_source": "https://mapcarta.com/26241002"
       }
     },
     "image": "content/countries/turkey/cities/istanbul/attractions/galata/map-plan.svg",
@@ -91,6 +96,8 @@
     ],
     "navPaddingMeters": 350,
     "nearbyRadiusMeters": 450,
-    "archive": "content/countries/turkey/cities/istanbul/attractions/galata/map.pmtiles"
-  }
+    "archive": "content/countries/turkey/cities/istanbul/attractions/galata/map.pmtiles",
+    "qaNotice": "Метки — ориентиры, не точный маршрут."
+  },
+  "qa_review": "editorial_recheck_2026-12-27_field_unverified"
 }

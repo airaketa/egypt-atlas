@@ -6,55 +6,65 @@
     "main": {
       "text": "main.txt",
       "status": "source_reviewed",
-      "words": 111,
-      "estimated_minutes": 0.9,
+      "words": 110,
+      "estimated_minutes": 0.8,
       "audio": "audio/main.mp3",
-      "text_sha256": "b37c51ca481f07f38761c6ecc16969052e0ef350407af60259b4162b02f61e53"
+      "text_sha256": "be0742ca417c178537462421160493214fe65ef6aaae32986f139d78f2f4b19f"
     },
     "learn_more": {
       "text": "learn_more.txt",
       "status": "source_reviewed",
-      "words": 161,
-      "estimated_minutes": 1.2,
+      "words": 182,
+      "estimated_minutes": 1.4,
       "audio": "audio/learn_more.mp3",
-      "text_sha256": "c484f0420abf146027a2efbae3142e6d6f245efb87ac030fcdfed54a5c28afd7"
+      "text_sha256": "4a744c125db43167b2c837c6591c46d20c85452aa825ca050a4ea1d66017753d"
     }
   },
   "source_candidates_unchecked": [
     "https://istanbulseninhaber.ibb.istanbul/haber-detay/balat-sokaklarinda-tarihi-bir-yolculuk",
-    "https://goturkiye.com/architecture/local-architectural-styles"
+    "https://goturkiye.com/architecture/local-architectural-styles",
+    "https://www.eeas.europa.eu/sites/default/files/documents/2025/photobook_13_haziran.pdf#page=29",
+    "https://balatsinagoglari.com/sinagoglar/balat-ahrida-sinagogu/",
+    "https://goturkiye.com/faith/jewish-heritage-in-turkiye"
   ],
   "sources_checked": [
-    "https://istanbulseninhaber.ibb.istanbul/haber-detay/balat-sokaklarinda-tarihi-bir-yolculuk",
-    "https://goturkiye.com/architecture/local-architectural-styles"
+    "https://goturkiye.com/architecture/local-architectural-styles",
+    "https://www.eeas.europa.eu/sites/default/files/documents/2025/photobook_13_haziran.pdf#page=29",
+    "https://balatsinagoglari.com/sinagoglar/balat-ahrida-sinagogu/",
+    "https://goturkiye.com/faith/jewish-heritage-in-turkiye",
+    "https://istanbulseninhaber.ibb.istanbul/haber-detay/balat-sokaklarinda-tarihi-bir-yolculuk"
   ],
   "factcheck_status": "source_reviewed_field_unverified",
   "summary": "Жилая архитектура квартала, многоконфессиональное прошлое и современное переосмысление.",
-  "where_to_listen": "На Киремит-джаддеси или соседних общедоступных дорожках; не заходи в жилые дома.",
+  "where_to_listen": "На Киремит-джаддеси или соседних общедоступных дорожках; не заходите в жилые дома.",
   "location": {
-    "lng": 28.9485,
-    "lat": 41.0294,
-    "note": "Ориентир улицы; мозаика жилых фасадов, не конкретный дом.",
-    "source": "https://turkoloco.com/blog/balat-colorful-houses-gps-coordinates-photo-map/",
-    "precision": "approx_plan"
+    "lng": 28.947626,
+    "lat": 41.02954,
+    "note": "Приблизительный ориентир на участок Киремит-джаддеси возле дома 34, рядом с обозначенной на карте группой разноцветных домов. Не вход в жилой дом.",
+    "source": "https://yandex.com/maps/11508/istanbul/house/kiremit_cad_34/ZkEYfwNnT0cBQFprfXxzeHlnZA%3D%3D/",
+    "precision": "approx_plan",
+    "qa_basis": "published_object_or_address_anchor",
+    "qa_crosscheck_source": "https://yandex.com/maps/org/colorful_houses_on_kiremit_street/237840421893/"
   },
   "map_note": {
     "status": "B",
-    "description": "Ориентир улицы; мозаика жилых фасадов, не конкретный дом.",
-    "source": "https://turkoloco.com/blog/balat-colorful-houses-gps-coordinates-photo-map/"
+    "description": "Приблизительный ориентир на участок Киремит-джаддеси возле дома 34, рядом с обозначенной на карте группой разноцветных домов. Не вход в жилой дом.",
+    "source": "https://yandex.com/maps/11508/istanbul/house/kiremit_cad_34/ZkEYfwNnT0cBQFprfXxzeHlnZA%3D%3D/"
   },
   "media": {
     "photo": {
       "source_url": "https://commons.wikimedia.org/wiki/File:Colorful_Balat_houses.jpg",
       "source_filename": "Colorful Balat houses.jpg",
       "download_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Colorful_Balat_houses.jpg",
-      "accuracy_note": "Контекстный вид разноцветных домов Балата; конкретный ряд домов может отличаться. Antoloji, CC BY-SA 4.0. https://creativecommons.org/licenses/by-sa/4.0/",
+      "accuracy_note": "Контекстный вид разноцветных домов Балата; конкретный ряд домов может отличаться.",
       "author": "Antoloji",
       "license": "CC BY-SA 4.0",
       "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "credit": "Antoloji / Wikimedia Commons / CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Colorful_Balat_houses.jpg",
       "path": "content/countries/turkey/cities/istanbul/attractions/fener-balat/points/IST-FENER-BALAT-04/photo.jpg",
-      "review_status": "candidate"
+      "review_status": "metadata_reviewed_image_unverified",
+      "attribution_status": "verified"
     }
-  }
+  },
+  "qa_review": "editorial_recheck_2026-12-27_field_unverified"
 }

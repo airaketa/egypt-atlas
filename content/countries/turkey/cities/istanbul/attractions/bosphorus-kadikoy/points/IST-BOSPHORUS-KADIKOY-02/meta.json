@@ -14,21 +14,23 @@
     "learn_more": {
       "text": "learn_more.txt",
       "status": "source_reviewed",
-      "words": 162,
-      "estimated_minutes": 1.2,
+      "words": 164,
+      "estimated_minutes": 1.3,
       "audio": "audio/learn_more.mp3",
-      "text_sha256": "3e6ae0fdc57162a77be8e52de5db4abf42871fcd65bc3ffc6d5043182fb188ed"
+      "text_sha256": "f75d6794f94de57c88325a91e507ed6b25fb2d14fe1bded4f13d15d5337ed590"
     }
   },
   "source_candidates_unchecked": [
     "https://www.kadikoy.gov.tr/gecmisin-modern-mimarisi-kadikoy-ilcemiz",
     "https://scholarworks.aub.edu.lb/server/api/core/bitstreams/97f1ce75-3c11-4971-a23e-56bbf2b1f543/content#page=65",
-    "https://goturkiye.com/istanbul/the-24-hour-hustle-and-bustle"
+    "https://goturkiye.com/istanbul/the-24-hour-hustle-and-bustle",
+    "https://onlinelibrary.wiley.com/doi/abs/10.1002/9781444338386.wbeah14070.pub2"
   ],
   "sources_checked": [
     "https://www.kadikoy.gov.tr/gecmisin-modern-mimarisi-kadikoy-ilcemiz",
     "https://scholarworks.aub.edu.lb/server/api/core/bitstreams/97f1ce75-3c11-4971-a23e-56bbf2b1f543/content#page=65",
-    "https://goturkiye.com/istanbul/the-24-hour-hustle-and-bustle"
+    "https://goturkiye.com/istanbul/the-24-hour-hustle-and-bustle",
+    "https://onlinelibrary.wiley.com/doi/abs/10.1002/9781444338386.wbeah14070.pub2"
   ],
   "factcheck_status": "source_reviewed_field_unverified",
   "summary": "Повседневная городская торговля на месте древнего Халкедона.",
@@ -38,7 +40,9 @@
     "lat": 40.99044,
     "note": "Ориентир у одной из рыбных лавок на рыночной улице; не отдельное обязательное заведение.",
     "source": "https://mapcarta.com/tr/N6809444185",
-    "precision": "approx_plan"
+    "precision": "approx_plan",
+    "qa_basis": "published_object_or_address_anchor",
+    "qa_crosscheck_source": "https://mapcarta.com/tr/N6809444185"
   },
   "map_note": {
     "status": "B",
@@ -50,13 +54,15 @@
       "source_url": "https://commons.wikimedia.org/wiki/File:Fish_and_shellfish_at_Kad%C4%B1k%C3%B6y.jpg",
       "source_filename": "Fish and shellfish at Kadıköy.jpg",
       "download_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Fish_and_shellfish_at_Kad%C4%B1k%C3%B6y.jpg",
-      "accuracy_note": "Контекстный вид рыбного прилавка исторического рынка; конкретная лавка не является пунктом маршрута. E4024, CC BY-SA 4.0. https://creativecommons.org/licenses/by-sa/4.0/",
+      "accuracy_note": "Контекстный вид рыбного прилавка исторического рынка; конкретная лавка не является пунктом маршрута.",
       "author": "E4024",
       "license": "CC BY-SA 4.0",
       "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "credit": "E4024 / Wikimedia Commons / CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Fish_and_shellfish_at_Kad%C4%B1k%C3%B6y.jpg",
       "path": "content/countries/turkey/cities/istanbul/attractions/bosphorus-kadikoy/points/IST-BOSPHORUS-KADIKOY-02/photo.jpg",
-      "review_status": "candidate"
+      "review_status": "metadata_reviewed_image_unverified",
+      "attribution_status": "verified"
     }
-  }
+  },
+  "qa_review": "editorial_recheck_2026-12-27_field_unverified"
 }

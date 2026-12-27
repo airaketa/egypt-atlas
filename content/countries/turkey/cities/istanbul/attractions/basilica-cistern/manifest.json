@@ -42,32 +42,36 @@
     "zoom": 19,
     "geoPoints": {
       "IST-BASILICA-CISTERN-01": {
-        "lng": 28.97781,
-        "lat": 41.0084,
-        "note": "Метка у входной зоны по координатам комплекса, а не фактическая позиция под землёй.",
+        "lng": 28.977762,
+        "lat": 41.008362,
+        "note": "Общий наземный ориентир комплекса Цистерны Базилики; точное место входа и положение под землёй по этим координатам не установлены.",
         "source": "https://www.latlong.net/place/basilica-cistern-istanbul-turkey-32611.html",
-        "precision": "approx_plan"
+        "precision": "approx_plan",
+        "qa_basis": "documented_complex_anchor_not_room"
       },
       "IST-BASILICA-CISTERN-02": {
-        "lng": 28.9777,
-        "lat": 41.0083,
-        "note": "Схематическая метка внутри контура комплекса; GPS не определяет расположение подземных рядов.",
+        "lng": 28.977762,
+        "lat": 41.008362,
+        "note": "Общий наземный ориентир комплекса Цистерны Базилики; точное место входа и положение под землёй по этим координатам не установлены. Для рассказа слушайте у доступного общего вида колонн.",
         "source": "https://www.latlong.net/place/basilica-cistern-istanbul-turkey-32611.html",
-        "precision": "approx_plan"
+        "precision": "approx_plan",
+        "qa_basis": "documented_complex_anchor_not_room"
       },
       "IST-BASILICA-CISTERN-03": {
-        "lng": 28.97758,
-        "lat": 41.00825,
-        "note": "Общая ориентировочная метка в дальнем секторе цистерны; местоположение скульптур искать по ориентиру и указателям, не посредством GPS.",
-        "source": "https://www.icvb.org.tr/wp-content/uploads/2020/07/Visitor-Guide-2024_dijital.pdf#page=10",
-        "precision": "approx_plan"
+        "lng": 28.977762,
+        "lat": 41.008362,
+        "note": "Общий наземный ориентир комплекса Цистерны Базилики; точное место входа и положение под землёй по этим координатам не установлены. Головы Медузы расположены у северо-западного края цистерны; ориентируйтесь по указателям.",
+        "source": "https://www.latlong.net/place/basilica-cistern-istanbul-turkey-32611.html",
+        "precision": "approx_plan",
+        "qa_basis": "documented_complex_anchor_not_room"
       },
       "IST-BASILICA-CISTERN-04": {
-        "lng": 28.97782,
-        "lat": 41.00836,
-        "note": "Схематическое положение внутри комплекса: это точка для слушания у доступного общего вида, не отдельный археологический объект.",
+        "lng": 28.977762,
+        "lat": 41.008362,
+        "note": "Общий наземный ориентир комплекса Цистерны Базилики; точное место входа и положение под землёй по этим координатам не установлены. Рассказ об истории, не отдельный археологический объект.",
         "source": "https://www.latlong.net/place/basilica-cistern-istanbul-turkey-32611.html",
-        "precision": "approx_plan"
+        "precision": "approx_plan",
+        "qa_basis": "documented_complex_anchor_not_room"
       }
     },
     "image": "content/countries/turkey/cities/istanbul/attractions/basilica-cistern/map-plan.svg",
@@ -97,16 +101,18 @@
     "geoCount": 4,
     "navBounds": [
       [
-        28.973414,
-        41.005106
+        28.973596,
+        41.005206
       ],
       [
-        28.981986,
-        41.011544
+        28.981966,
+        41.011506
       ]
     ],
     "navPaddingMeters": 350,
     "nearbyRadiusMeters": 450,
-    "archive": "content/countries/turkey/cities/istanbul/attractions/basilica-cistern/map.pmtiles"
-  }
+    "archive": "content/countries/turkey/cities/istanbul/attractions/basilica-cistern/map.pmtiles",
+    "qaNotice": "Метки — ориентиры, не точный маршрут."
+  },
+  "qa_review": "editorial_recheck_2026-12-27_field_unverified"
 }

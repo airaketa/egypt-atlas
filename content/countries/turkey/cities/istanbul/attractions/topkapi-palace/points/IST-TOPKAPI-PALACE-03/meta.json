@@ -6,10 +6,10 @@
     "main": {
       "text": "main.txt",
       "status": "source_reviewed",
-      "words": 118,
+      "words": 117,
       "estimated_minutes": 0.9,
       "audio": "audio/main.mp3",
-      "text_sha256": "706efee4e7e686258e9eae524110241651a1c1f02e1bd779fbd5be1863e447ff"
+      "text_sha256": "ab06baf397bf591fb59cee882516da531a27ce3554f6bd0193faba169a8fd2f8"
     },
     "learn_more": {
       "text": "learn_more.txt",
@@ -28,7 +28,8 @@
   "sources_checked": [
     "https://www.ktb.gov.tr/EN-113764/topkapi-palace.html",
     "https://www.archnet.org/sites/10491",
-    "https://next.archnet.org/sites/10503"
+    "https://next.archnet.org/sites/10503",
+    "https://www.millisaraylar.gov.tr/Lokasyon/2/Topkapi-Sarayi?culture=en-US"
   ],
   "factcheck_status": "source_reviewed_field_unverified",
   "summary": "Питание большого двора было настоящей системой снабжения.",
@@ -38,7 +39,8 @@
     "lat": 41.01214,
     "note": "Ориентир на местности по положению исторического объекта; не точка входа и не навигация по комнатам.",
     "source": "https://commons.wikimedia.org/wiki/Category:Palace_kitchens_(Topkap%C4%B1_Palace)",
-    "precision": "approx_plan"
+    "precision": "approx_plan",
+    "qa_basis": "published_object_or_address_anchor"
   },
   "map_note": {
     "status": "B",
@@ -56,7 +58,9 @@
       "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "credit": "Metuboy / Wikimedia Commons — CC BY-SA 4.0",
       "path": "content/countries/turkey/cities/istanbul/attractions/topkapi-palace/points/IST-TOPKAPI-PALACE-03/photo.jpg",
-      "review_status": "candidate"
+      "review_status": "metadata_reviewed_image_unverified",
+      "attribution_status": "verified"
     }
-  }
+  },
+  "qa_review": "editorial_recheck_2026-12-27_field_unverified"
 }

@@ -6,29 +6,31 @@
     "main": {
       "text": "main.txt",
       "status": "source_reviewed",
-      "words": 111,
+      "words": 119,
       "estimated_minutes": 0.9,
       "audio": "audio/main.mp3",
-      "text_sha256": "839a64c7aa1b32bbb15b0423697482d89f3c15b513149ea54691fa3db6d932f0"
+      "text_sha256": "ef5ff59d6c7cf68436aac4e05b64769ee2423420440fa33d2b04d4409b684b1b"
     },
     "learn_more": {
       "text": "learn_more.txt",
       "status": "source_reviewed",
-      "words": 154,
+      "words": 155,
       "estimated_minutes": 1.2,
       "audio": "audio/learn_more.mp3",
-      "text_sha256": "ab33415b2b0cfea7a651bf73589bbfc0766dbe6f9183e3c277f1fcb945ebceb8"
+      "text_sha256": "73df7f38e9c95ed24d7506ffb342558cb79b47a5086eef56c032c8ac51818d9c"
     }
   },
   "source_candidates_unchecked": [
     "https://islamansiklopedisi.org.tr/buyuk-carsi--istanbul",
     "https://istanbul.ktb.gov.tr/TR-276803/carsilar-bedestenler.html",
-    "https://goturkiye.com/istanbul/grand-bazaar"
+    "https://goturkiye.com/istanbul/grand-bazaar",
+    "https://islamansiklopedisi.org.tr/bedesten"
   ],
   "sources_checked": [
     "https://islamansiklopedisi.org.tr/buyuk-carsi--istanbul",
     "https://istanbul.ktb.gov.tr/TR-276803/carsilar-bedestenler.html",
-    "https://goturkiye.com/istanbul/grand-bazaar"
+    "https://goturkiye.com/istanbul/grand-bazaar",
+    "https://islamansiklopedisi.org.tr/bedesten"
   ],
   "factcheck_status": "source_reviewed_field_unverified",
   "summary": "Второе ядро крытого комплекса и память о торговле тканями.",
@@ -38,7 +40,9 @@
     "lat": 41.01038,
     "note": "Ориентир на местности по положению исторического объекта; не точка входа и не навигация по комнатам.",
     "source": "https://commons.wikimedia.org/wiki/Category:Sandal_Bedesten",
-    "precision": "approx_plan"
+    "precision": "approx_plan",
+    "qa_basis": "published_object_or_address_anchor",
+    "qa_crosscheck_source": "https://mapcarta.com/W303803642"
   },
   "map_note": {
     "status": "B",
@@ -56,7 +60,9 @@
       "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "credit": "Robert Prazeres / Wikimedia Commons — CC BY-SA 4.0",
       "path": "content/countries/turkey/cities/istanbul/attractions/grand-bazaar/points/IST-GRAND-BAZAAR-03/photo.jpg",
-      "review_status": "candidate"
+      "review_status": "metadata_reviewed_image_unverified",
+      "attribution_status": "verified"
     }
-  }
+  },
+  "qa_review": "editorial_recheck_2026-12-27_field_unverified"
 }

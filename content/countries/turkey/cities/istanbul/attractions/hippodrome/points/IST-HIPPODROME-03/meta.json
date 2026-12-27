@@ -40,7 +40,8 @@
     "lat": 41.005646,
     "note": "Приблизительная метка у самого наружного памятника; слушайте с доступной территории рядом с ним.",
     "source": "https://vici.org/vici/23848/",
-    "precision": "approx_plan"
+    "precision": "approx_plan",
+    "qa_basis": "published_object_or_address_anchor"
   },
   "map_note": {
     "status": "B",
@@ -59,7 +60,8 @@
       "credit": "Loriensong — «Serpent Column Istanbul.jpg», Wikimedia Commons, CC BY-SA 4.0",
       "attribution_status": "verified",
       "path": "content/countries/turkey/cities/istanbul/attractions/hippodrome/points/IST-HIPPODROME-03/photo.jpg",
-      "review_status": "candidate"
+      "review_status": "metadata_reviewed_image_unverified"
     }
-  }
+  },
+  "qa_review": "editorial_recheck_2026-12-27_field_unverified"
 }

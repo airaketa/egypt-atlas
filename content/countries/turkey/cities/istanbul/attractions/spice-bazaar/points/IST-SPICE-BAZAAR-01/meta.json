@@ -6,39 +6,42 @@
     "main": {
       "text": "main.txt",
       "status": "source_reviewed",
-      "words": 113,
+      "words": 112,
       "estimated_minutes": 0.9,
       "audio": "audio/main.mp3",
-      "text_sha256": "64b5511b1964afd717be9303199c56a82cb96897df9b0e3fccdc73c43eb2cbe5"
+      "text_sha256": "eb1bd6e7d704b8e8ee9858f33a06f81e112f1529fddbd11bd5ee715607f17870"
     },
     "learn_more": {
       "text": "learn_more.txt",
       "status": "source_reviewed",
-      "words": 159,
+      "words": 161,
       "estimated_minutes": 1.2,
       "audio": "audio/learn_more.mp3",
-      "text_sha256": "d352cc91950d0c4240ce94c899e9275b99722d8d46979b53dcf83c32c70d934f"
+      "text_sha256": "0982419ff3bb7df870c0b23c8f998b1635573f69a1eb2302bbf6b1be22a02b01"
     }
   },
   "source_candidates_unchecked": [
     "https://istanbuluseyret.ibb.istanbul/en/touristic-camera/misir-carsisi",
     "https://visit.istanbul/spice-bazaar",
-    "https://www.ktb.gov.tr/EN-113802/egyptian-carsisi.html"
+    "https://www.ktb.gov.tr/EN-113802/egyptian-carsisi.html",
+    "https://istanbul.ktb.gov.tr/TR-276803/carsilar-bedestenler.html"
   ],
   "sources_checked": [
     "https://istanbuluseyret.ibb.istanbul/en/touristic-camera/misir-carsisi",
     "https://visit.istanbul/spice-bazaar",
-    "https://www.ktb.gov.tr/EN-113802/egyptian-carsisi.html"
+    "https://www.ktb.gov.tr/EN-113802/egyptian-carsisi.html",
+    "https://istanbul.ktb.gov.tr/TR-276803/carsilar-bedestenler.html"
   ],
   "factcheck_status": "source_reviewed_field_unverified",
   "summary": "Рынок, созданный как часть османского благотворительного комплекса.",
-  "where_to_listen": "У ворот Mısır Çarşısı; точка обозначает рыночный вход со стороны Hasırcılar.",
+  "where_to_listen": "У любого доступного входа в Mısır Çarşısı; метка приблизительно указывает на сторону Hasırcılar, но не подтверждает конкретный вход.",
   "location": {
     "lng": 28.97037,
     "lat": 41.0165,
     "note": "Ориентир на местности по положению исторического объекта; не точка входа и не навигация по комнатам.",
     "source": "https://commons.wikimedia.org/wiki/Category:Spice_Bazaar_-_Has%C4%B1rc%C4%B1lar_Gate",
-    "precision": "approx_plan"
+    "precision": "approx_plan",
+    "qa_basis": "published_object_or_address_anchor"
   },
   "map_note": {
     "status": "B",
@@ -56,7 +59,9 @@
       "license_url": "https://creativecommons.org/licenses/by/2.0/",
       "credit": "Javier Losa / Wikimedia Commons — CC BY 2.0",
       "path": "content/countries/turkey/cities/istanbul/attractions/spice-bazaar/points/IST-SPICE-BAZAAR-01/photo.jpg",
-      "review_status": "candidate"
+      "review_status": "metadata_reviewed_image_unverified",
+      "attribution_status": "verified"
     }
-  }
+  },
+  "qa_review": "editorial_recheck_2026-12-27_field_unverified"
 }

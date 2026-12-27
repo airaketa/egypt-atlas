@@ -46,28 +46,33 @@
         "lat": 41.02913,
         "note": "Приблизительное положение комплекса, не прохода внутрь.",
         "source": "https://en.wikipedia.org/wiki/Church_of_St._George,_Istanbul",
-        "precision": "approx_plan"
+        "precision": "approx_plan",
+        "qa_basis": "published_object_or_address_anchor"
       },
       "IST-FENER-BALAT-02": {
         "lng": 28.94939,
         "lat": 41.02929,
         "note": "Центр здания по OpenStreetMap; точку на улице для обзора выбирайте на месте.",
         "source": "https://mapcarta.com/W708006751",
-        "precision": "approx_plan"
+        "precision": "approx_plan",
+        "qa_basis": "published_object_or_address_anchor"
       },
       "IST-FENER-BALAT-03": {
         "lng": 28.9497,
         "lat": 41.0318,
         "note": "Приблизительное положение церкви.",
         "source": "https://en.wikipedia.org/wiki/Bulgarian_St._Stephen_Church",
-        "precision": "approx_plan"
+        "precision": "approx_plan",
+        "qa_basis": "published_object_or_address_anchor"
       },
       "IST-FENER-BALAT-04": {
-        "lng": 28.9485,
-        "lat": 41.0294,
-        "note": "Ориентир улицы; мозаика жилых фасадов, не конкретный дом.",
-        "source": "https://turkoloco.com/blog/balat-colorful-houses-gps-coordinates-photo-map/",
-        "precision": "approx_plan"
+        "lng": 28.947626,
+        "lat": 41.02954,
+        "note": "Приблизительный ориентир на участок Киремит-джаддеси возле дома 34, рядом с обозначенной на карте группой разноцветных домов. Не вход в жилой дом.",
+        "source": "https://yandex.com/maps/11508/istanbul/house/kiremit_cad_34/ZkEYfwNnT0cBQFprfXxzeHlnZA%3D%3D/",
+        "precision": "approx_plan",
+        "qa_basis": "published_object_or_address_anchor",
+        "qa_crosscheck_source": "https://yandex.com/maps/org/colorful_houses_on_kiremit_street/237840421893/"
       }
     },
     "image": "content/countries/turkey/cities/istanbul/attractions/fener-balat/map-plan.svg",
@@ -97,7 +102,7 @@
     "geoCount": 4,
     "navBounds": [
       [
-        28.944332,
+        28.943458,
         41.025986
       ],
       [
@@ -107,6 +112,8 @@
     ],
     "navPaddingMeters": 350,
     "nearbyRadiusMeters": 450,
-    "archive": "content/countries/turkey/cities/istanbul/attractions/fener-balat/map.pmtiles"
-  }
+    "archive": "content/countries/turkey/cities/istanbul/attractions/fener-balat/map.pmtiles",
+    "qaNotice": "Метки — ориентиры, не точный маршрут."
+  },
+  "qa_review": "editorial_recheck_2026-12-27_field_unverified"
 }

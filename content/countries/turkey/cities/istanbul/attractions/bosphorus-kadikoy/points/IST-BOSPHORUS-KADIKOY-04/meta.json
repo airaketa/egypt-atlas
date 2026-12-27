@@ -6,18 +6,18 @@
     "main": {
       "text": "main.txt",
       "status": "source_reviewed",
-      "words": 118,
-      "estimated_minutes": 0.9,
+      "words": 124,
+      "estimated_minutes": 1.0,
       "audio": "audio/main.mp3",
-      "text_sha256": "96c015038ca86d954cc4475731308f57ce7f52d3e9a3221ba19b44c269741f30"
+      "text_sha256": "35d1e9016540036657dad675fa04e84030cdaa2366c3d01379c2b3c190dfebd7"
     },
     "learn_more": {
       "text": "learn_more.txt",
       "status": "source_reviewed",
-      "words": 158,
+      "words": 160,
       "estimated_minutes": 1.2,
       "audio": "audio/learn_more.mp3",
-      "text_sha256": "f4a860d69c98fa8d6681ad432e770c89476916296bcaff0f7db47df5644bb050"
+      "text_sha256": "c08dfca54a64551e1db032b2d535712c0f2199dd568ce292d478d48aafbe3ece"
     }
   },
   "source_candidates_unchecked": [
@@ -38,7 +38,9 @@
     "lat": 40.97895,
     "note": "Приблизительный центр здания причала, не направление движения по берегу.",
     "source": "https://www.wikidata.org/wiki/Q114871544",
-    "precision": "approx_plan"
+    "precision": "approx_plan",
+    "qa_basis": "published_object_or_address_anchor",
+    "qa_crosscheck_source": "https://mapcarta.com/W132474437"
   },
   "map_note": {
     "status": "B",
@@ -50,13 +52,15 @@
       "source_url": "https://commons.wikimedia.org/wiki/File:Kad%C4%B1k%C3%B6y%2C_Moda_Pier_19.05.2025_01.jpg",
       "source_filename": "Kadıköy, Moda Pier 19.05.2025 01.jpg",
       "download_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Kad%C4%B1k%C3%B6y%2C_Moda_Pier_19.05.2025_01.jpg",
-      "accuracy_note": "Вид объекта; не гарантирует точного совпадения с местом прослушивания. Wiki leylek, CC BY 4.0. https://creativecommons.org/licenses/by/4.0/",
+      "accuracy_note": "Вид объекта; не гарантирует точного совпадения с местом прослушивания.",
       "author": "Wiki leylek",
       "license": "CC BY 4.0",
       "license_url": "https://creativecommons.org/licenses/by/4.0/",
       "credit": "Wiki leylek / Wikimedia Commons / CC BY 4.0 — https://commons.wikimedia.org/wiki/File:Kad%C4%B1k%C3%B6y%2C_Moda_Pier_19.05.2025_01.jpg",
       "path": "content/countries/turkey/cities/istanbul/attractions/bosphorus-kadikoy/points/IST-BOSPHORUS-KADIKOY-04/photo.jpg",
-      "review_status": "candidate"
+      "review_status": "metadata_reviewed_image_unverified",
+      "attribution_status": "verified"
     }
-  }
+  },
+  "qa_review": "editorial_recheck_2026-12-27_field_unverified"
 }

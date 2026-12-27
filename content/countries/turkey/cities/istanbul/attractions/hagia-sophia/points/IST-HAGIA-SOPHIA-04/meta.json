@@ -6,18 +6,18 @@
     "main": {
       "text": "main.txt",
       "status": "source_reviewed",
-      "words": 115,
-      "estimated_minutes": 0.9,
+      "words": 125,
+      "estimated_minutes": 1.0,
       "audio": "audio/main.mp3",
-      "text_sha256": "5a268daf28ff96f0ef390f5330f2ecb794d89e404a00b772dab52eae235bbd7a"
+      "text_sha256": "7b6043482296cdc5448352527bf7e75190971c3765c4d81cacad49ea97591e81"
     },
     "learn_more": {
       "text": "learn_more.txt",
       "status": "source_reviewed",
-      "words": 164,
-      "estimated_minutes": 1.3,
+      "words": 179,
+      "estimated_minutes": 1.4,
       "audio": "audio/learn_more.mp3",
-      "text_sha256": "70fd793df86ec6305cfff548784de8e9fae3a453c55f18a810665e5364b882d5"
+      "text_sha256": "1e5c84fbf4674f5e9c786afaaff8f38a9e051b5c77e53b249bc69d2c89b15b39"
     }
   },
   "source_candidates_unchecked": [
@@ -28,7 +28,8 @@
   "sources_checked": [
     "https://www.sussex.ac.uk/byzantine/mosaic/view/structure/id/1",
     "https://smarthistory.org/middle-byzantine-mosaics-hagia-sophia/",
-    "https://www.geonames.org/6947665/hagia-sophia.html"
+    "https://www.geonames.org/6947665/hagia-sophia.html",
+    "https://medievalmosaics.com/mosaics/11"
   ],
   "factcheck_status": "source_reviewed_field_unverified",
   "summary": "Императрица Зоя, Константин Мономах и династия Комнинов.",
@@ -38,7 +39,8 @@
     "lat": 41.00843,
     "note": "Приблизительное положение объекта по плану; метка не указывает точку допуска или точную позицию внутри.",
     "source": "https://www.sussex.ac.uk/byzantine/mosaic/view/structure/id/1",
-    "precision": "approx_plan"
+    "precision": "approx_plan",
+    "qa_basis": "approximate_plan_not_field_checked"
   },
   "map_note": {
     "status": "B",
@@ -57,7 +59,8 @@
       "credit": "Myrabella — «Empress Zoe mosaic Hagia Sophia.jpg», Wikimedia Commons, CC0 1.0",
       "attribution_status": "verified",
       "path": "content/countries/turkey/cities/istanbul/attractions/hagia-sophia/points/IST-HAGIA-SOPHIA-04/photo.jpg",
-      "review_status": "candidate"
+      "review_status": "metadata_reviewed_image_unverified"
     }
-  }
+  },
+  "qa_review": "editorial_recheck_2026-12-27_field_unverified"
 }

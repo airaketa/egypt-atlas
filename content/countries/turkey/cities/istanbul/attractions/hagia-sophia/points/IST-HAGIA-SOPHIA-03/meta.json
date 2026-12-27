@@ -14,10 +14,10 @@
     "learn_more": {
       "text": "learn_more.txt",
       "status": "source_reviewed",
-      "words": 161,
+      "words": 159,
       "estimated_minutes": 1.2,
       "audio": "audio/learn_more.mp3",
-      "text_sha256": "7d938b38f87d9705a8f5a0a169a1450cff4016e6750334d40b3d8ba089b1f57c"
+      "text_sha256": "39038252cbe4f23a2cf6dd2233d06f7c8ac849beeba26f9108da4864a034cfee"
     }
   },
   "source_candidates_unchecked": [
@@ -30,7 +30,8 @@
     "https://www.sussex.ac.uk/byzantine/mosaic/view/structure/id/1",
     "https://smarthistory.org/late-byzantine-church-architecture",
     "https://smarthistory.org/picturing-salvation",
-    "https://www.geonames.org/6947665/hagia-sophia.html"
+    "https://www.geonames.org/6947665/hagia-sophia.html",
+    "https://muze.gen.tr/muze-detay/ayasofya"
   ],
   "factcheck_status": "source_reviewed_field_unverified",
   "summary": "Христос, Богоматерь и Иоанн Предтеча в мозаике тринадцатого века.",
@@ -40,7 +41,8 @@
     "lat": 41.00837,
     "note": "Приблизительное положение объекта по плану; метка не указывает точку допуска или точную позицию внутри.",
     "source": "https://www.sussex.ac.uk/byzantine/mosaic/view/structure/id/1",
-    "precision": "approx_plan"
+    "precision": "approx_plan",
+    "qa_basis": "approximate_plan_not_field_checked"
   },
   "map_note": {
     "status": "B",
@@ -59,7 +61,8 @@
       "credit": "Georges Jansoone (JoJan) — «Deesis Hagia Sophia.jpg», Wikimedia Commons, CC BY-SA 3.0",
       "attribution_status": "verified",
       "path": "content/countries/turkey/cities/istanbul/attractions/hagia-sophia/points/IST-HAGIA-SOPHIA-03/photo.jpg",
-      "review_status": "candidate"
+      "review_status": "metadata_reviewed_image_unverified"
     }
-  }
+  },
+  "qa_review": "editorial_recheck_2026-12-27_field_unverified"
 }

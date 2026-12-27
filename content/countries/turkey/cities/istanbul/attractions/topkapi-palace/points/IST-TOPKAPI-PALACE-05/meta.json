@@ -26,7 +26,8 @@
   ],
   "sources_checked": [
     "https://www.ktb.gov.tr/EN-113764/topkapi-palace.html",
-    "https://www.archnet.org/sites/10492"
+    "https://www.archnet.org/sites/10492",
+    "https://www.millisaraylar.gov.tr/Lokasyon/2/Topkapi-Sarayi?culture=en-US"
   ],
   "factcheck_status": "source_reviewed_field_unverified",
   "summary": "Порог внутреннего дворца и церемониальная граница власти.",
@@ -36,7 +37,8 @@
     "lat": 41.0125,
     "note": "Ориентир на местности по положению исторического объекта; не точка входа и не навигация по комнатам.",
     "source": "https://www.wikidata.org/wiki/Q6041550",
-    "precision": "approx_plan"
+    "precision": "approx_plan",
+    "qa_basis": "published_object_or_address_anchor"
   },
   "map_note": {
     "status": "B",
@@ -54,7 +56,9 @@
       "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "credit": "Maksym Kozlenko / Wikimedia Commons — CC BY-SA 4.0",
       "path": "content/countries/turkey/cities/istanbul/attractions/topkapi-palace/points/IST-TOPKAPI-PALACE-05/photo.jpg",
-      "review_status": "candidate"
+      "review_status": "metadata_reviewed_image_unverified",
+      "attribution_status": "verified"
     }
-  }
+  },
+  "qa_review": "editorial_recheck_2026-12-27_field_unverified"
 }

@@ -208,6 +208,7 @@ function drawMarkers(attraction,openPoint,visiblePoints){
    element.setAttribute('aria-pressed','false');
    element.textContent=String(item.index+1);
    element.setAttribute('aria-label',`${item.index+1}. ${item.point.title}`);
+   if(attraction.map?.qaNotice&&group.location.note)element.title=item.point.location?.note||group.location.note;
    element.addEventListener('click',()=>{
     setActivePoint(item.point.id);
     openPoint(item.point.id);
@@ -310,19 +311,20 @@ function revealPositionedMap(canvas){
  map?.once('render',()=>requestAnimationFrame(reveal));
  setTimeout(reveal,600);
 }
-function locate(status){
+function locate(status,prefix=''){
+ const message=value=>{status.textContent=prefix?prefix+' · '+value:value;};
  status.hidden=false;
- if(!navigator.geolocation){status.textContent='GPS недоступен';return;}
- if(!window.isSecureContext){status.textContent='GPS работает только через HTTPS';return;}
+ if(!navigator.geolocation){message('GPS недоступен');return;}
+ if(!window.isSecureContext){message('GPS работает только через HTTPS');return;}
  if(watchId!==null)return;
- status.textContent='Ищем местоположение…';
+ message('Ищем местоположение…');
  watchId=navigator.geolocation.watchPosition(position=>{
   const {longitude,latitude,accuracy}=position.coords;
   if(!map)return;
   if(!geoMarker){const element=document.createElement('div');element.className='map-user-dot';geoMarker=new maplibregl.Marker({element}).setLngLat([longitude,latitude]).addTo(map);map.flyTo({center:[longitude,latitude],zoom:16});}
   else geoMarker.setLngLat([longitude,latitude]);
-  status.textContent=`GPS · точность около ${Math.round(accuracy)} м`;
- },error=>{status.textContent='Не удалось определить геопозицию';console.warn(error);},{enableHighAccuracy:true,maximumAge:10000,timeout:20000});
+  message(`GPS · точность около ${Math.round(accuracy)} м`);
+ },error=>{message('Не удалось определить геопозицию');console.warn(error);},{enableHighAccuracy:true,maximumAge:10000,timeout:20000});
 }
 async function showLive(container,attraction,openPoint,note,visiblePoints){
  const canvas=container.querySelector('.map-canvas');
@@ -333,7 +335,7 @@ async function showLive(container,attraction,openPoint,note,visiblePoints){
   map=new maplibregl.Map({container:canvas,style:local?localStyle([attraction.map.archive]):ONLINE_STYLE,center:attraction.map.center,zoom:attraction.map.zoom||15,minZoom:9,maxZoom:20,maxBounds:attraction.map.navBounds,attributionControl:false});
   map.addControl(new maplibregl.NavigationControl({showCompass:false}),'bottom-right');
   map.addControl(new maplibregl.AttributionControl({compact:true,customAttribution:'© OpenStreetMap contributors · Protomaps'}),'bottom-left');
-  map.on('load',()=>{if(!local)themeOnlineMap();drawMarkers(attraction,openPoint,visiblePoints);fitAttraction(attraction,false,visiblePoints);revealPositionedMap(canvas);note.textContent=(local?'Локальная PMTiles-карта. После установки пакета работает без интернета.':'Резервная онлайн-карта; скачайте пакет города для офлайна.')+' Геометки ориентировочные.';note.hidden=true;});
+  map.on('load',()=>{if(!local)themeOnlineMap();drawMarkers(attraction,openPoint,visiblePoints);fitAttraction(attraction,false,visiblePoints);revealPositionedMap(canvas);note.textContent=attraction.map.qaNotice||(local?'Локальная PMTiles-карта. После установки пакета работает без интернета.':'Резервная онлайн-карта; скачайте пакет города для офлайна.')+' Геометки ориентировочные.';note.hidden=!attraction.map.qaNotice;});
   map.on('error',event=>console.warn('Atlas map',event.error));
  }catch(error){canvas.classList.remove('map-positioning');note.textContent='Интерактивная карта недоступна: '+error.message;}
 }
@@ -342,7 +344,8 @@ function mount(container,attraction,openPoint,visiblePoints=attraction.points){
  container.innerHTML=`<section class="map-shell"><div class="map-canvas"></div><div class="map-toolbar"><div class="map-toolbar-actions"><button type="button" class="map-tool" data-map-fit aria-label="Показать все точки">${FIT_ICON}<span>Все точки</span></button><button type="button" class="map-tool" data-map-locate aria-label="Показать моё местоположение">${LOCATE_ICON}<span>Моё место</span></button></div></div><p class="map-note">Загружаем карту…</p></section>`;
  const note=container.querySelector('.map-note');
  container.querySelector('[data-map-fit]').addEventListener('click',()=>fitAttraction(attraction,true,visiblePoints));
- container.querySelector('[data-map-locate]').addEventListener('click',()=>locate(note));
+ if(attraction.map.qaNotice){note.classList.add('map-qa-note');note.title=attraction.map.qaNotice;}
+ container.querySelector('[data-map-locate]').addEventListener('click',()=>locate(note,attraction.map.qaNotice||''));
  showLive(container,attraction,openPoint,note,visiblePoints);
  return true;
 }

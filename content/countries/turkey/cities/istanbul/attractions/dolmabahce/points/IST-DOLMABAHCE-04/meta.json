@@ -6,55 +6,60 @@
     "main": {
       "text": "main.txt",
       "status": "source_reviewed",
-      "words": 112,
+      "words": 115,
       "estimated_minutes": 0.9,
       "audio": "audio/main.mp3",
-      "text_sha256": "e0874e947f514143cc273f7c68133a1714b538d19d97fcbada283f9bebac2be1"
+      "text_sha256": "fa6ca6c128a5d04eeb4bb2c5f0bc8a595e9657fdf06ccacdec5b496c1da2132e"
     },
     "learn_more": {
       "text": "learn_more.txt",
       "status": "source_reviewed",
-      "words": 171,
-      "estimated_minutes": 1.3,
+      "words": 186,
+      "estimated_minutes": 1.4,
       "audio": "audio/learn_more.mp3",
-      "text_sha256": "4f77c7d928c788333adba0abb42f3b7ce5d237237f1e08ae8feebb4443ecee63"
+      "text_sha256": "693db857247a59a1c28090117bc536fe9ad7d9df1b017abde20a129f56b22e17"
     }
   },
   "source_candidates_unchecked": [
     "https://www.millisaraylar.gov.tr/Lokasyon/3/Dolmabahce-Sarayi?culture=en",
-    "https://panel.millisaraylar.gov.tr/uploads/faaliyetRaporlari/0f4701df-2eef-4626-84bb-ef62107b1552.pdf#page=8"
+    "https://panel.millisaraylar.gov.tr/uploads/faaliyetRaporlari/0f4701df-2eef-4626-84bb-ef62107b1552.pdf#page=8",
+    "https://www.ktb.gov.tr/EN-113763/dolmabahce-palace.html"
   ],
   "sources_checked": [
     "https://www.millisaraylar.gov.tr/Lokasyon/3/Dolmabahce-Sarayi?culture=en",
-    "https://panel.millisaraylar.gov.tr/uploads/faaliyetRaporlari/0f4701df-2eef-4626-84bb-ef62107b1552.pdf#page=8"
+    "https://panel.millisaraylar.gov.tr/uploads/faaliyetRaporlari/0f4701df-2eef-4626-84bb-ef62107b1552.pdf#page=8",
+    "https://www.ktb.gov.tr/EN-113763/dolmabahce-palace.html"
   ],
   "factcheck_status": "source_reviewed_field_unverified",
   "summary": "Дворец после падения империи: пребывание и смерть первого президента Турции.",
-  "where_to_listen": "В личных покоях дворца, если помещение доступно в вашем маршруте; перед комнатой Ататюрка соблюдай порядок посещения.",
+  "where_to_listen": "В личных покоях дворца, если помещение доступно в вашем маршруте; перед комнатой Ататюрка соблюдайте порядок посещения.",
   "location": {
-    "lng": 28.9994,
-    "lat": 41.0398,
-    "note": "Условное положение северо-восточной части корпуса; координаты конкретной комнаты не верифицированы.",
-    "source": "https://commons.wikimedia.org/wiki/Category:Dolmabah%C3%A7e_Palace",
-    "precision": "approx_plan"
+    "lng": 28.99952,
+    "lat": 41.03878,
+    "note": "Общая точка главного корпуса Долмабахче по картографическому контуру; координаты комнаты и этаж не подтверждены. Ориентируйтесь по названиям залов.",
+    "source": "https://mapcarta.com/W175516451",
+    "precision": "approx_plan",
+    "qa_basis": "documented_complex_anchor_not_room"
   },
   "map_note": {
     "status": "B",
-    "description": "Условное положение северо-восточной части корпуса; координаты конкретной комнаты не верифицированы.",
-    "source": "https://commons.wikimedia.org/wiki/Category:Dolmabah%C3%A7e_Palace"
+    "description": "Общая точка главного корпуса Долмабахче по картографическому контуру; координаты комнаты и этаж не подтверждены. Ориентируйтесь по названиям залов.",
+    "source": "https://mapcarta.com/W175516451"
   },
   "media": {
     "photo": {
       "source_url": "https://commons.wikimedia.org/wiki/File:Ataturk_deathbed_Dolmabahce_March_2008pano.jpg",
       "source_filename": "Ataturk deathbed Dolmabahce March 2008pano.jpg",
       "download_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Ataturk_deathbed_Dolmabahce_March_2008pano.jpg",
-      "accuracy_note": "Вид объекта; не гарантирует точного совпадения с местом прослушивания. Gryffindor, CC BY-SA 4.0. https://creativecommons.org/licenses/by-sa/4.0/",
+      "accuracy_note": "Вид объекта; не гарантирует точного совпадения с местом прослушивания.",
       "author": "Gryffindor",
       "license": "CC BY-SA 4.0",
       "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "credit": "Gryffindor / Wikimedia Commons / CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Ataturk_deathbed_Dolmabahce_March_2008pano.jpg",
       "path": "content/countries/turkey/cities/istanbul/attractions/dolmabahce/points/IST-DOLMABAHCE-04/photo.jpg",
-      "review_status": "candidate"
+      "review_status": "metadata_reviewed_image_unverified",
+      "attribution_status": "verified"
     }
-  }
+  },
+  "qa_review": "editorial_recheck_2026-12-27_field_unverified"
 }

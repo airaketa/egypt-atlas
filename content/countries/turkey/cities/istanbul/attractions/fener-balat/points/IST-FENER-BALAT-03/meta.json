@@ -6,39 +6,44 @@
     "main": {
       "text": "main.txt",
       "status": "source_reviewed",
-      "words": 109,
-      "estimated_minutes": 0.8,
+      "words": 112,
+      "estimated_minutes": 0.9,
       "audio": "audio/main.mp3",
-      "text_sha256": "4c5863c8c188be7f739d473ce7d33487a8325b17ba56085b8c6aa888b4bc85e5"
+      "text_sha256": "a4ba82a7c566cd413ab232d95582db842150efccd83f97db8d501c8af9b8e8e4"
     },
     "learn_more": {
       "text": "learn_more.txt",
       "status": "source_reviewed",
-      "words": 160,
-      "estimated_minutes": 1.2,
+      "words": 178,
+      "estimated_minutes": 1.4,
       "audio": "audio/learn_more.mp3",
-      "text_sha256": "a876581e981e27085bf9b8c7d3642de43e20408da8615e4cc69e00e9192acd36"
+      "text_sha256": "c896e3784f05f9d7d7297ec4df4e6db0c6fc47a850726ee9febc29b3f8382c0b"
     }
   },
   "source_candidates_unchecked": [
     "https://www.visit.istanbul/bulgarian-st-stephen-church",
     "https://goturkiye.com/architecture/local-architectural-styles",
-    "https://tile.loc.gov/storage-services/master/gdc/gdcebookspublic/20/19/72/58/44/2019725844/2019725844.pdf#page=70"
+    "https://tile.loc.gov/storage-services/master/gdc/gdcebookspublic/20/19/72/58/44/2019725844/2019725844.pdf#page=70",
+    "https://www.erdem.gov.tr/eng/full-text/1089/tur",
+    "https://bg-patriarshia.bg/en/history"
   ],
   "sources_checked": [
     "https://www.visit.istanbul/bulgarian-st-stephen-church",
     "https://goturkiye.com/architecture/local-architectural-styles",
-    "https://tile.loc.gov/storage-services/master/gdc/gdcebookspublic/20/19/72/58/44/2019725844/2019725844.pdf#page=70"
+    "https://tile.loc.gov/storage-services/master/gdc/gdcebookspublic/20/19/72/58/44/2019725844/2019725844.pdf#page=70",
+    "https://www.erdem.gov.tr/eng/full-text/1089/tur",
+    "https://bg-patriarshia.bg/en/history"
   ],
   "factcheck_status": "source_reviewed_field_unverified",
   "summary": "Болгарская Железная церковь 1898 года — архитектура из сборных металлических элементов.",
-  "where_to_listen": "У храма на берегу Золотого Рога; посмотри на металлический декор фасада.",
+  "where_to_listen": "У храма на берегу Золотого Рога; посмотрите на металлический декор фасада.",
   "location": {
     "lng": 28.9497,
     "lat": 41.0318,
     "note": "Приблизительное положение церкви.",
     "source": "https://en.wikipedia.org/wiki/Bulgarian_St._Stephen_Church",
-    "precision": "approx_plan"
+    "precision": "approx_plan",
+    "qa_basis": "published_object_or_address_anchor"
   },
   "map_note": {
     "status": "B",
@@ -50,13 +55,15 @@
       "source_url": "https://commons.wikimedia.org/wiki/File:Bulgarian_St._Stephen_Church_2022_%281%29.jpg",
       "source_filename": "Bulgarian St. Stephen Church 2022 (1).jpg",
       "download_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Bulgarian_St._Stephen_Church_2022_%281%29.jpg",
-      "accuracy_note": "Вид объекта; не гарантирует точного совпадения с местом прослушивания. Antoloji, CC BY-SA 4.0. https://creativecommons.org/licenses/by-sa/4.0/",
+      "accuracy_note": "Вид объекта; не гарантирует точного совпадения с местом прослушивания.",
       "author": "Antoloji",
       "license": "CC BY-SA 4.0",
       "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "credit": "Antoloji / Wikimedia Commons / CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Bulgarian_St._Stephen_Church_2022_%281%29.jpg",
       "path": "content/countries/turkey/cities/istanbul/attractions/fener-balat/points/IST-FENER-BALAT-03/photo.jpg",
-      "review_status": "candidate"
+      "review_status": "metadata_reviewed_image_unverified",
+      "attribution_status": "verified"
     }
-  }
+  },
+  "qa_review": "editorial_recheck_2026-12-27_field_unverified"
 }

@@ -6,18 +6,18 @@
     "main": {
       "text": "main.txt",
       "status": "source_reviewed",
-      "words": 118,
+      "words": 115,
       "estimated_minutes": 0.9,
       "audio": "audio/main.mp3",
-      "text_sha256": "ae99f61ce5e730c60e6835c44b623245ac3eaf237352bd7ed62a1939d2e57714"
+      "text_sha256": "caf3d503f9896fef596ba959ef2f3ee6e8accd94e77e85039c7c3d17760c559e"
     },
     "learn_more": {
       "text": "learn_more.txt",
       "status": "source_reviewed",
-      "words": 147,
-      "estimated_minutes": 1.1,
+      "words": 159,
+      "estimated_minutes": 1.2,
       "audio": "audio/learn_more.mp3",
-      "text_sha256": "4916c5817c388003803f5397127bd105aad7e7861e6fd8987f7cb10ae304013c"
+      "text_sha256": "42453fcd372303727d04262351b472bc65de7fed8cbfa25cc547e883b7911b89"
     }
   },
   "source_candidates_unchecked": [
@@ -38,7 +38,8 @@
     "lat": 41.01758,
     "note": "Приблизительная геометка по координатам фотографии интерьера, положение плитки внутри зала не установлено.",
     "source": "https://commons.wikimedia.org/wiki/File:R%C3%BCstem_Pa%C5%9Fa_Camii_2023-11-08_12.28.19_1792491416.jpg",
-    "precision": "approx_plan"
+    "precision": "approx_plan",
+    "qa_basis": "approximate_plan_not_field_checked"
   },
   "map_note": {
     "status": "B",
@@ -56,7 +57,9 @@
       "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
       "credit": "Till Niermann / Wikimedia Commons — CC BY-SA 3.0",
       "path": "content/countries/turkey/cities/istanbul/attractions/rustem-pasha/points/IST-RUSTEM-PASHA-03/photo.jpg",
-      "review_status": "candidate"
+      "review_status": "metadata_reviewed_image_unverified",
+      "attribution_status": "verified"
     }
-  }
+  },
+  "qa_review": "editorial_recheck_2026-12-27_field_unverified"
 }

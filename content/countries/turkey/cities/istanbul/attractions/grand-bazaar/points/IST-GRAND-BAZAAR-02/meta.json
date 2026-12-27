@@ -6,10 +6,10 @@
     "main": {
       "text": "main.txt",
       "status": "source_reviewed",
-      "words": 112,
+      "words": 117,
       "estimated_minutes": 0.9,
       "audio": "audio/main.mp3",
-      "text_sha256": "9d7e9beb2bb80fa9fd581ad3324cc792a04f164ee192c5eaa4351baec2df7df5"
+      "text_sha256": "e2c52749e9719ea9f92a9a162456b87e60f2afce52564000a5c6d804b5583793"
     },
     "learn_more": {
       "text": "learn_more.txt",
@@ -23,12 +23,14 @@
   "source_candidates_unchecked": [
     "https://islamansiklopedisi.org.tr/buyuk-carsi--istanbul",
     "https://istanbul.ktb.gov.tr/TR-276803/carsilar-bedestenler.html",
-    "https://goturkiye.com/istanbul/grand-bazaar"
+    "https://goturkiye.com/istanbul/grand-bazaar",
+    "https://islamansiklopedisi.org.tr/cevahir-bedesteni"
   ],
   "sources_checked": [
     "https://islamansiklopedisi.org.tr/buyuk-carsi--istanbul",
     "https://istanbul.ktb.gov.tr/TR-276803/carsilar-bedestenler.html",
-    "https://goturkiye.com/istanbul/grand-bazaar"
+    "https://goturkiye.com/istanbul/grand-bazaar",
+    "https://islamansiklopedisi.org.tr/cevahir-bedesteni"
   ],
   "factcheck_status": "source_reviewed_field_unverified",
   "summary": "Каменное сердце рынка, вокруг которого разрастались торговые улицы.",
@@ -38,7 +40,8 @@
     "lat": 41.01069,
     "note": "Приблизительная геометка торговой улицы Cevahir Bedesteni, не отдельного входа или магазина.",
     "source": "https://yandex.com/maps/11508/istanbul/house/cevahir_bedesteni_sok_240/ZkEYfwFoSkEGQFprfXxwcXpqYA%3D%3D/inside/?page=10",
-    "precision": "approx_plan"
+    "precision": "approx_plan",
+    "qa_basis": "published_object_or_address_anchor"
   },
   "map_note": {
     "status": "B",
@@ -47,16 +50,18 @@
   },
   "media": {
     "photo": {
-      "source_url": "https://commons.wikimedia.org/wiki/File:Old_bedesten_entrance_DSCF1106.jpg",
-      "source_filename": "Old bedesten entrance DSCF1106.jpg",
-      "download_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Old_bedesten_entrance_DSCF1106.jpg",
-      "accuracy_note": "Вход старого бедестена; геометка обозначает район соседней торговой улицы.",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Old_bedesten_DSCF2999.jpg",
+      "source_filename": "Old bedesten DSCF2999.jpg",
+      "download_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Old_bedesten_DSCF2999.jpg",
+      "accuracy_note": "Купольные перекрытия старого бедестена — архитектурный элемент, о котором рассказывает текст.",
       "author": "Robert Prazeres",
       "license": "CC BY-SA 4.0",
       "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "credit": "Robert Prazeres / Wikimedia Commons — CC BY-SA 4.0",
+      "credit": "Robert Prazeres — «Old bedesten DSCF2999.jpg», Wikimedia Commons, CC BY-SA 4.0",
       "path": "content/countries/turkey/cities/istanbul/attractions/grand-bazaar/points/IST-GRAND-BAZAAR-02/photo.jpg",
-      "review_status": "candidate"
+      "review_status": "metadata_reviewed_image_unverified",
+      "attribution_status": "verified"
     }
-  }
+  },
+  "qa_review": "editorial_recheck_2026-12-27_field_unverified"
 }

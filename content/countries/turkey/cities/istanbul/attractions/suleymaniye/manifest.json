@@ -46,28 +46,33 @@
         "lat": 41.01674,
         "note": "Ориентир на местности по положению исторического объекта; не точка входа и не навигация по комнатам.",
         "source": "https://istanbuldakicamiler.com/mosques/suleymaniye-mosque/",
-        "precision": "approx_plan"
+        "precision": "approx_plan",
+        "qa_basis": "approximate_plan_not_field_checked"
       },
       "IST-SULEYMANIYE-02": {
         "lng": 28.9639,
         "lat": 41.0161,
         "note": "Ориентир на местности по положению исторического объекта; не точка входа и не навигация по комнатам.",
         "source": "https://www.geonames.org/6947681/sueleymaniye-moschee.html",
-        "precision": "approx_plan"
+        "precision": "approx_plan",
+        "qa_basis": "published_object_or_address_anchor"
       },
       "IST-SULEYMANIYE-03": {
         "lng": 28.9648,
         "lat": 41.01562,
         "note": "Ориентир на местности по положению исторического объекта; не точка входа и не навигация по комнатам.",
         "source": "https://commons.wikimedia.org/wiki/File:Mausoleum_of_Roxelana_02.jpg",
-        "precision": "approx_plan"
+        "precision": "approx_plan",
+        "qa_basis": "approximate_plan_not_field_checked"
       },
       "IST-SULEYMANIYE-04": {
-        "lng": 28.96415,
-        "lat": 41.01625,
-        "note": "Примерный ориентир восточной стороны ансамбля; найдите доступную обзорную площадку сами, не следуйте геометке через ограждения.",
-        "source": "https://gene7r.com/locations/suleymaniye-mosque",
-        "precision": "approx_plan"
+        "lng": 28.96484,
+        "lat": 41.016302,
+        "note": "Место съёмки панорамы из сада Сулеймание по метаданным фотографии 2025 года; не проверенная площадка или проход. Ищите доступное обзорное место.",
+        "source": "https://commons.wikimedia.org/wiki/File:Istanbul_bosphorus_251002.jpg",
+        "precision": "photo_viewpoint",
+        "qa_basis": "photograph_camera_location",
+        "qa_crosscheck_source": "https://commons.wikimedia.org/wiki/File:Istanbul_bosphorus_251002.jpg"
       }
     },
     "image": "content/countries/turkey/cities/istanbul/attractions/suleymaniye/map-plan.svg",
@@ -101,12 +106,14 @@
         41.012476
       ],
       [
-        28.968967,
+        28.969007,
         41.019884
       ]
     ],
     "navPaddingMeters": 350,
     "nearbyRadiusMeters": 450,
-    "archive": "content/countries/turkey/cities/istanbul/attractions/suleymaniye/map.pmtiles"
-  }
+    "archive": "content/countries/turkey/cities/istanbul/attractions/suleymaniye/map.pmtiles",
+    "qaNotice": "Метки — ориентиры, не точный маршрут."
+  },
+  "qa_review": "editorial_recheck_2026-12-27_field_unverified"
 }

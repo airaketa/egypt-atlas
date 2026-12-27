@@ -14,10 +14,10 @@
     "learn_more": {
       "text": "learn_more.txt",
       "status": "source_reviewed",
-      "words": 153,
+      "words": 162,
       "estimated_minutes": 1.2,
       "audio": "audio/learn_more.mp3",
-      "text_sha256": "d5732a7f2bfd5d8b9615202b15ddd6c5b805ee1481564c10d44bf91329dd04f1"
+      "text_sha256": "d9267ffa5305b4f238fc5d2203c2ef84705dbfd8375799bdbec1dea4b6067340"
     }
   },
   "source_candidates_unchecked": [
@@ -38,7 +38,8 @@
     "lat": 41.01674,
     "note": "Ориентир на местности по положению исторического объекта; не точка входа и не навигация по комнатам.",
     "source": "https://istanbuldakicamiler.com/mosques/suleymaniye-mosque/",
-    "precision": "approx_plan"
+    "precision": "approx_plan",
+    "qa_basis": "approximate_plan_not_field_checked"
   },
   "map_note": {
     "status": "B",
@@ -56,7 +57,9 @@
       "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "credit": "R Prazeres / Wikimedia Commons — CC BY-SA 4.0",
       "path": "content/countries/turkey/cities/istanbul/attractions/suleymaniye/points/IST-SULEYMANIYE-01/photo.jpg",
-      "review_status": "candidate"
+      "review_status": "metadata_reviewed_image_unverified",
+      "attribution_status": "verified"
     }
-  }
+  },
+  "qa_review": "editorial_recheck_2026-12-27_field_unverified"
 }

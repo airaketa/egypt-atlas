@@ -28,7 +28,8 @@
   "sources_checked": [
     "https://www.ktb.gov.tr/genel/medya/iltanitimbrosuru-eng/istanbul_eng.pdf#page=26",
     "https://www.az.itu.edu.tr/jfa/article/view/423",
-    "https://goturkiye.com/istanbul/hippodrome"
+    "https://goturkiye.com/istanbul/hippodrome",
+    "https://www.hmdb.org/m.asp?m=84692"
   ],
   "factcheck_status": "source_reviewed_field_unverified",
   "summary": "Бывший вход на ипподром и дипломатический подарок кайзера Вильгельма.",
@@ -37,13 +38,15 @@
     "lng": 28.9767,
     "lat": 41.0071,
     "note": "Приблизительная метка у самого наружного памятника; слушайте с доступной территории рядом с ним.",
-    "source": "https://en.wikipedia.org/wiki/German_Fountain",
-    "precision": "approx_plan"
+    "source": "https://mapcarta.com/W109874498",
+    "precision": "approx_plan",
+    "qa_basis": "published_object_or_address_anchor",
+    "qa_crosscheck_source": "https://mapcarta.com/W109874498"
   },
   "map_note": {
     "status": "B",
     "description": "Приблизительная метка у самого наружного памятника; слушайте с доступной территории рядом с ним.",
-    "source": "https://en.wikipedia.org/wiki/German_Fountain"
+    "source": "https://mapcarta.com/W109874498"
   },
   "media": {
     "photo": {
@@ -51,13 +54,14 @@
       "source_filename": "German_Fountain,_Istanbul.jpg",
       "download_url": "https://commons.wikimedia.org/wiki/Special:FilePath/German_Fountain%2C_Istanbul.jpg",
       "accuracy_note": "Общий вид павильона на месте.",
-      "author": "Dennis Jarvis",
+      "author": "Dennis G. Jarvis",
       "license": "CC BY-SA 2.0",
       "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
-      "credit": "Dennis Jarvis — «German Fountain, Istanbul.jpg», Wikimedia Commons, CC BY-SA 2.0",
+      "credit": "Dennis G. Jarvis — «German Fountain, Istanbul.jpg», Wikimedia Commons, CC BY-SA 2.0",
       "attribution_status": "verified",
       "path": "content/countries/turkey/cities/istanbul/attractions/hippodrome/points/IST-HIPPODROME-01/photo.jpg",
-      "review_status": "candidate"
+      "review_status": "metadata_reviewed_image_unverified"
     }
-  }
+  },
+  "qa_review": "editorial_recheck_2026-12-27_field_unverified"
 }

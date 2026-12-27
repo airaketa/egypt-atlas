@@ -42,32 +42,40 @@
     "zoom": 14,
     "geoPoints": {
       "IST-BOSPHORUS-KADIKOY-01": {
-        "lng": 29.0187,
-        "lat": 40.9909,
-        "note": "Маркер азиатского причала; не положение судна и не указание маршрута на воде.",
-        "source": "https://en.wikipedia.org/wiki/Kad%C4%B1k%C3%B6y_Ferry_Terminal",
-        "precision": "approx_plan"
+        "lng": 29.02299,
+        "lat": 40.99285,
+        "note": "Центр здания городского причала Kadıköy İskelesi (OSM way 560203763) у линии Кадыкёй — Эминёню. Не терминал ИДО, не положение судна и не указание конкретного входа или маршрута на воде.",
+        "source": "https://mapcarta.com/W560203763",
+        "precision": "approx_plan",
+        "qa_basis": "published_object_or_address_anchor",
+        "qa_crosscheck_source": "https://mapcarta.com/N2349794761"
       },
       "IST-BOSPHORUS-KADIKOY-02": {
         "lng": 29.02526,
         "lat": 40.99044,
         "note": "Ориентир у одной из рыбных лавок на рыночной улице; не отдельное обязательное заведение.",
         "source": "https://mapcarta.com/tr/N6809444185",
-        "precision": "approx_plan"
+        "precision": "approx_plan",
+        "qa_basis": "published_object_or_address_anchor",
+        "qa_crosscheck_source": "https://mapcarta.com/tr/N6809444185"
       },
       "IST-BOSPHORUS-KADIKOY-03": {
         "lng": 29.029193,
         "lat": 40.990472,
         "note": "Ориентир скульптуры на площади.",
         "source": "https://kulturenvanteri.com/asset/kadikoy-boga-heykeli",
-        "precision": "approx_plan"
+        "precision": "approx_plan",
+        "qa_basis": "published_object_or_address_anchor",
+        "qa_crosscheck_source": "https://mapcarta.com/N2892392880"
       },
       "IST-BOSPHORUS-KADIKOY-04": {
         "lng": 29.02506,
         "lat": 40.97895,
         "note": "Приблизительный центр здания причала, не направление движения по берегу.",
         "source": "https://www.wikidata.org/wiki/Q114871544",
-        "precision": "approx_plan"
+        "precision": "approx_plan",
+        "qa_basis": "published_object_or_address_anchor",
+        "qa_crosscheck_source": "https://mapcarta.com/W132474437"
       }
     },
     "image": "content/countries/turkey/cities/istanbul/attractions/bosphorus-kadikoy/map-plan.svg",
@@ -97,16 +105,18 @@
     "geoCount": 4,
     "navBounds": [
       [
-        29.014535,
+        29.018825,
         40.975806
       ],
       [
         29.033358,
-        40.994044
+        40.995994
       ]
     ],
     "navPaddingMeters": 350,
     "nearbyRadiusMeters": 450,
-    "archive": "content/countries/turkey/cities/istanbul/attractions/bosphorus-kadikoy/map.pmtiles"
-  }
+    "archive": "content/countries/turkey/cities/istanbul/attractions/bosphorus-kadikoy/map.pmtiles",
+    "qaNotice": "Метки — ориентиры, не точный маршрут."
+  },
+  "qa_review": "editorial_recheck_2026-12-27_field_unverified"
 }

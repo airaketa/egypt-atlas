@@ -25,6 +25,8 @@ jobs:
           python-version: '3.12'
       - name: Install speech and MP3 dependencies
         run: python -m pip install --disable-pip-version-check edge-tts==7.4.3 mutagen==1.47.0
+      - name: Verify Istanbul sources and metadata
+        run: python tools/check_turkey_qa.py
       - name: Test one Istanbul narration with the original generator
         id: probe
         timeout-minutes: 3
@@ -37,7 +39,7 @@ jobs:
           tracks = select_tracks(list(ContentTree().audio_tracks()), "turkey")
           assert len(tracks) == 118, f"Unexpected track count: {len(tracks)}"
           assert {t.voice for t in tracks} == {"ru-RU-SvetlanaNeural"}, "Unexpected voice"
-          assert sum(len(t.text) for t in tracks) == 127085, "Unexpected source content length"
+          assert sum(len(t.text) for t in tracks) == 129086, "Unexpected source content length"
           assert all(t.package_id.startswith("turkey-") for t in tracks), "Unexpected package"
           probe = min(tracks, key=lambda t: len(t.text))
           print(f"Probing one actual track using {probe.voice}: {probe.id}", flush=True)

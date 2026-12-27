@@ -6,10 +6,10 @@
     "main": {
       "text": "main.txt",
       "status": "source_reviewed",
-      "words": 112,
+      "words": 118,
       "estimated_minutes": 0.9,
       "audio": "audio/main.mp3",
-      "text_sha256": "d7154fccdff41d16de8f7088de898b165638c2bd908d14b8d117d2b819f6575e"
+      "text_sha256": "6c3ee5ac8a51e68af7c819c7fc43971f2e7f053caa7d05bc73b32fb88bef9733"
     },
     "learn_more": {
       "text": "learn_more.txt",
@@ -32,31 +32,35 @@
   ],
   "factcheck_status": "source_reviewed_field_unverified",
   "summary": "Мечеть как центр общественной жизни и доминанта городской панорамы.",
-  "where_to_listen": "На стороне комплекса, обращенной к Золотому Рогу, у любого разрешенного обзорного места.",
+  "where_to_listen": "У доступного обзорного места в саду на восточной стороне комплекса, если видна городская панорама. Метка соответствует месту съёмки, а не проверенному проходу.",
   "location": {
-    "lng": 28.96415,
-    "lat": 41.01625,
-    "note": "Примерный ориентир восточной стороны ансамбля; найдите доступную обзорную площадку сами, не следуйте геометке через ограждения.",
-    "source": "https://gene7r.com/locations/suleymaniye-mosque",
-    "precision": "approx_plan"
+    "lng": 28.96484,
+    "lat": 41.016302,
+    "note": "Место съёмки панорамы из сада Сулеймание по метаданным фотографии 2025 года; не проверенная площадка или проход. Ищите доступное обзорное место.",
+    "source": "https://commons.wikimedia.org/wiki/File:Istanbul_bosphorus_251002.jpg",
+    "precision": "photo_viewpoint",
+    "qa_basis": "photograph_camera_location",
+    "qa_crosscheck_source": "https://commons.wikimedia.org/wiki/File:Istanbul_bosphorus_251002.jpg"
   },
   "map_note": {
-    "status": "B",
-    "description": "Примерный ориентир восточной стороны ансамбля; найдите доступную обзорную площадку сами, не следуйте геометке через ограждения.",
-    "source": "https://gene7r.com/locations/suleymaniye-mosque"
+    "status": "A",
+    "description": "Место съёмки панорамы из сада Сулеймание по метаданным фотографии 2025 года; не проверенная площадка или проход. Ищите доступное обзорное место.",
+    "source": "https://commons.wikimedia.org/wiki/File:Istanbul_bosphorus_251002.jpg"
   },
   "media": {
     "photo": {
-      "source_url": "https://commons.wikimedia.org/wiki/File:Views_of_S%C3%BCleymaniye_Mosque_from_the_Golden_Horn.jpg",
-      "source_filename": "Views of Süleymaniye Mosque from the Golden Horn.jpg",
-      "download_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Views_of_S%C3%BCleymaniye_Mosque_from_the_Golden_Horn.jpg",
-      "accuracy_note": "Контекстный внешний вид мечети со стороны Золотого Рога, не изображение с террасы.",
-      "author": "Canercangul",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Istanbul_bosphorus_251002.jpg",
+      "source_filename": "Istanbul bosphorus 251002.jpg",
+      "download_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Istanbul_bosphorus_251002.jpg",
+      "accuracy_note": "Панорама Босфора из сада Сулеймание; составлена из девяти снимков. Не обещает постоянного доступа к месту съёмки.",
+      "author": "Sborgolotto",
       "license": "CC BY-SA 4.0",
       "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "credit": "Canercangul / Wikimedia Commons — CC BY-SA 4.0",
+      "credit": "Sborgolotto — «Istanbul bosphorus 251002.jpg», Wikimedia Commons, CC BY-SA 4.0",
       "path": "content/countries/turkey/cities/istanbul/attractions/suleymaniye/points/IST-SULEYMANIYE-04/photo.jpg",
-      "review_status": "candidate"
+      "review_status": "metadata_reviewed_image_unverified",
+      "attribution_status": "verified"
     }
-  }
+  },
+  "qa_review": "editorial_recheck_2026-12-27_field_unverified"
 }

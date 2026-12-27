@@ -44,7 +44,9 @@
       "gps_trigger": false,
       "background_autoplay": false,
       "editorial_lifecycle": "evergreen_source_reviewed",
-      "audio_path": "stories/audio/TUR-C01.mp3"
+      "audio_path": "stories/audio/TUR-C01.mp3",
+      "text_sha256": "7981cd98765fe727519897520eb1a70d80f21a4aa26ae6327c61d11e9109da75",
+      "qa_review": "editorial_recheck_2026-12-27"
     },
     {
       "id": "TUR-C02",
@@ -60,19 +62,21 @@
       "content_status": "source_reviewed",
       "dynamic_information": false,
       "source_candidates_unchecked": [
-        "https://www.metmuseum.org/ru/learn/educators/curriculum-resources/art-of-the-islamic-world/unit-five/chapter-two",
         "https://whc.unesco.org/en/list/356",
-        "https://www.metmuseum.org/essays/the-age-of-suleyman-the-magnificent-r-1520-1566"
+        "https://www.metmuseum.org/essays/the-age-of-suleyman-the-magnificent-r-1520-1566",
+        "https://www.metmuseum.org/essays/the-art-of-the-ottomans-before-1600"
       ],
       "sources_checked": [
-        "https://www.metmuseum.org/ru/learn/educators/curriculum-resources/art-of-the-islamic-world/unit-five/chapter-two",
         "https://whc.unesco.org/en/list/356",
-        "https://www.metmuseum.org/essays/the-age-of-suleyman-the-magnificent-r-1520-1566"
+        "https://www.metmuseum.org/essays/the-age-of-suleyman-the-magnificent-r-1520-1566",
+        "https://www.metmuseum.org/essays/the-art-of-the-ottomans-before-1600"
       ],
       "gps_trigger": false,
       "background_autoplay": false,
       "editorial_lifecycle": "evergreen_source_reviewed",
-      "audio_path": "stories/audio/TUR-C02.mp3"
+      "audio_path": "stories/audio/TUR-C02.mp3",
+      "text_sha256": "6fca0d67c8f5dcec7056c5bc4883b53be0aa497ee934d827258811d0e741835a",
+      "qa_review": "editorial_recheck_2026-12-27"
     },
     {
       "id": "TUR-C03",
@@ -89,16 +93,20 @@
       "dynamic_information": false,
       "source_candidates_unchecked": [
         "https://tile.loc.gov/storage-services/master/frd/copr/Turkey.pdf",
-        "https://tile.loc.gov/storage-services/master/frd/frdcstdy/tu/turkeycountrystu00metz_0/turkeycountrystu00metz_0.pdf"
+        "https://tile.loc.gov/storage-services/master/frd/frdcstdy/tu/turkeycountrystu00metz_0/turkeycountrystu00metz_0.pdf",
+        "https://tile.loc.gov/storage-services/master/frd/frdcstdy/tu/turkeycountrystu00metz_0/turkeycountrystu00metz_0.pdf#page=81"
       ],
       "sources_checked": [
         "https://tile.loc.gov/storage-services/master/frd/copr/Turkey.pdf",
-        "https://tile.loc.gov/storage-services/master/frd/frdcstdy/tu/turkeycountrystu00metz_0/turkeycountrystu00metz_0.pdf"
+        "https://tile.loc.gov/storage-services/master/frd/frdcstdy/tu/turkeycountrystu00metz_0/turkeycountrystu00metz_0.pdf",
+        "https://tile.loc.gov/storage-services/master/frd/frdcstdy/tu/turkeycountrystu00metz_0/turkeycountrystu00metz_0.pdf#page=81"
       ],
       "gps_trigger": false,
       "background_autoplay": false,
       "editorial_lifecycle": "evergreen_source_reviewed",
-      "audio_path": "stories/audio/TUR-C03.mp3"
+      "audio_path": "stories/audio/TUR-C03.mp3",
+      "text_sha256": "58820b33455245c69d7150842d6a2b98f5e25a760581089b62e29c4428f416bf",
+      "qa_review": "editorial_recheck_2026-12-27"
     },
     {
       "id": "TUR-C04",
@@ -115,18 +123,22 @@
       "dynamic_information": false,
       "source_candidates_unchecked": [
         "https://ich.unesco.org/en/RL/turkish-coffee-culture-and-tradition-00645",
-        "https://ich.unesco.org/en/RL/turkish-tea-culture-cay-a-symbol-of-identity-hospitality-and-social-interaction-01685",
-        "https://www.unesco.org/en/articles/turkish-coffee-not-just-drink-culture"
+        "https://www.unesco.org/en/articles/turkish-coffee-not-just-drink-culture",
+        "https://ich.unesco.org/en/RL/culture-of-cay-tea-a-symbol-of-identity-hospitality-and-social-interaction-01685?RL=01685",
+        "https://ich.unesco.org/en/RL/-00645"
       ],
       "sources_checked": [
         "https://ich.unesco.org/en/RL/turkish-coffee-culture-and-tradition-00645",
-        "https://ich.unesco.org/en/RL/turkish-tea-culture-cay-a-symbol-of-identity-hospitality-and-social-interaction-01685",
-        "https://www.unesco.org/en/articles/turkish-coffee-not-just-drink-culture"
+        "https://www.unesco.org/en/articles/turkish-coffee-not-just-drink-culture",
+        "https://ich.unesco.org/en/RL/culture-of-cay-tea-a-symbol-of-identity-hospitality-and-social-interaction-01685?RL=01685",
+        "https://ich.unesco.org/en/RL/-00645"
       ],
       "gps_trigger": false,
       "background_autoplay": false,
       "editorial_lifecycle": "evergreen_source_reviewed",
-      "audio_path": "stories/audio/TUR-C04.mp3"
+      "audio_path": "stories/audio/TUR-C04.mp3",
+      "text_sha256": "778987942e59227ded38087900ffb4ea842f96e9dfc71e5148c420b2bbc0f8f6",
+      "qa_review": "editorial_recheck_2026-12-27"
     }
   ],
   "content_status": "source_reviewed",

@@ -6,18 +6,18 @@
     "main": {
       "text": "main.txt",
       "status": "source_reviewed",
-      "words": 111,
+      "words": 116,
       "estimated_minutes": 0.9,
       "audio": "audio/main.mp3",
-      "text_sha256": "1903358b85b428c4ebedd2d057818902be8fc4c266c1c75314c31e85d337aecc"
+      "text_sha256": "20c63d475859e1810d24d18e921de127c5b9621201fc968c33043f3581112749"
     },
     "learn_more": {
       "text": "learn_more.txt",
       "status": "source_reviewed",
-      "words": 160,
+      "words": 162,
       "estimated_minutes": 1.2,
       "audio": "audio/learn_more.mp3",
-      "text_sha256": "27bed277f38b7b12c54e218c270439b9869dd653f88c7f7809ce52271d0afa13"
+      "text_sha256": "716f94fe044382ae8ffef30fbfa12923edc368b06de373e4f94a760a64eafc2b"
     }
   },
   "source_candidates_unchecked": [
@@ -38,7 +38,9 @@
     "lat": 41.0341,
     "note": "Ориентир входного участка пассажа.",
     "source": "https://mapcarta.com/N5602054323",
-    "precision": "approx_plan"
+    "precision": "approx_plan",
+    "qa_basis": "published_object_or_address_anchor",
+    "qa_crosscheck_source": "https://mapcarta.com/N5602054323"
   },
   "map_note": {
     "status": "B",
@@ -50,13 +52,15 @@
       "source_url": "https://commons.wikimedia.org/wiki/File:%C4%B0stanbul_5426.jpg",
       "source_filename": "İstanbul 5426.jpg",
       "download_url": "https://commons.wikimedia.org/wiki/Special:FilePath/%C4%B0stanbul_5426.jpg",
-      "accuracy_note": "Вид объекта; не гарантирует точного совпадения с местом прослушивания. Darwinek, CC BY-SA 3.0. https://creativecommons.org/licenses/by-sa/3.0/",
+      "accuracy_note": "Вид объекта; не гарантирует точного совпадения с местом прослушивания.",
       "author": "Darwinek",
       "license": "CC BY-SA 3.0",
       "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
       "credit": "Darwinek / Wikimedia Commons / CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File:%C4%B0stanbul_5426.jpg",
       "path": "content/countries/turkey/cities/istanbul/attractions/istiklal-taksim/points/IST-ISTIKLAL-TAKSIM-02/photo.jpg",
-      "review_status": "candidate"
+      "review_status": "metadata_reviewed_image_unverified",
+      "attribution_status": "verified"
     }
-  }
+  },
+  "qa_review": "editorial_recheck_2026-12-27_field_unverified"
 }

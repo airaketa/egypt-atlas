@@ -9,7 +9,7 @@
       "words": 109,
       "estimated_minutes": 0.8,
       "audio": "audio/main.mp3",
-      "text_sha256": "ddca6950e287d00ef1bbd5ba93059dd3a041c7682ed79170ab8ee70682d82c97"
+      "text_sha256": "29267c2fea88c00abfc268f6fbb08a2ae57f3fc4ea7247db2a275a0a6d212f2f"
     },
     "learn_more": {
       "text": "learn_more.txt",
@@ -17,44 +17,49 @@
       "words": 157,
       "estimated_minutes": 1.2,
       "audio": "audio/learn_more.mp3",
-      "text_sha256": "4a2b2a58d7982904d95dd0fd5b9e3923249a5275b4878b81c64579b9a062d870"
+      "text_sha256": "be52c8c2ce839cfb6e9e6da8d008c26c5802c940c3b7ef5f7f9fe442b3725c1c"
     }
   },
   "source_candidates_unchecked": [
     "https://www.ktb.gov.tr/EN-103973/istanbul---dolmabahce-palace.html",
-    "https://www.millisaraylar.gov.tr/Lokasyon/3/Dolmabahce-Sarayi?culture=en"
+    "https://www.millisaraylar.gov.tr/Lokasyon/3/Dolmabahce-Sarayi?culture=en",
+    "https://www.ktb.gov.tr/EN-113763/dolmabahce-palace.html"
   ],
   "sources_checked": [
     "https://www.ktb.gov.tr/EN-103973/istanbul---dolmabahce-palace.html",
-    "https://www.millisaraylar.gov.tr/Lokasyon/3/Dolmabahce-Sarayi?culture=en"
+    "https://www.millisaraylar.gov.tr/Lokasyon/3/Dolmabahce-Sarayi?culture=en",
+    "https://www.ktb.gov.tr/EN-113763/dolmabahce-palace.html"
   ],
   "factcheck_status": "source_reviewed_field_unverified",
   "summary": "Величественный центральный зал, созданный для дворцовых церемоний.",
   "where_to_listen": "У входа в зал или внутри него — на разрешенной посетителям дистанции.",
   "location": {
-    "lng": 28.998476,
-    "lat": 41.039087,
-    "note": "Общий центр главного корпуса; не точная геолокация внутри зала.",
-    "source": "https://commons.wikimedia.org/wiki/Category:Dolmabah%C3%A7e_Palace",
-    "precision": "approx_plan"
+    "lng": 28.99952,
+    "lat": 41.03878,
+    "note": "Общая точка главного корпуса Долмабахче по картографическому контуру; координаты комнаты и этаж не подтверждены. Ориентируйтесь по названиям залов.",
+    "source": "https://mapcarta.com/W175516451",
+    "precision": "approx_plan",
+    "qa_basis": "documented_complex_anchor_not_room"
   },
   "map_note": {
     "status": "B",
-    "description": "Общий центр главного корпуса; не точная геолокация внутри зала.",
-    "source": "https://commons.wikimedia.org/wiki/Category:Dolmabah%C3%A7e_Palace"
+    "description": "Общая точка главного корпуса Долмабахче по картографическому контуру; координаты комнаты и этаж не подтверждены. Ориентируйтесь по названиям залов.",
+    "source": "https://mapcarta.com/W175516451"
   },
   "media": {
     "photo": {
       "source_url": "https://commons.wikimedia.org/wiki/File:Ceremonial_hall_Dolmabahce_March_2008_pano.jpg",
       "source_filename": "Ceremonial hall Dolmabahce March 2008 pano.jpg",
       "download_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Ceremonial_hall_Dolmabahce_March_2008_pano.jpg",
-      "accuracy_note": "Вид объекта; не гарантирует точного совпадения с местом прослушивания. Gryffindor, CC BY-SA 4.0. https://creativecommons.org/licenses/by-sa/4.0/",
+      "accuracy_note": "Вид объекта; не гарантирует точного совпадения с местом прослушивания.",
       "author": "Gryffindor",
       "license": "CC BY-SA 4.0",
       "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "credit": "Gryffindor / Wikimedia Commons / CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Ceremonial_hall_Dolmabahce_March_2008_pano.jpg",
       "path": "content/countries/turkey/cities/istanbul/attractions/dolmabahce/points/IST-DOLMABAHCE-03/photo.jpg",
-      "review_status": "candidate"
+      "review_status": "metadata_reviewed_image_unverified",
+      "attribution_status": "verified"
     }
-  }
+  },
+  "qa_review": "editorial_recheck_2026-12-27_field_unverified"
 }

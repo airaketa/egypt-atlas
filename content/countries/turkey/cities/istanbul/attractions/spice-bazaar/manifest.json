@@ -41,21 +41,24 @@
         "lat": 41.0165,
         "note": "Ориентир на местности по положению исторического объекта; не точка входа и не навигация по комнатам.",
         "source": "https://commons.wikimedia.org/wiki/Category:Spice_Bazaar_-_Has%C4%B1rc%C4%B1lar_Gate",
-        "precision": "approx_plan"
+        "precision": "approx_plan",
+        "qa_basis": "published_object_or_address_anchor"
       },
       "IST-SPICE-BAZAAR-02": {
         "lng": 28.97087,
         "lat": 41.01686,
         "note": "Внутренний ориентир в районе крытого рынка, не конкретная лавка или поворот.",
         "source": "https://commons.wikimedia.org/wiki/Category:Spice_Bazaar,_Istanbul",
-        "precision": "approx_plan"
+        "precision": "approx_plan",
+        "qa_basis": "published_object_or_address_anchor"
       },
       "IST-SPICE-BAZAAR-03": {
         "lng": 28.972,
         "lat": 41.01696,
         "note": "Ориентир на местности по положению исторического объекта; не точка входа и не навигация по комнатам.",
         "source": "https://commons.wikimedia.org/wiki/New_Mosque_in_Istanbul",
-        "precision": "approx_plan"
+        "precision": "approx_plan",
+        "qa_basis": "published_object_or_address_anchor"
       }
     },
     "image": "content/countries/turkey/cities/istanbul/attractions/spice-bazaar/map-plan.svg",
@@ -91,6 +94,8 @@
     ],
     "navPaddingMeters": 350,
     "nearbyRadiusMeters": 450,
-    "archive": "content/countries/turkey/cities/istanbul/attractions/spice-bazaar/map.pmtiles"
-  }
+    "archive": "content/countries/turkey/cities/istanbul/attractions/spice-bazaar/map.pmtiles",
+    "qaNotice": "Метки — ориентиры, не точный маршрут."
+  },
+  "qa_review": "editorial_recheck_2026-12-27_field_unverified"
 }

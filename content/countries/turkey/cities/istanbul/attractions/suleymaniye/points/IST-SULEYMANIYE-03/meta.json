@@ -14,10 +14,10 @@
     "learn_more": {
       "text": "learn_more.txt",
       "status": "source_reviewed",
-      "words": 152,
+      "words": 155,
       "estimated_minutes": 1.2,
       "audio": "audio/learn_more.mp3",
-      "text_sha256": "5145e7da2e5e6478aa454222547e158989882d01fb4ddd69e0352c080edb93b9"
+      "text_sha256": "7aa418d61a1203afc2f84095de36dcc5c8d4ab124cb8ef1d66aef977bb931671"
     }
   },
   "source_candidates_unchecked": [
@@ -38,7 +38,8 @@
     "lat": 41.01562,
     "note": "Ориентир на местности по положению исторического объекта; не точка входа и не навигация по комнатам.",
     "source": "https://commons.wikimedia.org/wiki/File:Mausoleum_of_Roxelana_02.jpg",
-    "precision": "approx_plan"
+    "precision": "approx_plan",
+    "qa_basis": "approximate_plan_not_field_checked"
   },
   "map_note": {
     "status": "B",
@@ -56,7 +57,9 @@
       "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
       "credit": "Bernard Gagnon / Wikimedia Commons — CC BY-SA 3.0",
       "path": "content/countries/turkey/cities/istanbul/attractions/suleymaniye/points/IST-SULEYMANIYE-03/photo.jpg",
-      "review_status": "candidate"
+      "review_status": "metadata_reviewed_image_unverified",
+      "attribution_status": "verified"
     }
-  }
+  },
+  "qa_review": "editorial_recheck_2026-12-27_field_unverified"
 }

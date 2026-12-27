@@ -23,12 +23,16 @@
   "source_candidates_unchecked": [
     "https://istanbuluseyret.ibb.istanbul/en/touristic-camera/misir-carsisi",
     "https://www.ktb.gov.tr/EN-113802/egyptian-carsisi.html",
-    "https://basin.ktb.gov.tr/TR-336033/restorasyonu-tamamlanan-yeni-camii-acildi.html"
+    "https://basin.ktb.gov.tr/TR-336033/restorasyonu-tamamlanan-yeni-camii-acildi.html",
+    "https://islamansiklopedisi.org.tr/turhan-sultan",
+    "https://islamansiklopedisi.org.tr/davud-aga"
   ],
   "sources_checked": [
     "https://istanbuluseyret.ibb.istanbul/en/touristic-camera/misir-carsisi",
     "https://www.ktb.gov.tr/EN-113802/egyptian-carsisi.html",
-    "https://basin.ktb.gov.tr/TR-336033/restorasyonu-tamamlanan-yeni-camii-acildi.html"
+    "https://basin.ktb.gov.tr/TR-336033/restorasyonu-tamamlanan-yeni-camii-acildi.html",
+    "https://islamansiklopedisi.org.tr/turhan-sultan",
+    "https://islamansiklopedisi.org.tr/davud-aga"
   ],
   "factcheck_status": "source_reviewed_field_unverified",
   "summary": "История двух валиде-султан и одной из самых заметных мечетей Эминёню.",
@@ -38,7 +42,8 @@
     "lat": 41.01696,
     "note": "Ориентир на местности по положению исторического объекта; не точка входа и не навигация по комнатам.",
     "source": "https://commons.wikimedia.org/wiki/New_Mosque_in_Istanbul",
-    "precision": "approx_plan"
+    "precision": "approx_plan",
+    "qa_basis": "published_object_or_address_anchor"
   },
   "map_note": {
     "status": "B",
@@ -56,7 +61,9 @@
       "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "credit": "Sarbast.T.Hameed / Wikimedia Commons — CC BY-SA 4.0",
       "path": "content/countries/turkey/cities/istanbul/attractions/spice-bazaar/points/IST-SPICE-BAZAAR-03/photo.jpg",
-      "review_status": "candidate"
+      "review_status": "metadata_reviewed_image_unverified",
+      "attribution_status": "verified"
     }
-  }
+  },
+  "qa_review": "editorial_recheck_2026-12-27_field_unverified"
 }

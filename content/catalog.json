@@ -2,7 +2,7 @@
   "schema_version": 2,
   "project": "Atlas",
   "language": "ru",
-  "content_revision": "evergreen-atlas-2026-12-27-turkey-v1",
+  "content_revision": "evergreen-atlas-2026-12-27-turkey-v2-qa",
   "countries": [
     {
       "id": "egypt",

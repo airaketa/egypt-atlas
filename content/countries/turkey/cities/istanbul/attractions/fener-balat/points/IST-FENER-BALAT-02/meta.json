@@ -9,15 +9,15 @@
       "words": 112,
       "estimated_minutes": 0.9,
       "audio": "audio/main.mp3",
-      "text_sha256": "1470f385eb2f0c0d3f58935538d3546125ddb209a6466b007fcb7b98fdc8035c"
+      "text_sha256": "9039e5f0c139c9c6009d420b46c9505df6526ba37f257db03d70e1dd6562588f"
     },
     "learn_more": {
       "text": "learn_more.txt",
       "status": "source_reviewed",
-      "words": 154,
+      "words": 157,
       "estimated_minutes": 1.2,
       "audio": "audio/learn_more.mp3",
-      "text_sha256": "51c29e68b34d6953c83e5dca0883dc64a9477b9b4ce17af91a6fe33dee107bdf"
+      "text_sha256": "7f93418be3ee495d80e69fdd7fa9260d65d8b2b71a8033a3ea6ef82724c93fc8"
     }
   },
   "source_candidates_unchecked": [
@@ -25,8 +25,7 @@
     "https://istanbulseninhaber.ibb.istanbul/haber-detay/balat-sokaklarinda-tarihi-bir-yolculuk"
   ],
   "sources_checked": [
-    "https://kulturelmiras.ibb.istanbul/wp-content/uploads/2021/03/Egitim-Yapilari.pdf",
-    "https://istanbulseninhaber.ibb.istanbul/haber-detay/balat-sokaklarinda-tarihi-bir-yolculuk"
+    "https://kulturelmiras.ibb.istanbul/wp-content/uploads/2021/03/Egitim-Yapilari.pdf"
   ],
   "factcheck_status": "source_reviewed_field_unverified",
   "summary": "Не готический храм, а историческое греческое учебное заведение.",
@@ -36,7 +35,8 @@
     "lat": 41.02929,
     "note": "Центр здания по OpenStreetMap; точку на улице для обзора выбирайте на месте.",
     "source": "https://mapcarta.com/W708006751",
-    "precision": "approx_plan"
+    "precision": "approx_plan",
+    "qa_basis": "published_object_or_address_anchor"
   },
   "map_note": {
     "status": "B",
@@ -48,13 +48,15 @@
       "source_url": "https://commons.wikimedia.org/wiki/File:Phanar_Greek_Orthodox_College_-_Main_facade.jpg",
       "source_filename": "Phanar Greek Orthodox College - Main facade.jpg",
       "download_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Phanar_Greek_Orthodox_College_-_Main_facade.jpg",
-      "accuracy_note": "Вид объекта; не гарантирует точного совпадения с местом прослушивания. Canercangul, CC BY-SA 4.0. https://creativecommons.org/licenses/by-sa/4.0/",
-      "author": "Canercangul",
+      "accuracy_note": "Вид объекта; не гарантирует точного совпадения с местом прослушивания.",
+      "author": "Alena Belova / Exhibo (https://exhibo.art)",
       "license": "CC BY-SA 4.0",
       "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "credit": "Canercangul / Wikimedia Commons / CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Phanar_Greek_Orthodox_College_-_Main_facade.jpg",
+      "credit": "Alena Belova / Exhibo (https://exhibo.art) — «Phanar Greek Orthodox College - Main facade.jpg», Wikimedia Commons, CC BY-SA 4.0",
       "path": "content/countries/turkey/cities/istanbul/attractions/fener-balat/points/IST-FENER-BALAT-02/photo.jpg",
-      "review_status": "candidate"
+      "review_status": "metadata_reviewed_image_unverified",
+      "attribution_status": "verified"
     }
-  }
+  },
+  "qa_review": "editorial_recheck_2026-12-27_field_unverified"
 }

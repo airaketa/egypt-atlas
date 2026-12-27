@@ -36,7 +36,8 @@
     "lat": 41.00572,
     "note": "Приблизительное положение объекта по плану; метка не указывает точку допуска или точную позицию внутри.",
     "source": "https://www.archnet.org/sites/2026",
-    "precision": "approx_plan"
+    "precision": "approx_plan",
+    "qa_basis": "approximate_plan_not_field_checked"
   },
   "map_note": {
     "status": "B",
@@ -55,7 +56,8 @@
       "credit": "R Prazeres — «Blue Mosque (Sultan Ahmet Camii) shadirvan DSCF4578.jpg», Wikimedia Commons, CC BY-SA 4.0",
       "attribution_status": "verified",
       "path": "content/countries/turkey/cities/istanbul/attractions/blue-mosque/points/IST-BLUE-MOSQUE-02/photo.jpg",
-      "review_status": "candidate"
+      "review_status": "metadata_reviewed_image_unverified"
     }
-  }
+  },
+  "qa_review": "editorial_recheck_2026-12-27_field_unverified"
 }

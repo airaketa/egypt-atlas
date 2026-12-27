@@ -44,30 +44,34 @@
       "IST-BLUE-MOSQUE-01": {
         "lng": 28.9769,
         "lat": 41.0065,
-        "note": "Приблизительное положение объекта по плану; метка не указывает точку допуска или точную позицию внутри.",
-        "source": "https://www.archnet.org/sites/2026",
-        "precision": "approx_plan"
+        "note": "Приблизительная внешняя точка обзора куполов и минаретов со стороны площади. Не вход и не координаты самого здания мечети.",
+        "source": "https://mapcarta.com/26240972/Map",
+        "precision": "approx_plan",
+        "qa_basis": "approximate_plan_not_field_checked"
       },
       "IST-BLUE-MOSQUE-02": {
         "lng": 28.97624,
         "lat": 41.00572,
         "note": "Приблизительное положение объекта по плану; метка не указывает точку допуска или точную позицию внутри.",
         "source": "https://www.archnet.org/sites/2026",
-        "precision": "approx_plan"
+        "precision": "approx_plan",
+        "qa_basis": "approximate_plan_not_field_checked"
       },
       "IST-BLUE-MOSQUE-03": {
         "lng": 28.97667,
         "lat": 41.00539,
         "note": "Приблизительное положение объекта по плану; метка не указывает точку допуска или точную позицию внутри.",
         "source": "https://www.archnet.org/sites/2026",
-        "precision": "approx_plan"
+        "precision": "approx_plan",
+        "qa_basis": "approximate_plan_not_field_checked"
       },
       "IST-BLUE-MOSQUE-04": {
         "lng": 28.97677,
         "lat": 41.00528,
         "note": "Приблизительное положение объекта по плану; метка не указывает точку допуска или точную позицию внутри.",
         "source": "https://www.archnet.org/sites/2026",
-        "precision": "approx_plan"
+        "precision": "approx_plan",
+        "qa_basis": "approximate_plan_not_field_checked"
       }
     },
     "image": "content/countries/turkey/cities/istanbul/attractions/blue-mosque/map-plan.svg",
@@ -107,6 +111,8 @@
     ],
     "navPaddingMeters": 350,
     "nearbyRadiusMeters": 450,
-    "archive": "content/countries/turkey/cities/istanbul/attractions/blue-mosque/map.pmtiles"
-  }
+    "archive": "content/countries/turkey/cities/istanbul/attractions/blue-mosque/map.pmtiles",
+    "qaNotice": "Метки — ориентиры, не точный маршрут."
+  },
+  "qa_review": "editorial_recheck_2026-12-27_field_unverified"
 }

@@ -14,10 +14,10 @@
     "learn_more": {
       "text": "learn_more.txt",
       "status": "source_reviewed",
-      "words": 151,
+      "words": 155,
       "estimated_minutes": 1.2,
       "audio": "audio/learn_more.mp3",
-      "text_sha256": "420df5adb93dd1314e3615e129c50b9517bfe5a9f888add1cb208da1ca69f4aa"
+      "text_sha256": "a2068977bf6f678b491013adb41e64ff2b2d97750cc5d3fc38fe873a5c604d3c"
     }
   },
   "source_candidates_unchecked": [
@@ -38,7 +38,8 @@
     "lat": 41.01776,
     "note": "Приблизительная позиция верхнего портика по ориентации фасада в плане Archnet; не вход и не отметка высоты.",
     "source": "https://next.archnet.org/sites/2017",
-    "precision": "approx_plan"
+    "precision": "approx_plan",
+    "qa_basis": "approximate_plan_not_field_checked"
   },
   "map_note": {
     "status": "B",
@@ -56,7 +57,9 @@
       "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "credit": "Dosseman / Wikimedia Commons — CC BY-SA 4.0",
       "path": "content/countries/turkey/cities/istanbul/attractions/rustem-pasha/points/IST-RUSTEM-PASHA-02/photo.jpg",
-      "review_status": "candidate"
+      "review_status": "metadata_reviewed_image_unverified",
+      "attribution_status": "verified"
     }
-  }
+  },
+  "qa_review": "editorial_recheck_2026-12-27_field_unverified"
 }

@@ -9,54 +9,59 @@
       "words": 113,
       "estimated_minutes": 0.9,
       "audio": "audio/main.mp3",
-      "text_sha256": "42e153a421c0e68e9131f3b47877781ed436833be472a7b26a1a9b1871fdf3b9"
+      "text_sha256": "8dfb7e1628b8a4e890251b75c7fb076d66e43abf9859400e07044616a7928d59"
     },
     "learn_more": {
       "text": "learn_more.txt",
       "status": "source_reviewed",
-      "words": 161,
-      "estimated_minutes": 1.2,
+      "words": 163,
+      "estimated_minutes": 1.3,
       "audio": "audio/learn_more.mp3",
-      "text_sha256": "c4587039c56973c60b334e6c8711f0704d75ceaeca13f4065446f2bba205a8cf"
+      "text_sha256": "bafcd75211532202f821d7e2f43423a2050849ea541dce24631a33f31fa62a33"
     }
   },
   "source_candidates_unchecked": [
     "https://goturkiye.com/tr/istanbul/grande-rue-de-p%C3%A9ra",
     "https://goturkiye.com/tr/istanbul/beyoglu",
-    "https://iett.istanbul/bbimages/webimage/file/stratejik-plan_iett.pdf"
+    "https://iett.istanbul/bbimages/webimage/file/stratejik-plan_iett.pdf",
+    "https://www.iett.istanbul/icerik/kronolojik-tarihce"
   ],
   "sources_checked": [
     "https://goturkiye.com/tr/istanbul/grande-rue-de-p%C3%A9ra",
     "https://goturkiye.com/tr/istanbul/beyoglu",
-    "https://iett.istanbul/bbimages/webimage/file/stratejik-plan_iett.pdf"
+    "https://iett.istanbul/bbimages/webimage/file/stratejik-plan_iett.pdf",
+    "https://www.iett.istanbul/icerik/kronolojik-tarihce"
   ],
   "factcheck_status": "source_reviewed_field_unverified",
   "summary": "Бывшая Гранд-рю-де-Пера: городская архитектура, торговля и общественная жизнь.",
-  "where_to_listen": "На пешеходной части Истикляль, в районе церкви Святого Антония; не стой на путях.",
+  "where_to_listen": "На пешеходной части Истикляль у остановки Odakule, немного в стороне от трамвайных путей; церковь Святого Антония находится неподалёку.",
   "location": {
-    "lng": 28.9764,
-    "lat": 41.032501,
-    "note": "Ориентир у церкви Святого Антония; слушать на пешеходной улице, не внутри церкви.",
-    "source": "https://www.latlong.net/place/the-church-of-st-anthony-of-padua-istanbul-turkey-29096.html",
-    "precision": "approx_plan"
+    "lng": 28.97611,
+    "lat": 41.03173,
+    "note": "Ориентир на самой улице Истикляль у трамвайной остановки Odakule (координаты из данных OSM); слушать сбоку на пешеходной части, не на рельсах и не в салоне трамвая.",
+    "source": "https://geldik.app/en/istanbul/station/odakule/",
+    "precision": "approx_plan",
+    "qa_basis": "published_object_or_address_anchor"
   },
   "map_note": {
     "status": "B",
-    "description": "Ориентир у церкви Святого Антония; слушать на пешеходной улице, не внутри церкви.",
-    "source": "https://www.latlong.net/place/the-church-of-st-anthony-of-padua-istanbul-turkey-29096.html"
+    "description": "Ориентир на самой улице Истикляль у трамвайной остановки Odakule (координаты из данных OSM); слушать сбоку на пешеходной части, не на рельсах и не в салоне трамвая.",
+    "source": "https://geldik.app/en/istanbul/station/odakule/"
   },
   "media": {
     "photo": {
       "source_url": "https://commons.wikimedia.org/wiki/File:IstanbulNostalgicTram_%281%29.JPG",
       "source_filename": "IstanbulNostalgicTram (1).JPG",
       "download_url": "https://commons.wikimedia.org/wiki/Special:FilePath/IstanbulNostalgicTram_%281%29.JPG",
-      "accuracy_note": "Вид объекта; не гарантирует точного совпадения с местом прослушивания. CeeGee, CC BY-SA 4.0. https://creativecommons.org/licenses/by-sa/4.0/",
+      "accuracy_note": "Вид объекта; не гарантирует точного совпадения с местом прослушивания.",
       "author": "CeeGee",
       "license": "CC BY-SA 4.0",
       "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "credit": "CeeGee / Wikimedia Commons / CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:IstanbulNostalgicTram_%281%29.JPG",
       "path": "content/countries/turkey/cities/istanbul/attractions/istiklal-taksim/points/IST-ISTIKLAL-TAKSIM-01/photo.jpg",
-      "review_status": "candidate"
+      "review_status": "metadata_reviewed_image_unverified",
+      "attribution_status": "verified"
     }
-  }
+  },
+  "qa_review": "editorial_recheck_2026-12-27_field_unverified"
 }

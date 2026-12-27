@@ -14,10 +14,10 @@
     "learn_more": {
       "text": "learn_more.txt",
       "status": "source_reviewed",
-      "words": 170,
+      "words": 169,
       "estimated_minutes": 1.3,
       "audio": "audio/learn_more.mp3",
-      "text_sha256": "845a4d5a255b48c3eea2165511212e04dde76dfadeb0de3028153951701d60a2"
+      "text_sha256": "408c3c24d6b7a72e066f057d0e4b195162d8a2c0cdd8d36a85f73438fd739246"
     }
   },
   "source_candidates_unchecked": [
@@ -32,7 +32,8 @@
     "https://smarthistory.org/hagia-sophia-istanbul/",
     "https://www.ktb.gov.tr/EN-113776/ayasofya-hagia-sophia.html",
     "https://www.unesco.org/en/articles/unesco-statement-hagia-sophia-istanbul",
-    "https://www.geonames.org/6947665/hagia-sophia.html"
+    "https://www.geonames.org/6947665/hagia-sophia.html",
+    "https://digital.bsa.ac.uk/results.php?irn=2385&locality=Istanbul&start=51"
   ],
   "factcheck_status": "source_reviewed_field_unverified",
   "summary": "От Юстинианова собора до многослойного силуэта мечети.",
@@ -40,14 +41,15 @@
   "location": {
     "lng": 28.9789,
     "lat": 41.0083,
-    "note": "Приблизительное положение объекта по плану; метка не указывает точку допуска или точную позицию внутри.",
-    "source": "https://www.archnet.org/sites/1989",
-    "precision": "approx_plan"
+    "note": "Приблизительная внешняя точка обзора здания с западной стороны. Не действующий вход и не координаты самого купола.",
+    "source": "https://www.geonames.org/6947665/hagia-sophia.html",
+    "precision": "approx_plan",
+    "qa_basis": "approximate_plan_not_field_checked"
   },
   "map_note": {
     "status": "B",
-    "description": "Приблизительное положение объекта по плану; метка не указывает точку допуска или точную позицию внутри.",
-    "source": "https://www.archnet.org/sites/1989"
+    "description": "Приблизительная внешняя точка обзора здания с западной стороны. Не действующий вход и не координаты самого купола.",
+    "source": "https://www.geonames.org/6947665/hagia-sophia.html"
   },
   "media": {
     "photo": {
@@ -61,7 +63,8 @@
       "credit": "Radosław Botev; правообладатель Fundacja Nomos — «Hagia Sophia from the Sultanahmet Square 2017 (1).jpg», Wikimedia Commons, CC BY 3.0 Poland",
       "attribution_status": "verified",
       "path": "content/countries/turkey/cities/istanbul/attractions/hagia-sophia/points/IST-HAGIA-SOPHIA-01/photo.jpg",
-      "review_status": "candidate"
+      "review_status": "metadata_reviewed_image_unverified"
     }
-  }
+  },
+  "qa_review": "editorial_recheck_2026-12-27_field_unverified"
 }

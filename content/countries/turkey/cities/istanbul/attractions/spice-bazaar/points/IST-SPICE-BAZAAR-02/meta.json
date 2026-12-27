@@ -14,19 +14,21 @@
     "learn_more": {
       "text": "learn_more.txt",
       "status": "source_reviewed",
-      "words": 158,
-      "estimated_minutes": 1.2,
+      "words": 149,
+      "estimated_minutes": 1.1,
       "audio": "audio/learn_more.mp3",
-      "text_sha256": "891f0aeb8726faa9e2823d2443f106a94dcf7b881e3afb8e929d44960cae2c01"
+      "text_sha256": "2a28210593e9608547857062cdc782519e66b76e67c17cc4c2b642580ca469ed"
     }
   },
   "source_candidates_unchecked": [
     "https://istanbuluseyret.ibb.istanbul/en/touristic-camera/misir-carsisi",
-    "https://visit.istanbul/spice-bazaar"
+    "https://visit.istanbul/spice-bazaar",
+    "https://istanbul.ktb.gov.tr/TR-276803/carsilar-bedestenler.html"
   ],
   "sources_checked": [
     "https://istanbuluseyret.ibb.istanbul/en/touristic-camera/misir-carsisi",
-    "https://visit.istanbul/spice-bazaar"
+    "https://visit.istanbul/spice-bazaar",
+    "https://istanbul.ktb.gov.tr/TR-276803/carsilar-bedestenler.html"
   ],
   "factcheck_status": "source_reviewed_field_unverified",
   "summary": "Торговля пряностями, растениями и продуктами в памятнике живого города.",
@@ -36,7 +38,8 @@
     "lat": 41.01686,
     "note": "Внутренний ориентир в районе крытого рынка, не конкретная лавка или поворот.",
     "source": "https://commons.wikimedia.org/wiki/Category:Spice_Bazaar,_Istanbul",
-    "precision": "approx_plan"
+    "precision": "approx_plan",
+    "qa_basis": "published_object_or_address_anchor"
   },
   "map_note": {
     "status": "B",
@@ -54,7 +57,9 @@
       "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "credit": "Miomir Magdevski / Wikimedia Commons — CC BY-SA 4.0",
       "path": "content/countries/turkey/cities/istanbul/attractions/spice-bazaar/points/IST-SPICE-BAZAAR-02/photo.jpg",
-      "review_status": "candidate"
+      "review_status": "metadata_reviewed_image_unverified",
+      "attribution_status": "verified"
     }
-  }
+  },
+  "qa_review": "editorial_recheck_2026-12-27_field_unverified"
 }

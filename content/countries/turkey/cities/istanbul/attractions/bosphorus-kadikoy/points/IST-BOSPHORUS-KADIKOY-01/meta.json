@@ -6,57 +6,61 @@
     "main": {
       "text": "main.txt",
       "status": "source_reviewed",
-      "words": 119,
-      "estimated_minutes": 0.9,
+      "words": 125,
+      "estimated_minutes": 1.0,
       "audio": "audio/main.mp3",
-      "text_sha256": "ffe75cd2fa22c5f6290267c0d67e743bc71e83490caf4d876aad6915d19cbfcb"
+      "text_sha256": "da6cfd66c9c3eb916566b859e6edee3f96349d6561a6d4df37a9866b550f9536"
     },
     "learn_more": {
       "text": "learn_more.txt",
       "status": "source_reviewed",
-      "words": 172,
-      "estimated_minutes": 1.3,
+      "words": 181,
+      "estimated_minutes": 1.4,
       "audio": "audio/learn_more.mp3",
-      "text_sha256": "ea45cb8a0904ae404f34544afc98faa4ed48e7fcf51a1a6375d9d283f03873bf"
+      "text_sha256": "6c5c820695a7b0434181bd07b75f23e30b53af7b63e977ae8eb851f6a2663543"
     }
   },
   "source_candidates_unchecked": [
     "https://sehirhatlari.istanbul/en/corporate/history-58",
-    "https://vliz.be/en/imis?module=ref&refid=348153",
-    "https://www.kadikoy.gov.tr/gecmisin-modern-mimarisi-kadikoy-ilcemiz"
+    "https://www.kadikoy.gov.tr/gecmisin-modern-mimarisi-kadikoy-ilcemiz",
+    "https://www.sciencedirect.com/science/article/pii/S0025326X21004227"
   ],
   "sources_checked": [
     "https://sehirhatlari.istanbul/en/corporate/history-58",
-    "https://vliz.be/en/imis?module=ref&refid=348153",
-    "https://www.kadikoy.gov.tr/gecmisin-modern-mimarisi-kadikoy-ilcemiz"
+    "https://www.kadikoy.gov.tr/gecmisin-modern-mimarisi-kadikoy-ilcemiz",
+    "https://www.sciencedirect.com/science/article/pii/S0025326X21004227"
   ],
   "factcheck_status": "source_reviewed_field_unverified",
   "summary": "Морская география Стамбула и история паромного сообщения.",
-  "where_to_listen": "На пароме в Кадыкёй; аудио можно включить еще на причале по прибытии.",
+  "where_to_listen": "На городском пароме по пути в Кадыкёй либо на доступном участке набережной возле причала Kadıköy İskelesi после прибытия.",
   "location": {
-    "lng": 29.0187,
-    "lat": 40.9909,
-    "note": "Маркер азиатского причала; не положение судна и не указание маршрута на воде.",
-    "source": "https://en.wikipedia.org/wiki/Kad%C4%B1k%C3%B6y_Ferry_Terminal",
-    "precision": "approx_plan"
+    "lng": 29.02299,
+    "lat": 40.99285,
+    "note": "Центр здания городского причала Kadıköy İskelesi (OSM way 560203763) у линии Кадыкёй — Эминёню. Не терминал ИДО, не положение судна и не указание конкретного входа или маршрута на воде.",
+    "source": "https://mapcarta.com/W560203763",
+    "precision": "approx_plan",
+    "qa_basis": "published_object_or_address_anchor",
+    "qa_crosscheck_source": "https://mapcarta.com/N2349794761"
   },
   "map_note": {
     "status": "B",
-    "description": "Маркер азиатского причала; не положение судна и не указание маршрута на воде.",
-    "source": "https://en.wikipedia.org/wiki/Kad%C4%B1k%C3%B6y_Ferry_Terminal"
+    "description": "Центр здания городского причала Kadıköy İskelesi (OSM way 560203763) у линии Кадыкёй — Эминёню. Не терминал ИДО, не положение судна и не указание конкретного входа или маршрута на воде.",
+    "source": "https://mapcarta.com/W560203763"
   },
   "media": {
     "photo": {
       "source_url": "https://commons.wikimedia.org/wiki/File:Istanbul_Bosphorus_ferry.jpg",
       "source_filename": "Istanbul Bosphorus ferry.jpg",
       "download_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Istanbul_Bosphorus_ferry.jpg",
-      "accuracy_note": "Контекстный вид городского парома на Босфоре; фактический рейс, судно и панорама могут отличаться. Jwslubbock, CC BY-SA 3.0. https://creativecommons.org/licenses/by-sa/3.0/",
+      "accuracy_note": "Контекстный вид городского парома на Босфоре; фактический рейс, судно и панорама могут отличаться.",
       "author": "Jwslubbock",
       "license": "CC BY-SA 3.0",
       "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
       "credit": "Jwslubbock / Wikimedia Commons / CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File:Istanbul_Bosphorus_ferry.jpg",
       "path": "content/countries/turkey/cities/istanbul/attractions/bosphorus-kadikoy/points/IST-BOSPHORUS-KADIKOY-01/photo.jpg",
-      "review_status": "candidate"
+      "review_status": "metadata_reviewed_image_unverified",
+      "attribution_status": "verified"
     }
-  }
+  },
+  "qa_review": "editorial_recheck_2026-12-27_field_unverified"
 }

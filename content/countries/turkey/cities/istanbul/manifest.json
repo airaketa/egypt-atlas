@@ -7,7 +7,7 @@
   "title": "Стамбул",
   "summary": "Византийские сооружения, османские мечети и дворцы, исторические базары, улицы Галаты и поездка по Босфору — город между Европой и Азией.",
   "language": "ru",
-  "revision": "istanbul-2026-12-27-source-v1",
+  "revision": "istanbul-2026-12-27-source-v2-qa",
   "requires": [
     {
       "package_id": "turkey-common",
@@ -119,5 +119,6 @@
       "title": "Паром по Босфору и Кадыкёй",
       "manifest": "attractions/bosphorus-kadikoy/manifest.json"
     }
-  ]
+  ],
+  "qa_review": "editorial_recheck_2026-12-27_field_unverified"
 }

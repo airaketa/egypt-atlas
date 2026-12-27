@@ -38,7 +38,8 @@
     "lat": 41.00539,
     "note": "Приблизительное положение объекта по плану; метка не указывает точку допуска или точную позицию внутри.",
     "source": "https://www.archnet.org/sites/2026",
-    "precision": "approx_plan"
+    "precision": "approx_plan",
+    "qa_basis": "approximate_plan_not_field_checked"
   },
   "map_note": {
     "status": "B",
@@ -57,7 +58,8 @@
       "credit": "Moonik — «Interior of Blue Mosque in Istanbul, Turkey 001.jpg», Wikimedia Commons, CC BY-SA 3.0",
       "attribution_status": "verified",
       "path": "content/countries/turkey/cities/istanbul/attractions/blue-mosque/points/IST-BLUE-MOSQUE-03/photo.jpg",
-      "review_status": "candidate"
+      "review_status": "metadata_reviewed_image_unverified"
     }
-  }
+  },
+  "qa_review": "editorial_recheck_2026-12-27_field_unverified"
 }

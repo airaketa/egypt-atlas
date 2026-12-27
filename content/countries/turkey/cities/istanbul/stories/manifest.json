@@ -39,16 +39,20 @@
       "dynamic_information": false,
       "source_candidates_unchecked": [
         "https://whc.unesco.org/en/list/356",
-        "https://content.ucpress.edu/chapters/11549.ch01.pdf"
+        "https://content.ucpress.edu/chapters/11549.ch01.pdf",
+        "https://www.sciencedirect.com/science/article/pii/S0025326X21004227"
       ],
       "sources_checked": [
         "https://whc.unesco.org/en/list/356",
-        "https://content.ucpress.edu/chapters/11549.ch01.pdf"
+        "https://content.ucpress.edu/chapters/11549.ch01.pdf",
+        "https://www.sciencedirect.com/science/article/pii/S0025326X21004227"
       ],
       "gps_trigger": false,
       "background_autoplay": false,
       "editorial_lifecycle": "evergreen_source_reviewed",
-      "audio_path": "stories/audio/IST-C01.mp3"
+      "audio_path": "stories/audio/IST-C01.mp3",
+      "text_sha256": "2d8a96fce4034d0f1b4d927b862b642fb019935ac2d899f90c7a13458944bbc1",
+      "qa_review": "editorial_recheck_2026-12-27"
     },
     {
       "id": "IST-C02",
@@ -66,17 +70,21 @@
       "source_candidates_unchecked": [
         "https://whc.unesco.org/en/list/356",
         "https://content.ucpress.edu/chapters/11549.ch01.pdf",
-        "https://www.sc-politiche.unifi.it/upload/sub/mobilita-internazionale/Fact%20Sheet%20e%20Info%20Atenei%20Partner/1920/erasmus-guide_TR%20ISTANBU03.pdf"
+        "https://www.vam.ac.uk/info/constantinople-to-istanbul-one-city-two-empires-large-print-guide",
+        "https://projects.mcah.columbia.edu/medieval-architecture/htm/or/ma_or_gloss_constant.htm"
       ],
       "sources_checked": [
         "https://whc.unesco.org/en/list/356",
         "https://content.ucpress.edu/chapters/11549.ch01.pdf",
-        "https://www.sc-politiche.unifi.it/upload/sub/mobilita-internazionale/Fact%20Sheet%20e%20Info%20Atenei%20Partner/1920/erasmus-guide_TR%20ISTANBU03.pdf"
+        "https://www.vam.ac.uk/info/constantinople-to-istanbul-one-city-two-empires-large-print-guide",
+        "https://projects.mcah.columbia.edu/medieval-architecture/htm/or/ma_or_gloss_constant.htm"
       ],
       "gps_trigger": false,
       "background_autoplay": false,
       "editorial_lifecycle": "evergreen_source_reviewed",
-      "audio_path": "stories/audio/IST-C02.mp3"
+      "audio_path": "stories/audio/IST-C02.mp3",
+      "text_sha256": "3f588604624ac4a59ceb82b81f051c612b3a9e82ecba655092ba6a84115304b5",
+      "qa_review": "editorial_recheck_2026-12-27"
     },
     {
       "id": "IST-C03",
@@ -106,7 +114,9 @@
       "gps_trigger": false,
       "background_autoplay": false,
       "editorial_lifecycle": "evergreen_source_reviewed",
-      "audio_path": "stories/audio/IST-C03.mp3"
+      "audio_path": "stories/audio/IST-C03.mp3",
+      "text_sha256": "45ad42d9e9408c028f0a01973312f2c2119f957d66d94013a5c0db6d6434e688",
+      "qa_review": "editorial_recheck_2026-12-27"
     },
     {
       "id": "IST-P01",
@@ -130,7 +140,9 @@
       "gps_trigger": false,
       "background_autoplay": false,
       "editorial_lifecycle": "evergreen_source_reviewed",
-      "audio_path": "stories/audio/IST-P01.mp3"
+      "audio_path": "stories/audio/IST-P01.mp3",
+      "text_sha256": "1dd5612f3b5f7f44ba2b06fdb33e38fc9e3ea8926dcf9b30669763aab25a6c9f",
+      "qa_review": "editorial_recheck_2026-12-27"
     }
   ],
   "content_status": "source_reviewed",

@@ -26,21 +26,23 @@
   ],
   "sources_checked": [
     "https://yerebatansarnici.gov.tr/en/history/",
-    "https://yerebatansarnici.gov.tr/en/about-us/"
+    "https://yerebatansarnici.gov.tr/en/about-us/",
+    "https://www.latlong.net/place/basilica-cistern-istanbul-turkey-32611.html"
   ],
   "factcheck_status": "source_reviewed_field_unverified",
   "summary": "Жизнь резервуара в османском городе, изучение и сохранение.",
   "where_to_listen": "На доступном участке с последним широким видом на колонны и отражения в воде.",
   "location": {
-    "lng": 28.97782,
-    "lat": 41.00836,
-    "note": "Схематическое положение внутри комплекса: это точка для слушания у доступного общего вида, не отдельный археологический объект.",
+    "lng": 28.977762,
+    "lat": 41.008362,
+    "note": "Общий наземный ориентир комплекса Цистерны Базилики; точное место входа и положение под землёй по этим координатам не установлены. Рассказ об истории, не отдельный археологический объект.",
     "source": "https://www.latlong.net/place/basilica-cistern-istanbul-turkey-32611.html",
-    "precision": "approx_plan"
+    "precision": "approx_plan",
+    "qa_basis": "documented_complex_anchor_not_room"
   },
   "map_note": {
     "status": "B",
-    "description": "Схематическое положение внутри комплекса: это точка для слушания у доступного общего вида, не отдельный археологический объект.",
+    "description": "Общий наземный ориентир комплекса Цистерны Базилики; точное место входа и положение под землёй по этим координатам не установлены. Рассказ об истории, не отдельный археологический объект.",
     "source": "https://www.latlong.net/place/basilica-cistern-istanbul-turkey-32611.html"
   },
   "media": {
@@ -55,7 +57,8 @@
       "credit": "Takeaway — «Basilica cistern istanbul mirror.jpg», Wikimedia Commons, CC BY-SA 3.0",
       "attribution_status": "verified",
       "path": "content/countries/turkey/cities/istanbul/attractions/basilica-cistern/points/IST-BASILICA-CISTERN-04/photo.jpg",
-      "review_status": "candidate"
+      "review_status": "metadata_reviewed_image_unverified"
     }
-  }
+  },
+  "qa_review": "editorial_recheck_2026-12-27_field_unverified"
 }

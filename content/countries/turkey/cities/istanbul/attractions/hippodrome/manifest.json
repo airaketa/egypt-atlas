@@ -45,29 +45,34 @@
         "lng": 28.9767,
         "lat": 41.0071,
         "note": "Приблизительная метка у самого наружного памятника; слушайте с доступной территории рядом с ним.",
-        "source": "https://en.wikipedia.org/wiki/German_Fountain",
-        "precision": "approx_plan"
+        "source": "https://mapcarta.com/W109874498",
+        "precision": "approx_plan",
+        "qa_basis": "published_object_or_address_anchor",
+        "qa_crosscheck_source": "https://mapcarta.com/W109874498"
       },
       "IST-HIPPODROME-02": {
         "lng": 28.975397,
         "lat": 41.005901,
         "note": "Приблизительная метка у самого наружного памятника; слушайте с доступной территории рядом с ним.",
         "source": "https://vici.org/vici/20642/",
-        "precision": "approx_plan"
+        "precision": "approx_plan",
+        "qa_basis": "published_object_or_address_anchor"
       },
       "IST-HIPPODROME-03": {
         "lng": 28.975119,
         "lat": 41.005646,
         "note": "Приблизительная метка у самого наружного памятника; слушайте с доступной территории рядом с ним.",
         "source": "https://vici.org/vici/23848/",
-        "precision": "approx_plan"
+        "precision": "approx_plan",
+        "qa_basis": "published_object_or_address_anchor"
       },
       "IST-HIPPODROME-04": {
         "lng": 28.974844,
         "lat": 41.005398,
         "note": "Приблизительная метка у самого наружного памятника; слушайте с доступной территории рядом с ним.",
         "source": "https://vici.org/vici/23707/?lang=en",
-        "precision": "approx_plan"
+        "precision": "approx_plan",
+        "qa_basis": "published_object_or_address_anchor"
       }
     },
     "image": "content/countries/turkey/cities/istanbul/attractions/hippodrome/map-plan.svg",
@@ -107,6 +112,8 @@
     ],
     "navPaddingMeters": 350,
     "nearbyRadiusMeters": 450,
-    "archive": "content/countries/turkey/cities/istanbul/attractions/hippodrome/map.pmtiles"
-  }
+    "archive": "content/countries/turkey/cities/istanbul/attractions/hippodrome/map.pmtiles",
+    "qaNotice": "Метки — ориентиры, не точный маршрут."
+  },
+  "qa_review": "editorial_recheck_2026-12-27_field_unverified"
 }

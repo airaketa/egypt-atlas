@@ -6,10 +6,10 @@
     "main": {
       "text": "main.txt",
       "status": "source_reviewed",
-      "words": 115,
+      "words": 117,
       "estimated_minutes": 0.9,
       "audio": "audio/main.mp3",
-      "text_sha256": "62a60399b40774e7961cc9b38a7c1ebe8ab8a828fd48ba72865a3fd5dbbba73e"
+      "text_sha256": "08351df21f2e5e2a2840844e4537ffeb5c04a12dbc1d96039419a7778fede1ba"
     },
     "learn_more": {
       "text": "learn_more.txt",
@@ -30,7 +30,10 @@
     "https://www.archnet.org/sites/1989",
     "https://smarthistory.org/hagia-sophia-istanbul/",
     "https://www.ktb.gov.tr/EN-113776/ayasofya-hagia-sophia.html",
-    "https://www.geonames.org/6947665/hagia-sophia.html"
+    "https://www.geonames.org/6947665/hagia-sophia.html",
+    "https://www.sciencedirect.com/science/article/pii/S0360132305005317",
+    "https://next.archnet.org/sites/1989",
+    "https://www.cambridge.org/core/books/rebuilding-histories-in-the-roman-world/introduction/DC7BA9F254A688DB388BD319F3C4DAE4"
   ],
   "factcheck_status": "source_reviewed_field_unverified",
   "summary": "Инженерия парусов, полукуполов и многократных исторических восстановлений.",
@@ -40,7 +43,8 @@
     "lat": 41.00859,
     "note": "Приблизительное положение объекта по плану; метка не указывает точку допуска или точную позицию внутри.",
     "source": "https://www.archnet.org/sites/1989",
-    "precision": "approx_plan"
+    "precision": "approx_plan",
+    "qa_basis": "approximate_plan_not_field_checked"
   },
   "map_note": {
     "status": "B",
@@ -59,7 +63,8 @@
       "credit": "Metsavend — «HagiaSophiaDomeInside.jpg», Wikimedia Commons, CC BY-SA 3.0",
       "attribution_status": "verified",
       "path": "content/countries/turkey/cities/istanbul/attractions/hagia-sophia/points/IST-HAGIA-SOPHIA-02/photo.jpg",
-      "review_status": "candidate"
+      "review_status": "metadata_reviewed_image_unverified"
     }
-  }
+  },
+  "qa_review": "editorial_recheck_2026-12-27_field_unverified"
 }

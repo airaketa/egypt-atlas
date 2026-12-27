@@ -26,7 +26,8 @@
   ],
   "sources_checked": [
     "https://www.ktb.gov.tr/EN-113764/topkapi-palace.html",
-    "https://www.archnet.org/sites/10491"
+    "https://www.archnet.org/sites/10491",
+    "https://www.millisaraylar.gov.tr/Lokasyon/2/Topkapi-Sarayi?culture=en-US"
   ],
   "factcheck_status": "source_reviewed_field_unverified",
   "summary": "Здесь обсуждали управление огромной державой.",
@@ -36,7 +37,8 @@
     "lat": 41.01238,
     "note": "Ориентир на местности по положению исторического объекта; не точка входа и не навигация по комнатам.",
     "source": "https://www.wikidata.org/wiki/Q6605155",
-    "precision": "approx_plan"
+    "precision": "approx_plan",
+    "qa_basis": "published_object_or_address_anchor"
   },
   "map_note": {
     "status": "B",
@@ -54,7 +56,9 @@
       "license_url": "https://commons.wikimedia.org/wiki/File:Imperial_Council_Hall_Topkapi_2007.jpg",
       "credit": "Gryffindor / Wikimedia Commons — Public domain (declared by author)",
       "path": "content/countries/turkey/cities/istanbul/attractions/topkapi-palace/points/IST-TOPKAPI-PALACE-02/photo.jpg",
-      "review_status": "candidate"
+      "review_status": "metadata_reviewed_image_unverified",
+      "attribution_status": "verified"
     }
-  }
+  },
+  "qa_review": "editorial_recheck_2026-12-27_field_unverified"
 }

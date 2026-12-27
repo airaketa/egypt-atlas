@@ -6,10 +6,10 @@
     "main": {
       "text": "main.txt",
       "status": "source_reviewed",
-      "words": 109,
+      "words": 108,
       "estimated_minutes": 0.8,
       "audio": "audio/main.mp3",
-      "text_sha256": "e98852c50a276fc6efc39187562739c4f18dbe593038bf8af0ffc2db08a46855"
+      "text_sha256": "1eb1f50bc2225da55b101cacc3d257489c109e3e0a921445baaff17af16bacec"
     },
     "learn_more": {
       "text": "learn_more.txt",
@@ -28,21 +28,23 @@
   "sources_checked": [
     "https://yerebatansarnici.gov.tr/en/history/",
     "https://yerebatansarnici.gov.tr/en/about-us/",
-    "https://www.thebyzantinelegacy.com/basilica-cistern"
+    "https://www.thebyzantinelegacy.com/basilica-cistern",
+    "https://www.latlong.net/place/basilica-cistern-istanbul-turkey-32611.html"
   ],
   "factcheck_status": "source_reviewed_field_unverified",
   "summary": "Как огромный резервуар обеспечивал столицу запасом пресной воды.",
   "where_to_listen": "При первом широком обзоре подземного зала с колоннами.",
   "location": {
-    "lng": 28.97781,
-    "lat": 41.0084,
-    "note": "Метка у входной зоны по координатам комплекса, а не фактическая позиция под землёй.",
+    "lng": 28.977762,
+    "lat": 41.008362,
+    "note": "Общий наземный ориентир комплекса Цистерны Базилики; точное место входа и положение под землёй по этим координатам не установлены.",
     "source": "https://www.latlong.net/place/basilica-cistern-istanbul-turkey-32611.html",
-    "precision": "approx_plan"
+    "precision": "approx_plan",
+    "qa_basis": "documented_complex_anchor_not_room"
   },
   "map_note": {
     "status": "B",
-    "description": "Метка у входной зоны по координатам комплекса, а не фактическая позиция под землёй.",
+    "description": "Общий наземный ориентир комплекса Цистерны Базилики; точное место входа и положение под землёй по этим координатам не установлены.",
     "source": "https://www.latlong.net/place/basilica-cistern-istanbul-turkey-32611.html"
   },
   "media": {
@@ -57,7 +59,8 @@
       "credit": "Metuboy — «Basilica Cistern Interior.jpg», Wikimedia Commons, CC BY-SA 4.0",
       "attribution_status": "verified",
       "path": "content/countries/turkey/cities/istanbul/attractions/basilica-cistern/points/IST-BASILICA-CISTERN-01/photo.jpg",
-      "review_status": "candidate"
+      "review_status": "metadata_reviewed_image_unverified"
     }
-  }
+  },
+  "qa_review": "editorial_recheck_2026-12-27_field_unverified"
 }

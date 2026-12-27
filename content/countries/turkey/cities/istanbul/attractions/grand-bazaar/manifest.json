@@ -41,21 +41,25 @@
         "lat": 41.00981,
         "note": "Ориентир на местности по положению исторического объекта; не точка входа и не навигация по комнатам.",
         "source": "https://commons.wikimedia.org/wiki/Category:Beyaz%C4%B1t_Gate",
-        "precision": "approx_plan"
+        "precision": "approx_plan",
+        "qa_basis": "published_object_or_address_anchor"
       },
       "IST-GRAND-BAZAAR-02": {
         "lng": 28.96834,
         "lat": 41.01069,
         "note": "Приблизительная геометка торговой улицы Cevahir Bedesteni, не отдельного входа или магазина.",
         "source": "https://yandex.com/maps/11508/istanbul/house/cevahir_bedesteni_sok_240/ZkEYfwFoSkEGQFprfXxwcXpqYA%3D%3D/inside/?page=10",
-        "precision": "approx_plan"
+        "precision": "approx_plan",
+        "qa_basis": "published_object_or_address_anchor"
       },
       "IST-GRAND-BAZAAR-03": {
         "lng": 28.96959,
         "lat": 41.01038,
         "note": "Ориентир на местности по положению исторического объекта; не точка входа и не навигация по комнатам.",
         "source": "https://commons.wikimedia.org/wiki/Category:Sandal_Bedesten",
-        "precision": "approx_plan"
+        "precision": "approx_plan",
+        "qa_basis": "published_object_or_address_anchor",
+        "qa_crosscheck_source": "https://mapcarta.com/W303803642"
       }
     },
     "image": "content/countries/turkey/cities/istanbul/attractions/grand-bazaar/map-plan.svg",
@@ -91,6 +95,8 @@
     ],
     "navPaddingMeters": 350,
     "nearbyRadiusMeters": 450,
-    "archive": "content/countries/turkey/cities/istanbul/attractions/grand-bazaar/map.pmtiles"
-  }
+    "archive": "content/countries/turkey/cities/istanbul/attractions/grand-bazaar/map.pmtiles",
+    "qaNotice": "Метки — ориентиры, не точный маршрут."
+  },
+  "qa_review": "editorial_recheck_2026-12-27_field_unverified"
 }

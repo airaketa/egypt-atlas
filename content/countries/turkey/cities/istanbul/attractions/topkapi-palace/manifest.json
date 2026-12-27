@@ -61,49 +61,56 @@
         "lat": 41.00861,
         "note": "Ориентир на местности по положению исторического объекта; не точка входа и не навигация по комнатам.",
         "source": "https://commons.wikimedia.org/wiki/Category:Imperial_Gate_(Topkap%C4%B1_Palace)",
-        "precision": "approx_plan"
+        "precision": "approx_plan",
+        "qa_basis": "published_object_or_address_anchor"
       },
       "IST-TOPKAPI-PALACE-02": {
         "lng": 28.98346,
         "lat": 41.01238,
         "note": "Ориентир на местности по положению исторического объекта; не точка входа и не навигация по комнатам.",
         "source": "https://www.wikidata.org/wiki/Q6605155",
-        "precision": "approx_plan"
+        "precision": "approx_plan",
+        "qa_basis": "published_object_or_address_anchor"
       },
       "IST-TOPKAPI-PALACE-03": {
         "lng": 28.98473,
         "lat": 41.01214,
         "note": "Ориентир на местности по положению исторического объекта; не точка входа и не навигация по комнатам.",
         "source": "https://commons.wikimedia.org/wiki/Category:Palace_kitchens_(Topkap%C4%B1_Palace)",
-        "precision": "approx_plan"
+        "precision": "approx_plan",
+        "qa_basis": "published_object_or_address_anchor"
       },
       "IST-TOPKAPI-PALACE-04": {
         "lng": 28.98325,
         "lat": 41.01285,
         "note": "Геометка центра комплекса гарема, не действующий вход. Гарем связан со вторым и третьим дворами; доступ и направление устанавливаются музейными указателями. Порядок прослушивания тематический.",
         "source": "https://commons.wikimedia.org/wiki/Category:Harem_(Topkap%C4%B1_Palace)",
-        "precision": "approx_plan"
+        "precision": "approx_plan",
+        "qa_basis": "published_object_or_address_anchor"
       },
       "IST-TOPKAPI-PALACE-05": {
         "lng": 28.98431,
         "lat": 41.0125,
         "note": "Ориентир на местности по положению исторического объекта; не точка входа и не навигация по комнатам.",
         "source": "https://www.wikidata.org/wiki/Q6041550",
-        "precision": "approx_plan"
+        "precision": "approx_plan",
+        "qa_basis": "published_object_or_address_anchor"
       },
       "IST-TOPKAPI-PALACE-06": {
         "lng": 28.98435,
         "lat": 41.01359,
         "note": "Метка павильона священных реликвий; сокровищница в другой части третьего двора. Это две тематически объединенные экспозиции, не единое помещение.",
         "source": "https://commons.wikimedia.org/wiki/Category:Chamber_of_the_Holy_Mantle_(Topkap%C4%B1_Saray%C4%B1)",
-        "precision": "approx_plan"
+        "precision": "approx_plan",
+        "qa_basis": "published_object_or_address_anchor"
       },
       "IST-TOPKAPI-PALACE-07": {
         "lng": 28.98501,
         "lat": 41.01427,
         "note": "Приблизительная позиция фотографии Багдадского павильона, обозначающая район террасы.",
         "source": "https://commons.wikimedia.org/wiki/File:Istanbul_Topkap%C4%B1_Palace_Baghdad_Kiosk_IMG_8181_1920.jpg",
-        "precision": "approx_plan"
+        "precision": "approx_plan",
+        "qa_basis": "published_object_or_address_anchor"
       }
     },
     "image": "content/countries/turkey/cities/istanbul/attractions/topkapi-palace/map-plan.svg",
@@ -155,6 +162,8 @@
     ],
     "navPaddingMeters": 350,
     "nearbyRadiusMeters": 450,
-    "archive": "content/countries/turkey/cities/istanbul/attractions/topkapi-palace/map.pmtiles"
-  }
+    "archive": "content/countries/turkey/cities/istanbul/attractions/topkapi-palace/map.pmtiles",
+    "qaNotice": "Метки — ориентиры, не точный маршрут."
+  },
+  "qa_review": "editorial_recheck_2026-12-27_field_unverified"
 }

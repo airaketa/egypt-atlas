@@ -6,29 +6,31 @@
     "main": {
       "text": "main.txt",
       "status": "source_reviewed",
-      "words": 115,
+      "words": 118,
       "estimated_minutes": 0.9,
       "audio": "audio/main.mp3",
-      "text_sha256": "a253311fd1d22e77724851fcca3438aaef5af7f287e8aca57445229dadc6bc78"
+      "text_sha256": "e7084c507877e107e530c88bbe45f626fa0e744863598d29aef3f2b261979df3"
     },
     "learn_more": {
       "text": "learn_more.txt",
       "status": "source_reviewed",
-      "words": 162,
-      "estimated_minutes": 1.2,
+      "words": 169,
+      "estimated_minutes": 1.3,
       "audio": "audio/learn_more.mp3",
-      "text_sha256": "c6f1cf386b39c294fb7aeadc19a35ea86b91865d4a509aaf467f6c4da20732fd"
+      "text_sha256": "506f22613b2e7287ae73efb0e78656761dacb9f794978568e72c2f72c8d5022c"
     }
   },
   "source_candidates_unchecked": [
     "https://iett.istanbul/BBImages/Slider/Image/iett-2021-faaliyet-raporu.pdf",
     "https://iett.istanbul/arsiv/38067/stanbulun-gokhan-ustas-emekl-oldu",
-    "https://goturkiye.com/istanbul/tunel"
+    "https://goturkiye.com/istanbul/tunel",
+    "https://iett.istanbul/icerik/kronolojik-tarihce"
   ],
   "sources_checked": [
     "https://iett.istanbul/BBImages/Slider/Image/iett-2021-faaliyet-raporu.pdf",
     "https://iett.istanbul/arsiv/38067/stanbulun-gokhan-ustas-emekl-oldu",
-    "https://goturkiye.com/istanbul/tunel"
+    "https://goturkiye.com/istanbul/tunel",
+    "https://iett.istanbul/icerik/kronolojik-tarihce"
   ],
   "factcheck_status": "source_reviewed_field_unverified",
   "summary": "Историческая подземная связь порта с верхним городом, открытая в 1875 году.",
@@ -38,7 +40,9 @@
     "lat": 41.0228,
     "note": "Положение нижней станции, не точный вход.",
     "source": "https://en.wikipedia.org/wiki/Karak%C3%B6y_(T%C3%BCnel)",
-    "precision": "approx_plan"
+    "precision": "approx_plan",
+    "qa_basis": "published_object_or_address_anchor",
+    "qa_crosscheck_source": "https://mapcarta.com/N31678662"
   },
   "map_note": {
     "status": "B",
@@ -50,13 +54,15 @@
       "source_url": "https://commons.wikimedia.org/wiki/File:Karak%C3%B6y_-_Beyo%C4%9Flu_T%C3%BCnel.jpg",
       "source_filename": "Karaköy - Beyoğlu Tünel.jpg",
       "download_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Karak%C3%B6y_-_Beyo%C4%9Flu_T%C3%BCnel.jpg",
-      "accuracy_note": "Вид объекта; не гарантирует точного совпадения с местом прослушивания. akk_rus, CC BY 2.0. https://creativecommons.org/licenses/by/2.0/",
+      "accuracy_note": "Вид объекта; не гарантирует точного совпадения с местом прослушивания.",
       "author": "akk_rus",
       "license": "CC BY 2.0",
       "license_url": "https://creativecommons.org/licenses/by/2.0/",
       "credit": "akk_rus / Wikimedia Commons / CC BY 2.0 — https://commons.wikimedia.org/wiki/File:Karak%C3%B6y_-_Beyo%C4%9Flu_T%C3%BCnel.jpg",
       "path": "content/countries/turkey/cities/istanbul/attractions/galata/points/IST-GALATA-02/photo.jpg",
-      "review_status": "candidate"
+      "review_status": "metadata_reviewed_image_unverified",
+      "attribution_status": "verified"
     }
-  }
+  },
+  "qa_review": "editorial_recheck_2026-12-27_field_unverified"
 }

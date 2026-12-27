@@ -6,10 +6,10 @@
     "main": {
       "text": "main.txt",
       "status": "source_reviewed",
-      "words": 117,
+      "words": 116,
       "estimated_minutes": 0.9,
       "audio": "audio/main.mp3",
-      "text_sha256": "8f2980bfd1bcf21544b0457b2011816b31bd683e4226048771fb32e7774651b4"
+      "text_sha256": "54f7a48800ac61dd36ff0ac6aac65c9b24cb7fce01455756222b918a36a844ee"
     },
     "learn_more": {
       "text": "learn_more.txt",
@@ -30,7 +30,8 @@
     "https://historicalartifacts.ibb.gov.tr/Detail.aspx?Id=87&lng=en-US",
     "https://omeka.library.american.edu/s/constantinopleistanbul/page/obelisk-of-theodosius",
     "https://giza.fas.harvard.edu/ancientpeople/2115/full/",
-    "https://www.metmuseum.org/art/collection/search/590440"
+    "https://www.metmuseum.org/art/collection/search/590440",
+    "https://seuso.mnm.hu/en/the-seuso-treasuer/chronology/obelisk-of-theodosius"
   ],
   "factcheck_status": "source_reviewed_field_unverified",
   "summary": "Подлинный камень из Карнака и римское обрамление эпохи Феодосия.",
@@ -40,7 +41,8 @@
     "lat": 41.005901,
     "note": "Приблизительная метка у самого наружного памятника; слушайте с доступной территории рядом с ним.",
     "source": "https://vici.org/vici/20642/",
-    "precision": "approx_plan"
+    "precision": "approx_plan",
+    "qa_basis": "published_object_or_address_anchor"
   },
   "map_note": {
     "status": "B",
@@ -59,7 +61,8 @@
       "credit": "Yair Haklai — «Hieroglyphs of Thutmosis III Obelisk in Istanbul.jpg», Wikimedia Commons, CC BY-SA 4.0",
       "attribution_status": "verified",
       "path": "content/countries/turkey/cities/istanbul/attractions/hippodrome/points/IST-HIPPODROME-02/photo.jpg",
-      "review_status": "candidate"
+      "review_status": "metadata_reviewed_image_unverified"
     }
-  }
+  },
+  "qa_review": "editorial_recheck_2026-12-27_field_unverified"
 }

@@ -41,21 +41,25 @@
         "lat": 41.01768,
         "note": "Ориентир на местности по положению исторического объекта; не точка входа и не навигация по комнатам.",
         "source": "https://mapcarta.com/37062668",
-        "precision": "approx_plan"
+        "precision": "approx_plan",
+        "qa_basis": "published_object_or_address_anchor",
+        "qa_crosscheck_source": "https://mapcarta.com/W175518494"
       },
       "IST-RUSTEM-PASHA-02": {
         "lng": 28.96866,
         "lat": 41.01776,
         "note": "Приблизительная позиция верхнего портика по ориентации фасада в плане Archnet; не вход и не отметка высоты.",
         "source": "https://next.archnet.org/sites/2017",
-        "precision": "approx_plan"
+        "precision": "approx_plan",
+        "qa_basis": "approximate_plan_not_field_checked"
       },
       "IST-RUSTEM-PASHA-03": {
         "lng": 28.96875,
         "lat": 41.01758,
         "note": "Приблизительная геометка по координатам фотографии интерьера, положение плитки внутри зала не установлено.",
         "source": "https://commons.wikimedia.org/wiki/File:R%C3%BCstem_Pa%C5%9Fa_Camii_2023-11-08_12.28.19_1792491416.jpg",
-        "precision": "approx_plan"
+        "precision": "approx_plan",
+        "qa_basis": "approximate_plan_not_field_checked"
       }
     },
     "image": "content/countries/turkey/cities/istanbul/attractions/rustem-pasha/map-plan.svg",
@@ -91,6 +95,8 @@
     ],
     "navPaddingMeters": 350,
     "nearbyRadiusMeters": 450,
-    "archive": "content/countries/turkey/cities/istanbul/attractions/rustem-pasha/map.pmtiles"
-  }
+    "archive": "content/countries/turkey/cities/istanbul/attractions/rustem-pasha/map.pmtiles",
+    "qaNotice": "Метки — ориентиры, не точный маршрут."
+  },
+  "qa_review": "editorial_recheck_2026-12-27_field_unverified"
 }

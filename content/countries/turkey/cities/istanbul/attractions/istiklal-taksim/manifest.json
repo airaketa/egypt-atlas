@@ -37,25 +37,30 @@
     "zoom": 16,
     "geoPoints": {
       "IST-ISTIKLAL-TAKSIM-01": {
-        "lng": 28.9764,
-        "lat": 41.032501,
-        "note": "Ориентир у церкви Святого Антония; слушать на пешеходной улице, не внутри церкви.",
-        "source": "https://www.latlong.net/place/the-church-of-st-anthony-of-padua-istanbul-turkey-29096.html",
-        "precision": "approx_plan"
+        "lng": 28.97611,
+        "lat": 41.03173,
+        "note": "Ориентир на самой улице Истикляль у трамвайной остановки Odakule (координаты из данных OSM); слушать сбоку на пешеходной части, не на рельсах и не в салоне трамвая.",
+        "source": "https://geldik.app/en/istanbul/station/odakule/",
+        "precision": "approx_plan",
+        "qa_basis": "published_object_or_address_anchor"
       },
       "IST-ISTIKLAL-TAKSIM-02": {
         "lng": 28.97792,
         "lat": 41.0341,
         "note": "Ориентир входного участка пассажа.",
         "source": "https://mapcarta.com/N5602054323",
-        "precision": "approx_plan"
+        "precision": "approx_plan",
+        "qa_basis": "published_object_or_address_anchor",
+        "qa_crosscheck_source": "https://mapcarta.com/N5602054323"
       },
       "IST-ISTIKLAL-TAKSIM-03": {
         "lng": 28.985,
         "lat": 41.03694,
         "note": "Координаты монумента, не проходов через площадь.",
         "source": "https://en.wikipedia.org/wiki/Republic_Monument",
-        "precision": "approx_plan"
+        "precision": "approx_plan",
+        "qa_basis": "published_object_or_address_anchor",
+        "qa_crosscheck_source": "https://mapcarta.com/N2329194003"
       }
     },
     "image": "content/countries/turkey/cities/istanbul/attractions/istiklal-taksim/map-plan.svg",
@@ -81,8 +86,8 @@
     "geoCount": 3,
     "navBounds": [
       [
-        28.972232,
-        41.029357
+        28.971942,
+        41.028586
       ],
       [
         28.989168,
@@ -91,6 +96,8 @@
     ],
     "navPaddingMeters": 350,
     "nearbyRadiusMeters": 450,
-    "archive": "content/countries/turkey/cities/istanbul/attractions/istiklal-taksim/map.pmtiles"
-  }
+    "archive": "content/countries/turkey/cities/istanbul/attractions/istiklal-taksim/map.pmtiles",
+    "qaNotice": "Метки — ориентиры, не точный маршрут."
+  },
+  "qa_review": "editorial_recheck_2026-12-27_field_unverified"
 }

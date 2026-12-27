@@ -9,36 +9,40 @@
       "words": 112,
       "estimated_minutes": 0.9,
       "audio": "audio/main.mp3",
-      "text_sha256": "2097719e52ec1eeb8e97b14d8e2980e96dccdc5c8b690b4d4d1795263af9db10"
+      "text_sha256": "b9dfb355f65c9dca3034a7ee0966e95bb25ef3c0aae50a994e998bd87c02f5c9"
     },
     "learn_more": {
       "text": "learn_more.txt",
       "status": "source_reviewed",
-      "words": 169,
-      "estimated_minutes": 1.3,
+      "words": 182,
+      "estimated_minutes": 1.4,
       "audio": "audio/learn_more.mp3",
-      "text_sha256": "328b00d867536e47ca50f1db84f8b19825e615c1f98953b0cc2fc11358c53ac0"
+      "text_sha256": "f54a70fa0177bbb1f1e0b19f9aafbfc10b959d2bb1748247919c96f5af61c4c0"
     }
   },
   "source_candidates_unchecked": [
     "https://kulturenvanteri.com/asset/kadikoy-boga-heykeli",
-    "https://floryatour.com/places/kadikoy-bull-statue/",
-    "https://goturkiye.com/istanbul/the-24-hour-hustle-and-bustle"
+    "https://goturkiye.com/istanbul/the-24-hour-hustle-and-bustle",
+    "https://panel.millisaraylar.gov.tr/uploads/hizmetler/yayinlar/d89516af-a23b-4587-a906-da19640d57bd.pdf#page=23",
+    "https://www.gazetekadikoy.com.tr/yazarlar/emre-musazlioglu/boga-heykeli"
   ],
   "sources_checked": [
     "https://kulturenvanteri.com/asset/kadikoy-boga-heykeli",
-    "https://floryatour.com/places/kadikoy-bull-statue/",
-    "https://goturkiye.com/istanbul/the-24-hour-hustle-and-bustle"
+    "https://goturkiye.com/istanbul/the-24-hour-hustle-and-bustle",
+    "https://panel.millisaraylar.gov.tr/uploads/hizmetler/yayinlar/d89516af-a23b-4587-a906-da19640d57bd.pdf#page=23",
+    "https://www.gazetekadikoy.com.tr/yazarlar/emre-musazlioglu/boga-heykeli"
   ],
   "factcheck_status": "source_reviewed_field_unverified",
   "summary": "Путешествовавшая по городу бронзовая скульптура, ставшая местом встреч.",
-  "where_to_listen": "На тротуаре рядом с площадью Altıyol; не выходи на автомобильную часть перекрёстка.",
+  "where_to_listen": "На тротуаре рядом с площадью Altıyol; не выходите на автомобильную часть перекрёстка.",
   "location": {
     "lng": 29.029193,
     "lat": 40.990472,
     "note": "Ориентир скульптуры на площади.",
     "source": "https://kulturenvanteri.com/asset/kadikoy-boga-heykeli",
-    "precision": "approx_plan"
+    "precision": "approx_plan",
+    "qa_basis": "published_object_or_address_anchor",
+    "qa_crosscheck_source": "https://mapcarta.com/N2892392880"
   },
   "map_note": {
     "status": "B",
@@ -50,13 +54,15 @@
       "source_url": "https://commons.wikimedia.org/wiki/File:Kad%C4%B1k%C3%B6y_Bull_Statue.jpg",
       "source_filename": "Kadıköy Bull Statue.jpg",
       "download_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Kad%C4%B1k%C3%B6y_Bull_Statue.jpg",
-      "accuracy_note": "Вид объекта; не гарантирует точного совпадения с местом прослушивания. Louis.herman, CC BY-SA 3.0. https://creativecommons.org/licenses/by-sa/3.0/",
+      "accuracy_note": "Вид памятника; ракурс может отличаться от выбранной точки прослушивания.",
       "author": "Louis.herman",
       "license": "CC BY-SA 3.0",
       "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
       "credit": "Louis.herman / Wikimedia Commons / CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File:Kad%C4%B1k%C3%B6y_Bull_Statue.jpg",
       "path": "content/countries/turkey/cities/istanbul/attractions/bosphorus-kadikoy/points/IST-BOSPHORUS-KADIKOY-03/photo.jpg",
-      "review_status": "candidate"
+      "review_status": "metadata_reviewed_image_unverified",
+      "attribution_status": "verified"
     }
-  }
+  },
+  "qa_review": "editorial_recheck_2026-12-27_field_unverified"
 }

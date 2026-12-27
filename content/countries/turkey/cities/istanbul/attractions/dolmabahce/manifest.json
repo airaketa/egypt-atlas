@@ -46,28 +46,33 @@
         "lat": 41.037608,
         "note": "Положение башни; конкретный вход зависит от организации посещения.",
         "source": "https://en.wikipedia.org/wiki/Dolmabah%C3%A7e_Clock_Tower",
-        "precision": "approx_plan"
+        "precision": "approx_plan",
+        "qa_basis": "published_object_or_address_anchor",
+        "qa_crosscheck_source": "https://mapcarta.com/W263949143"
       },
       "IST-DOLMABAHCE-02": {
-        "lng": 28.998,
-        "lat": 41.0386,
-        "note": "Приблизительный географический ориентир юго-западной части главного корпуса; точный зал по GPS не определяется.",
-        "source": "https://commons.wikimedia.org/wiki/Category:Dolmabah%C3%A7e_Palace",
-        "precision": "approx_plan"
+        "lng": 28.99952,
+        "lat": 41.03878,
+        "note": "Общая точка главного корпуса Долмабахче по картографическому контуру; координаты комнаты и этаж не подтверждены. Ориентируйтесь по названиям залов.",
+        "source": "https://mapcarta.com/W175516451",
+        "precision": "approx_plan",
+        "qa_basis": "documented_complex_anchor_not_room"
       },
       "IST-DOLMABAHCE-03": {
-        "lng": 28.998476,
-        "lat": 41.039087,
-        "note": "Общий центр главного корпуса; не точная геолокация внутри зала.",
-        "source": "https://commons.wikimedia.org/wiki/Category:Dolmabah%C3%A7e_Palace",
-        "precision": "approx_plan"
+        "lng": 28.99952,
+        "lat": 41.03878,
+        "note": "Общая точка главного корпуса Долмабахче по картографическому контуру; координаты комнаты и этаж не подтверждены. Ориентируйтесь по названиям залов.",
+        "source": "https://mapcarta.com/W175516451",
+        "precision": "approx_plan",
+        "qa_basis": "documented_complex_anchor_not_room"
       },
       "IST-DOLMABAHCE-04": {
-        "lng": 28.9994,
-        "lat": 41.0398,
-        "note": "Условное положение северо-восточной части корпуса; координаты конкретной комнаты не верифицированы.",
-        "source": "https://commons.wikimedia.org/wiki/Category:Dolmabah%C3%A7e_Palace",
-        "precision": "approx_plan"
+        "lng": 28.99952,
+        "lat": 41.03878,
+        "note": "Общая точка главного корпуса Долмабахче по картографическому контуру; координаты комнаты и этаж не подтверждены. Ориентируйтесь по названиям залов.",
+        "source": "https://mapcarta.com/W175516451",
+        "precision": "approx_plan",
+        "qa_basis": "documented_complex_anchor_not_room"
       }
     },
     "image": "content/countries/turkey/cities/istanbul/attractions/dolmabahce/map-plan.svg",
@@ -101,12 +106,14 @@
         41.034464
       ],
       [
-        29.003568,
-        41.042944
+        29.003688,
+        41.042244
       ]
     ],
     "navPaddingMeters": 350,
     "nearbyRadiusMeters": 450,
-    "archive": "content/countries/turkey/cities/istanbul/attractions/dolmabahce/map.pmtiles"
-  }
+    "archive": "content/countries/turkey/cities/istanbul/attractions/dolmabahce/map.pmtiles",
+    "qaNotice": "Метки — ориентиры, не точный маршрут."
+  },
+  "qa_review": "editorial_recheck_2026-12-27_field_unverified"
 }
