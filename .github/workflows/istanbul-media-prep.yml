@@ -1,0 +1,78 @@
+name: Istanbul media preparation (no publication)
+'on':
+  push:
+    branches: ["atlas/istanbul-media-prep"]
+    paths:
+      - tools/prepare_istanbul_media.py
+      - .github/workflows/istanbul-media-prep.yml
+      - content/**
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: istanbul-media-prep-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    if: github.ref == 'refs/heads/atlas/istanbul-media-prep'
+    runs-on: windows-latest
+    timeout-minutes: 85
+    defaults:
+      run:
+        shell: bash
+    env:
+      PYTHONUTF8: "1"
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install validators
+        run: python -m pip install --disable-pip-version-check mutagen==1.47.0 Pillow==12.0.0
+      - name: Validate content sources
+        run: python tools/check_turkey_qa.py
+      - name: Recover exactly the previous Egyptian media
+        id: egypt
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python tools/prepare_istanbul_media.py egypt
+      - name: Check Turkey Commons photo authors and licenses, download validated files
+        id: photos
+        if: ${{ !cancelled() && steps.egypt.outcome == 'success' }}
+        timeout-minutes: 25
+        run: python tools/prepare_istanbul_media.py photos
+      - name: Extract and verify only Turkey PMTiles
+        id: maps
+        if: ${{ !cancelled() && steps.egypt.outcome == 'success' }}
+        timeout-minutes: 40
+        run: python tools/prepare_istanbul_media.py maps
+      - name: Pack hash-verified intermediate (without Istanbul audio)
+        id: pack
+        if: ${{ !cancelled() && steps.egypt.outcome == 'success' && steps.photos.outcome == 'success' && steps.maps.outcome == 'success' }}
+        run: python tools/prepare_istanbul_media.py pack
+      - name: Upload intermediate archive
+        if: ${{ !cancelled() && steps.pack.outcome == 'success' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: istanbul-media-prep
+          path: |
+            media-prep/atlas-media-prep.zip
+            media-prep/media-prep-index.json
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
+      - name: Upload verification reports even on failure
+        if: ${{ always() && !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: istanbul-media-prep-reports
+          path: media-prep/*.json
+          if-no-files-found: warn
+          retention-days: 7
