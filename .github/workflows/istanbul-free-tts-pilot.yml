@@ -1,0 +1,127 @@
+name: Istanbul free Russian TTS pilots
+'on':
+  push:
+    branches: ["atlas/istanbul-free-tts-pilot"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  tiny:
+    if: github.ref == 'refs/heads/atlas/istanbul-free-tts-pilot'
+    runs-on: ubuntu-latest
+    timeout-minutes: 9
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --disable-pip-version-check "tiny-voca-ru[onnx]==0.2.3"
+      - name: Render Tiny Voca female pilot
+        run: |
+          python tools/prepare_turkey_sound_queue.py --out /tmp/queue.json
+          python -u - <<'PY'
+          import json, re, wave
+          from pathlib import Path
+          from tiny_voca_ru import Synthesizer
+          q=json.loads(Path("/tmp/queue.json").read_text())
+          tracks={t["track_id"]:t for t in q["tracks"]}
+          excerpts=[tracks[t]["sections"][0]["transcript"][0]["text"] for t in ("IST-HAGIA-SOPHIA-01--main","IST-DOLMABAHCE-01--main")]
+          excerpts=[re.sub(r"([АЕЁИОУЫЭЮЯаеёиоуыэюя])\u0301",r"+\1",t) for t in excerpts]
+          s=Synthesizer.from_pretrained("egnch/tiny-voca-ru",backend="onnx")
+          out=Path("tiny-pilot")
+          out.mkdir()
+          blocks=[]
+          for i,t in enumerate(excerpts):
+              name=out/f"tmp-{i}.wav"
+              s.save_wav(t,str(name),voice="F",stress="full",speed=1.0,pitch_range=1.2)
+              with wave.open(str(name),"rb") as f:
+                  p=f.getparams()
+                  assert p.nchannels==1 and p.sampwidth==2
+                  blocks.append(f.readframes(p.nframes))
+              name.unlink()
+          with wave.open(str(out/"tiny-female.wav"),"wb") as f:
+              f.setnchannels(p.nchannels)
+              f.setsampwidth(p.sampwidth)
+              f.setframerate(p.framerate)
+              f.writeframes((b"\0"*(p.framerate*p.sampwidth//2)).join(blocks))
+          (out/"manifest.json").write_text(json.dumps({"model":"egnch/tiny-voca-ru","voice":"F","stress":"full","input":excerpts},ensure_ascii=False,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: istanbul-tiny-voca-pilot
+          path: tiny-pilot/
+          if-no-files-found: error
+          retention-days: 7
+  dialogs:
+    if: github.ref == 'refs/heads/atlas/istanbul-free-tts-pilot'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install public CPU inference dependencies
+        run: |
+          python -m pip install --disable-pip-version-check torch==2.8.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install --disable-pip-version-check "numpy<2" scipy librosa ruaccent huggingface_hub
+      - name: Download public Dialogs model and run isolated pilot
+        run: |
+          python tools/prepare_turkey_sound_queue.py --out /tmp/queue.json
+          python -u - <<'PY'
+          import json, re, sys
+          from pathlib import Path
+          import numpy as np
+          import torch
+          from huggingface_hub import snapshot_download
+          from scipy.io.wavfile import write
+          torch.set_num_threads(4)
+          model_dir=snapshot_download("frappuccino/dialogs-ru-vits2",local_dir="/tmp/dialogs-model",revision="af7eabc")
+          sys.path.insert(0,model_dir)
+          from tts import DialogsTTS
+          tts=DialogsTTS()
+          q=json.loads(Path("/tmp/queue.json").read_text())
+          tracks={t["track_id"]:t for t in q["tracks"]}
+          excerpts=[tracks[t]["sections"][0]["transcript"][0]["text"] for t in ("IST-HAGIA-SOPHIA-01--main","IST-DOLMABAHCE-01--main")]
+          # Preserve the manually reviewed accents after adding automatic stresses.
+          def marked(text):
+              explicit=re.sub(r"([АЕЁИОУЫЭЮЯаеёиоуыэюя])\u0301",r"+\1",text)
+              raw=explicit.replace("+","")
+              auto=tts.add_stress(raw)
+              pat=re.compile(r"[А-Яа-яЁё+]+")
+              canon=lambda s:s.replace("+","").casefold().replace("ё","е")
+              orig=list(pat.finditer(explicit))
+              inferred=list(pat.finditer(auto))
+              if [canon(x.group()) for x in orig] != [canon(x.group()) for x in inferred]:
+                  return explicit
+              out=auto
+              for a,b in reversed(list(zip(orig,inferred))):
+                  if "+" in a.group():
+                      out=out[:b.start()]+a.group()+out[b.end():]
+              return out
+          inputs=[marked(x) for x in excerpts]
+          out=Path("dialogs-pilot")
+          out.mkdir()
+          manifest={"model":"frappuccino/dialogs-ru-vits2","revision":"af7eabc","inputs":inputs,"voices":[]}
+          for sid,name in [(0,"masha"),(1,"sveta")]:
+              parts=[]
+              for t in inputs:
+                  sr,arr,used=tts.synthesize(t,speaker_id=sid,emotion_id=0,normalize=False,auto_stress=False)
+                  assert len(arr)>sr
+                  parts.extend([arr,np.zeros(int(sr*.5),dtype=np.int16)])
+              audio=np.concatenate(parts)
+              write(out/f"{name}.wav",sr,audio)
+              manifest["voices"].append({"voice":name,"duration":round(len(audio)/sr,2)})
+              print(name,len(audio)/sr,flush=True)
+          (out/"manifest.json").write_text(json.dumps(manifest,ensure_ascii=False,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: istanbul-dialogs-voice-pilot
+          path: dialogs-pilot/
+          if-no-files-found: error
+          retention-days: 7
