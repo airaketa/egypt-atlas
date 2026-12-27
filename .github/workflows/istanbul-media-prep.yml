@@ -1,7 +1,7 @@
 name: Istanbul media preparation (no publication)
 'on':
   push:
-    branches: ["atlas/istanbul-media-prep"]
+    branches: ["atlas/istanbul-media-prep-repair"]
     paths:
       - tools/prepare_istanbul_media.py
       - .github/workflows/istanbul-media-prep.yml
@@ -17,7 +17,7 @@ concurrency:
 
 jobs:
   prepare:
-    if: github.ref == 'refs/heads/atlas/istanbul-media-prep'
+    if: github.ref == 'refs/heads/atlas/istanbul-media-prep-repair'
     runs-on: windows-latest
     timeout-minutes: 85
     defaults:
