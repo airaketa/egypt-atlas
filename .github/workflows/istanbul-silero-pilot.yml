@@ -1,0 +1,80 @@
+name: Istanbul Russian TTS pilot (Silero)
+'on':
+  push:
+    branches: ["atlas/istanbul-silero-pilot"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  pilot:
+    if: github.ref == 'refs/heads/atlas/istanbul-silero-pilot'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install CPU speech engine
+        run: |
+          python -m pip install --disable-pip-version-check torch==2.8.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install --disable-pip-version-check numpy
+      - name: Compare three Russian female voices, personal evaluation only
+        run: |
+          python tools/prepare_turkey_sound_queue.py --out /tmp/turkey-queue.json
+          python -u - <<'PY'
+          import json, hashlib, re, subprocess, wave
+          from pathlib import Path
+          import torch
+          torch.set_num_threads(4)
+          output = Path("silero-pilot")
+          output.mkdir(exist_ok=True)
+          queue = json.loads(Path("/tmp/turkey-queue.json").read_text())
+          by_id = {t["track_id"]: t for t in queue["tracks"]}
+          excerpts = [
+              by_id["IST-HAGIA-SOPHIA-01--main"]["sections"][0]["transcript"][0]["text"],
+              by_id["IST-DOLMABAHCE-01--main"]["sections"][0]["transcript"][0]["text"],
+          ]
+          # Convert Unicode acute to the model's explicit-stress syntax.
+          def accent(text):
+              return re.sub(r"([АЕЁИОУЫЭЮЯаеёиоуыэюя])\u0301", r"+\1", text)
+          excerpts = [accent(t) for t in excerpts]
+          model_url = "https://models.silero.ai/models/tts/ru/v5_6_ru.pt"
+          model_file = "/tmp/v5_6_ru.pt"
+          torch.hub.download_url_to_file(model_url, model_file)
+          model = torch.package.PackageImporter(model_file).load_pickle("tts_models", "model")
+          model.to("cpu")
+          print("Model loaded:", model.speakers, flush=True)
+          rate = 24000
+          manifest = {"model":"v5_6_ru","license":"CC BY-NC-SA 4.0 — pilot only","model_sha256":hashlib.sha256(Path(model_file).read_bytes()).hexdigest(),"source_excerpts":excerpts,"tracks":[]}
+          for speaker in ["baya", "kseniya", "xenia"]:
+              chunks = []
+              for text in excerpts:
+                  audio = model.apply_tts(text=text, speaker=speaker, sample_rate=rate)
+                  audio = torch.as_tensor(audio).detach().to("cpu").float().flatten()
+                  assert audio.numel() > rate and torch.isfinite(audio).all()
+                  chunks.extend([audio, torch.zeros(int(rate*.5))])
+              audio = torch.cat(chunks)
+              pcm = (audio.clamp(-1, 1)*32767).to(torch.int16).numpy().tobytes()
+              wav = output / f"{speaker}.wav"
+              mp3 = output / f"{speaker}.mp3"
+              with wave.open(str(wav), "wb") as f:
+                  f.setnchannels(1)
+                  f.setsampwidth(2)
+                  f.setframerate(rate)
+                  f.writeframes(pcm)
+              subprocess.run(["ffmpeg","-hide_banner","-loglevel","error","-y","-i",str(wav),"-af","loudnorm=I=-20:TP=-1.5:LRA=7","-ar",str(rate),"-b:a","96k",str(mp3)],check=True)
+              assert mp3.stat().st_size > 10000
+              wav.unlink()
+              manifest["tracks"].append({"speaker":speaker,"seconds":round(audio.numel()/rate,2),"bytes":mp3.stat().st_size})
+              print(f"{speaker}: {audio.numel()/rate:.1f} s", flush=True)
+          (output/"manifest.json").write_text(json.dumps(manifest,ensure_ascii=False,indent=2),encoding="utf-8")
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: istanbul-silero-voice-pilot
+          path: silero-pilot/
+          retention-days: 7
+          if-no-files-found: error
