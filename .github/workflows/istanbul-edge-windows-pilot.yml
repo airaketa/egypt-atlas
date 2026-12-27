@@ -1,0 +1,50 @@
+name: Istanbul Edge TTS Windows pilot
+'on':
+  push:
+    branches: ["atlas/istanbul-edge-windows-pilot"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  pilot:
+    if: github.ref == 'refs/heads/atlas/istanbul-edge-windows-pilot'
+    runs-on: windows-latest
+    timeout-minutes: 6
+    env:
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install original speech dependencies
+        run: python -m pip install --disable-pip-version-check edge-tts==7.4.3 mutagen==1.47.0
+      - name: Probe one actual atlas narration, no retries
+        shell: pwsh
+        run: |
+          @'
+          import asyncio, shutil
+          from pathlib import Path
+          import edge_tts
+          from generate_all import ContentTree, render
+          tracks = [t for t in ContentTree().audio_tracks() if t.id == "IST-HAGIA-SOPHIA-01--main"]
+          assert len(tracks) == 1
+          track = tracks[0]
+          assert track.voice == "ru-RU-SvetlanaNeural"
+          print("Synthesis request:", track.id, track.voice, flush=True)
+          duration = asyncio.run(asyncio.wait_for(render(edge_tts, track), timeout=100))
+          output = Path("edge-pilot")
+          output.mkdir(exist_ok=True)
+          shutil.copyfile(track.output, output / "hagia-sophia-svetlana.mp3")
+          print(f"TEST OK: {duration}s, {track.output.stat().st_size} bytes", flush=True)
+          '@ | Set-Content -Encoding utf8 edge_pilot_tmp.py
+          python -u edge_pilot_tmp.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: istanbul-edge-windows-pilot
+          path: edge-pilot/
+          retention-days: 7
+          if-no-files-found: error
