@@ -1,0 +1,174 @@
+name: Istanbul validated release
+'on':
+  push:
+    branches: ["atlas/istanbul-release-validated"]
+    paths:
+      - .github/workflows/istanbul-release-validated.yml
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: istanbul-validated-release
+  cancel-in-progress: false
+
+jobs:
+  validate-and-release:
+    if: github.ref == 'refs/heads/atlas/istanbul-release-validated'
+    runs-on: ubuntu-latest
+    timeout-minutes: 115
+    env:
+      GH_TOKEN: ${{ github.token }}
+      SOURCE_SHA: da8fcb0b3a99be18532f84b5039f38fb309424db
+      EXPECTED_MAIN: c639e2850dbce43d02762dc9faf0964b06c059a1
+      AUDIO_RUN: "52164980014"
+      AUDIO_SHA: f0e684bad27ecff40c41f473d24cc6edaad7aa67
+      PREP_RUN: "52165262448"
+      PREP_SHA: c6d73eae7a5a943df374601373eb5089140b3514
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.SOURCE_SHA }}
+          path: atlas-source
+          fetch-depth: 0
+          persist-credentials: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Wait for the two pinned preparation workflows
+        timeout-minutes: 95
+        run: |
+          set -euo pipefail
+          while true; do
+            READY=0
+            for ITEM in "$AUDIO_RUN:$AUDIO_SHA" "$PREP_RUN:$PREP_SHA"; do
+              ID="${ITEM%%:*}"
+              SHA="${ITEM#*:}"
+              STATE="$(gh run view "$ID" --repo "$GITHUB_REPOSITORY" --json status,conclusion,headSha)"
+              test "$(jq -r .headSha <<<"$STATE")" = "$SHA"
+              STATUS="$(jq -r .status <<<"$STATE")"
+              CONCLUSION="$(jq -r .conclusion <<<"$STATE")"
+              echo "$ID $STATUS $CONCLUSION"
+              if [ "$STATUS" = completed ]; then
+                test "$CONCLUSION" = success || { echo "Upstream workflow $ID did not succeed; no release"; exit 1; }
+                READY=$((READY + 1))
+              fi
+            done
+            [ "$READY" = 2 ] && break
+            sleep 60
+          done
+      - name: Download the pinned verified artifacts
+        run: |
+          set -euo pipefail
+          mkdir -p staging/audio staging/prep staging/release
+          gh run download "$AUDIO_RUN" --repo "$GITHUB_REPOSITORY" --name istanbul-audio-overlay --dir staging/audio
+          gh run download "$PREP_RUN" --repo "$GITHUB_REPOSITORY" --name istanbul-media-prep --dir staging/prep
+          test -s staging/audio/egypt-atlas-turkey-audio-118.zip
+          test -s staging/prep/atlas-media-prep.zip
+      - name: Assemble and verify every declared media asset
+        run: |
+          python -m pip install --disable-pip-version-check mutagen==1.47.0
+          python tools/assemble_istanbul_release.py --source-root atlas-source --prep staging/prep/atlas-media-prep.zip --audio staging/audio/egypt-atlas-turkey-audio-118.zip --out staging/release/atlas-media.zip
+          test -s staging/release/atlas-media.zip
+      - name: Resolve publication tag and verify source and previous release have not moved
+        id: version
+        run: |
+          set -euo pipefail
+          test "$(git -C atlas-source rev-parse HEAD)" = "$SOURCE_SHA"
+          test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq '.object.sha')" = "$EXPECTED_MAIN"
+          git -C atlas-source merge-base --is-ancestor "$EXPECTED_MAIN" "$SOURCE_SHA"
+          gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/releases?per_page=100" > staging/releases.json
+          python - <<'PY'
+          import json, os, re
+          from pathlib import Path
+          releases=[r for page in json.loads(Path("staging/releases.json").read_text()) for r in page]
+          media=[r for r in releases if re.fullmatch(r"media-v[0-9]+(?:\.[0-9]+)*", r["tag_name"])]
+          published=[r for r in media if not r["draft"] and not r["prerelease"]]
+          assert published, "No previous media release"
+          latest=max(published, key=lambda r:r["published_at"])
+          import zipfile
+          with zipfile.ZipFile("staging/prep/atlas-media-prep.zip") as z:
+              prep=json.loads(z.read("media-prep-index.json"))
+          assert latest["tag_name"] == prep["egypt_tag"], "Previous media release changed"
+          old_assets=[a for a in latest["assets"] if a["name"] == "atlas-media.zip"]
+          assert len(old_assets)==1
+          if old_assets[0].get("digest"):
+              assert old_assets[0]["digest"] == "sha256:" + prep["egypt_archive_sha256"]
+          tag="media-v"+str(1+max(int(r["tag_name"].split("-v")[1].split(".")[0]) for r in media))
+          with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+              f.write(f"tag={tag}\n")
+          print("Validated release tag:", tag)
+          PY
+        # The next step also checks that a tag cannot overwrite an existing tag.
+      - name: Strict site build and source checks
+        env:
+          RELEASE_TAG: ${{ steps.version.outputs.tag }}
+        run: |
+          set -euo pipefail
+          test -n "$RELEASE_TAG"
+          if git -C atlas-source show-ref --verify --quiet "refs/tags/$RELEASE_TAG"; then
+            echo "Release tag already exists"; exit 1
+          fi
+          cd atlas-source
+          python tools/check_turkey_qa.py
+          python tools/self_check.py
+          node --check app.js
+          node --check map-logic.js
+          GITHUB_SHA="$SOURCE_SHA" python tools/build_site.py --media ../staging/release/atlas-media.zip --out _site --require-complete --release-tag "$RELEASE_TAG"
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          x=json.loads(Path("_site/content-data/build-info.json").read_text())
+          assert x["media_files"]==503 and x["media_missing"]==0, x
+          print(x)
+          PY
+      - name: Upload completed archive before publication
+        uses: actions/upload-artifact@v4
+        with:
+          name: validated-atlas-media
+          path: staging/release/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
+      - name: Create draft release and verify its asset
+        env:
+          RELEASE_TAG: ${{ steps.version.outputs.tag }}
+        run: |
+          set -euo pipefail
+          test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq '.object.sha')" = "$EXPECTED_MAIN"
+          gh release create "$RELEASE_TAG" staging/release/atlas-media.zip \
+            --repo "$GITHUB_REPOSITORY" --draft --target "$SOURCE_SHA" \
+            --title "$RELEASE_TAG — Istanbul" \
+            --notes "Turkey / Istanbul: 14 attractions, 55 points, 118 Russian narration tracks. Existing Egypt media preserved. Verified strict build; offline packages include all declared assets."
+          gh release view "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --json isDraft,assets > staging/draft.json
+          python - <<'PY'
+          import hashlib,json
+          from pathlib import Path
+          x=json.loads(Path("staging/draft.json").read_text())
+          assert x["isDraft"]
+          assets=[a for a in x["assets"] if a["name"]=="atlas-media.zip"]
+          p=Path("staging/release/atlas-media.zip")
+          assert len(assets)==1 and assets[0]["size"]==p.stat().st_size
+          h=hashlib.file_digest(p.open("rb"), "sha256").hexdigest()
+          if assets[0].get("digest"):
+              assert assets[0]["digest"]=="sha256:"+h
+          print("Draft asset verified:",h)
+          PY
+      - name: Fast-forward main and publish the verified release
+        env:
+          RELEASE_TAG: ${{ steps.version.outputs.tag }}
+        run: |
+          set -euo pipefail
+          test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq '.object.sha')" = "$EXPECTED_MAIN"
+          # No force push, no changes to existing releases.
+          git -C atlas-source push origin "$SOURCE_SHA:refs/heads/main"
+          test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq '.object.sha')" = "$SOURCE_SHA"
+          gh release edit "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --draft=false --latest
+          gh release view "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --json isDraft,url,tagName
+      - name: Dispatch the normal Pages workflow
+        run: gh workflow run pages.yml --repo "$GITHUB_REPOSITORY" --ref main
