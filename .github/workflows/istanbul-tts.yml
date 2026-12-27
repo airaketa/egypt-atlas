@@ -1,0 +1,132 @@
+name: Istanbul narration
+'on':
+  push:
+    branches: ["atlas/istanbul-tts"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: istanbul-tts-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  synthesize:
+    if: github.ref == 'refs/heads/atlas/istanbul-tts'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install speech and MP3 dependencies
+        run: python -m pip install --disable-pip-version-check edge-tts==7.4.3 mutagen==1.47.0
+      - name: Test one Istanbul narration with the original generator
+        id: probe
+        timeout-minutes: 3
+        run: |
+          python -u - <<'PY'
+          import asyncio
+          import edge_tts
+          from generate_all import ContentTree, render, select_tracks
+
+          tracks = select_tracks(list(ContentTree().audio_tracks()), "turkey")
+          assert len(tracks) == 118, f"Unexpected track count: {len(tracks)}"
+          assert {t.voice for t in tracks} == {"ru-RU-SvetlanaNeural"}, "Unexpected voice"
+          assert sum(len(t.text) for t in tracks) == 127085, "Unexpected source content length"
+          assert all(t.package_id.startswith("turkey-") for t in tracks), "Unexpected package"
+          probe = min(tracks, key=lambda t: len(t.text))
+          print(f"Probing one actual track using {probe.voice}: {probe.id}", flush=True)
+          duration = asyncio.run(asyncio.wait_for(render(edge_tts, probe), timeout=100))
+          print(f"TEST OK: {probe.id} ({duration}s)", flush=True)
+          PY
+      - name: Generate Istanbul and Turkey audio
+        id: generate
+        timeout-minutes: 75
+        run: python -u generate_all.py --only turkey
+      - name: Verify and pack the generated audio overlay
+        id: package
+        if: ${{ always() && !cancelled() && steps.probe.outcome == 'success' }}
+        run: |
+          python -u - <<'PY'
+          import hashlib
+          import json
+          import zipfile
+          from pathlib import Path
+          from generate_all import ContentTree, ROOT, select_tracks, sidecar, verify_mp3
+
+          tree = ContentTree()
+          tracks = select_tracks(list(tree.audio_tracks()), "turkey")
+          assert len(tracks) == 118
+          assert {t.voice for t in tracks} == {"ru-RU-SvetlanaNeural"}
+          ready, missing = [], []
+          for t in tracks:
+              try:
+                  duration = verify_mp3(t.output)
+                  if sidecar(t).read_text(encoding="ascii").strip() != t.text_sha256:
+                      raise ValueError("Text SHA-256 mismatch")
+                  ready.append((t, duration))
+              except Exception as exc:
+                  missing.append({"id": t.id, "error": str(exc)})
+          complete = len(ready) == len(tracks)
+          print(f"Verified {len(ready)}/{len(tracks)} tracks; complete={complete}", flush=True)
+          if not ready:
+              raise SystemExit("No valid audio was produced")
+          out = ROOT / "tts-artifacts"
+          out.mkdir(exist_ok=True)
+          name = ("egypt-atlas-turkey-audio-118.zip" if complete else
+                  f"egypt-atlas-turkey-audio-PARTIAL-{len(ready)}-of-118.zip")
+          target = out / name
+          manifest = {
+              "format": "atlas-audio-overlay-v1",
+              "voice": "ru-RU-SvetlanaNeural",
+              "content_revision": tree.catalog["content_revision"],
+              "expected_count": len(tracks), "ready_count": len(ready),
+              "complete": complete, "tracks": [], "missing": missing,
+          }
+          with zipfile.ZipFile(target, "w", zipfile.ZIP_DEFLATED, compresslevel=3) as z:
+              for t, duration in ready:
+                  mp3_path = t.output.relative_to(ROOT).as_posix()
+                  sha_path = sidecar(t).relative_to(ROOT).as_posix()
+                  z.write(t.output, mp3_path)
+                  z.write(sidecar(t), sha_path)
+                  manifest["tracks"].append({
+                      "id": t.id, "path": mp3_path, "text_sha256": t.text_sha256,
+                      "voice": t.voice, "duration_sec": duration,
+                      "bytes": t.output.stat().st_size,
+                      "audio_sha256": hashlib.sha256(t.output.read_bytes()).hexdigest(),
+                  })
+              z.writestr("atlas-audio-overlay.json",
+                         json.dumps(manifest, ensure_ascii=False, indent=2))
+          with zipfile.ZipFile(target) as z:
+              assert z.testzip() is None
+              assert len(z.namelist()) == 2 * len(ready) + 1
+              assert all("/audio/" in path or path.endswith(".sha256") or
+                         path == "atlas-audio-overlay.json" for path in z.namelist())
+          (out / "summary.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2),
+                                            encoding="utf-8")
+          print(f"Created {target.name}: {target.stat().st_size / 1024**2:.1f} MB", flush=True)
+          PY
+      - name: Upload verified audio archive
+        id: upload
+        if: ${{ always() && !cancelled() && steps.package.outcome == 'success' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: istanbul-audio-overlay
+          path: tts-artifacts/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
+      - name: Require the complete narration set
+        if: ${{ always() && !cancelled() && steps.package.outcome == 'success' }}
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          result = json.loads(Path("tts-artifacts/summary.json").read_text(encoding="utf-8"))
+          assert result["complete"] and result["ready_count"] == 118, "Partial archive; do not publish"
+          PY
