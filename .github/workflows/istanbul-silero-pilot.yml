@@ -25,7 +25,7 @@ jobs:
         run: |
           python tools/prepare_turkey_sound_queue.py --out /tmp/turkey-queue.json
           python -u - <<'PY'
-          import json, hashlib, re, subprocess, wave
+          import json, hashlib, re, wave
           from pathlib import Path
           import torch
           torch.set_num_threads(4)
@@ -59,16 +59,13 @@ jobs:
               audio = torch.cat(chunks)
               pcm = (audio.clamp(-1, 1)*32767).to(torch.int16).numpy().tobytes()
               wav = output / f"{speaker}.wav"
-              mp3 = output / f"{speaker}.mp3"
-              with wave.open(str(wav), "wb") as f:
+                  with wave.open(str(wav), "wb") as f:
                   f.setnchannels(1)
                   f.setsampwidth(2)
                   f.setframerate(rate)
                   f.writeframes(pcm)
-              subprocess.run(["ffmpeg","-hide_banner","-loglevel","error","-y","-i",str(wav),"-af","loudnorm=I=-20:TP=-1.5:LRA=7","-ar",str(rate),"-b:a","96k",str(mp3)],check=True)
-              assert mp3.stat().st_size > 10000
-              wav.unlink()
-              manifest["tracks"].append({"speaker":speaker,"seconds":round(audio.numel()/rate,2),"bytes":mp3.stat().st_size})
+              assert wav.stat().st_size > 10000
+              manifest["tracks"].append({"speaker":speaker,"seconds":round(audio.numel()/rate,2),"bytes":wav.stat().st_size})
               print(f"{speaker}: {audio.numel()/rate:.1f} s", flush=True)
           (output/"manifest.json").write_text(json.dumps(manifest,ensure_ascii=False,indent=2),encoding="utf-8")
           PY
