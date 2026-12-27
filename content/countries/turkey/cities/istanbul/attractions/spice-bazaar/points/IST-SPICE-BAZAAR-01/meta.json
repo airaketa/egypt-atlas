@@ -1,0 +1,62 @@
+{
+  "id": "IST-SPICE-BAZAAR-01",
+  "title": "Вход на Египетский базар",
+  "role": "main",
+  "narrations": {
+    "main": {
+      "text": "main.txt",
+      "status": "source_reviewed",
+      "words": 113,
+      "estimated_minutes": 0.9,
+      "audio": "audio/main.mp3",
+      "text_sha256": "64b5511b1964afd717be9303199c56a82cb96897df9b0e3fccdc73c43eb2cbe5"
+    },
+    "learn_more": {
+      "text": "learn_more.txt",
+      "status": "source_reviewed",
+      "words": 159,
+      "estimated_minutes": 1.2,
+      "audio": "audio/learn_more.mp3",
+      "text_sha256": "d352cc91950d0c4240ce94c899e9275b99722d8d46979b53dcf83c32c70d934f"
+    }
+  },
+  "source_candidates_unchecked": [
+    "https://istanbuluseyret.ibb.istanbul/en/touristic-camera/misir-carsisi",
+    "https://visit.istanbul/spice-bazaar",
+    "https://www.ktb.gov.tr/EN-113802/egyptian-carsisi.html"
+  ],
+  "sources_checked": [
+    "https://istanbuluseyret.ibb.istanbul/en/touristic-camera/misir-carsisi",
+    "https://visit.istanbul/spice-bazaar",
+    "https://www.ktb.gov.tr/EN-113802/egyptian-carsisi.html"
+  ],
+  "factcheck_status": "source_reviewed_field_unverified",
+  "summary": "Рынок, созданный как часть османского благотворительного комплекса.",
+  "where_to_listen": "У ворот Mısır Çarşısı; точка обозначает рыночный вход со стороны Hasırcılar.",
+  "location": {
+    "lng": 28.97037,
+    "lat": 41.0165,
+    "note": "Ориентир на местности по положению исторического объекта; не точка входа и не навигация по комнатам.",
+    "source": "https://commons.wikimedia.org/wiki/Category:Spice_Bazaar_-_Has%C4%B1rc%C4%B1lar_Gate",
+    "precision": "approx_plan"
+  },
+  "map_note": {
+    "status": "B",
+    "description": "Ориентир на местности по положению исторического объекта; не точка входа и не навигация по комнатам.",
+    "source": "https://commons.wikimedia.org/wiki/Category:Spice_Bazaar_-_Has%C4%B1rc%C4%B1lar_Gate"
+  },
+  "media": {
+    "photo": {
+      "source_url": "https://commons.wikimedia.org/wiki/File:The_entrance_plate_of_the_Spice_Bazaar%2C_Istanbul.jpg",
+      "source_filename": "The entrance plate of the Spice Bazaar, Istanbul.jpg",
+      "download_url": "https://commons.wikimedia.org/wiki/Special:FilePath/The_entrance_plate_of_the_Spice_Bazaar%2C_Istanbul.jpg",
+      "accuracy_note": "Табличка входа в Египетский базар; сторона входа не подтверждена.",
+      "author": "Javier Losa",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "credit": "Javier Losa / Wikimedia Commons — CC BY 2.0",
+      "path": "content/countries/turkey/cities/istanbul/attractions/spice-bazaar/points/IST-SPICE-BAZAAR-01/photo.jpg",
+      "review_status": "candidate"
+    }
+  }
+}

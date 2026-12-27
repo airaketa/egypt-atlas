@@ -1,0 +1,15 @@
+{
+  "id": "blue-mosque-full",
+  "title": "Полная экскурсия",
+  "validation": "editorial_selection_not_route_verified",
+  "estimated_narration_minutes": 3.5,
+  "editorial_notes": "Порядок рассказов предложен редакционно. Внутренние проходы и доступ к зонам не проверялись на месте.",
+  "important": "Не гарантирует доступность, физический маршрут или время переходов.",
+  "ordered_point_ids": [
+    "IST-BLUE-MOSQUE-01",
+    "IST-BLUE-MOSQUE-02",
+    "IST-BLUE-MOSQUE-03",
+    "IST-BLUE-MOSQUE-04"
+  ],
+  "optional_point_ids": []
+}

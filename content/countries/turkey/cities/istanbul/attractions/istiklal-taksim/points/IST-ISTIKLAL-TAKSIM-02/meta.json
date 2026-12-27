@@ -1,0 +1,62 @@
+{
+  "id": "IST-ISTIKLAL-TAKSIM-02",
+  "title": "Цветочный пассаж",
+  "role": "main",
+  "narrations": {
+    "main": {
+      "text": "main.txt",
+      "status": "source_reviewed",
+      "words": 111,
+      "estimated_minutes": 0.9,
+      "audio": "audio/main.mp3",
+      "text_sha256": "1903358b85b428c4ebedd2d057818902be8fc4c266c1c75314c31e85d337aecc"
+    },
+    "learn_more": {
+      "text": "learn_more.txt",
+      "status": "source_reviewed",
+      "words": 160,
+      "estimated_minutes": 1.2,
+      "audio": "audio/learn_more.mp3",
+      "text_sha256": "27bed277f38b7b12c54e218c270439b9869dd653f88c7f7809ce52271d0afa13"
+    }
+  },
+  "source_candidates_unchecked": [
+    "https://eski.atauni.edu.tr/yuklemeler/87ed5acbfcebad53f323a6c87f6e4f88.pdf#page=121",
+    "https://goturkiye.com/tr/istanbul/cicek-pasaji",
+    "https://goturkiye.com/tr/istanbul/beyoglu"
+  ],
+  "sources_checked": [
+    "https://eski.atauni.edu.tr/yuklemeler/87ed5acbfcebad53f323a6c87f6e4f88.pdf#page=121",
+    "https://goturkiye.com/tr/istanbul/cicek-pasaji",
+    "https://goturkiye.com/tr/istanbul/beyoglu"
+  ],
+  "factcheck_status": "source_reviewed_field_unverified",
+  "summary": "Крытая торговая галерея Cité de Pera, построенная на месте театра Наум.",
+  "where_to_listen": "У входа в Çiçek Pasajı рядом с Галатасарай; при возможности — под крышей пассажа.",
+  "location": {
+    "lng": 28.97792,
+    "lat": 41.0341,
+    "note": "Ориентир входного участка пассажа.",
+    "source": "https://mapcarta.com/N5602054323",
+    "precision": "approx_plan"
+  },
+  "map_note": {
+    "status": "B",
+    "description": "Ориентир входного участка пассажа.",
+    "source": "https://mapcarta.com/N5602054323"
+  },
+  "media": {
+    "photo": {
+      "source_url": "https://commons.wikimedia.org/wiki/File:%C4%B0stanbul_5426.jpg",
+      "source_filename": "İstanbul 5426.jpg",
+      "download_url": "https://commons.wikimedia.org/wiki/Special:FilePath/%C4%B0stanbul_5426.jpg",
+      "accuracy_note": "Вид объекта; не гарантирует точного совпадения с местом прослушивания. Darwinek, CC BY-SA 3.0. https://creativecommons.org/licenses/by-sa/3.0/",
+      "author": "Darwinek",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "credit": "Darwinek / Wikimedia Commons / CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File:%C4%B0stanbul_5426.jpg",
+      "path": "content/countries/turkey/cities/istanbul/attractions/istiklal-taksim/points/IST-ISTIKLAL-TAKSIM-02/photo.jpg",
+      "review_status": "candidate"
+    }
+  }
+}

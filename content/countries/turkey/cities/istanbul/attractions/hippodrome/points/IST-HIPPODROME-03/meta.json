@@ -1,0 +1,65 @@
+{
+  "id": "IST-HIPPODROME-03",
+  "title": "Змеиная колонна",
+  "role": "main",
+  "narrations": {
+    "main": {
+      "text": "main.txt",
+      "status": "source_reviewed",
+      "words": 111,
+      "estimated_minutes": 0.9,
+      "audio": "audio/main.mp3",
+      "text_sha256": "a205bcffdb68c686c255d5ce678e64f3c855a6b1588ea25308f5e34f4c569ac2"
+    },
+    "learn_more": {
+      "text": "learn_more.txt",
+      "status": "source_reviewed",
+      "words": 152,
+      "estimated_minutes": 1.2,
+      "audio": "audio/learn_more.mp3",
+      "text_sha256": "9755d6b1372135295d29b9d14411f70d55727d8947ae3fae71fa668fcf6b626e"
+    }
+  },
+  "source_candidates_unchecked": [
+    "https://delphi.culture.gr/the-tripod-of-plataea/",
+    "https://academic.oup.com/book/6867",
+    "https://www.cambridge.org/core/journals/anatolian-studies/article/abs/serpent-column-in-ottoman-sources/4B9D576B4A353F40B0C5A893E8EBA23C",
+    "https://www.ktb.gov.tr/genel/medya/iltanitimbrosuru-eng/istanbul_eng.pdf#page=29"
+  ],
+  "sources_checked": [
+    "https://delphi.culture.gr/the-tripod-of-plataea/",
+    "https://academic.oup.com/book/6867",
+    "https://www.cambridge.org/core/journals/anatolian-studies/article/abs/serpent-column-in-ottoman-sources/4B9D576B4A353F40B0C5A893E8EBA23C",
+    "https://www.ktb.gov.tr/genel/medya/iltanitimbrosuru-eng/istanbul_eng.pdf#page=29"
+  ],
+  "factcheck_status": "source_reviewed_field_unverified",
+  "summary": "Часть дара Аполлону от греческих городов после победы при Платеях.",
+  "where_to_listen": "Рядом с низкой бронзовой колонной в углублении площади.",
+  "location": {
+    "lng": 28.975119,
+    "lat": 41.005646,
+    "note": "Приблизительная метка у самого наружного памятника; слушайте с доступной территории рядом с ним.",
+    "source": "https://vici.org/vici/23848/",
+    "precision": "approx_plan"
+  },
+  "map_note": {
+    "status": "B",
+    "description": "Приблизительная метка у самого наружного памятника; слушайте с доступной территории рядом с ним.",
+    "source": "https://vici.org/vici/23848/"
+  },
+  "media": {
+    "photo": {
+      "source_url": "https://commons.wikimedia.org/wiki/File:Serpent_Column_Istanbul.jpg",
+      "source_filename": "Serpent_Column_Istanbul.jpg",
+      "download_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Serpent_Column_Istanbul.jpg",
+      "accuracy_note": "Общий вид бронзовой колонны.",
+      "author": "Loriensong",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "credit": "Loriensong — «Serpent Column Istanbul.jpg», Wikimedia Commons, CC BY-SA 4.0",
+      "attribution_status": "verified",
+      "path": "content/countries/turkey/cities/istanbul/attractions/hippodrome/points/IST-HIPPODROME-03/photo.jpg",
+      "review_status": "candidate"
+    }
+  }
+}

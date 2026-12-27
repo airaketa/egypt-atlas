@@ -1,0 +1,18 @@
+{
+  "id": "topkapi-palace-full",
+  "title": "Полная экскурсия",
+  "validation": "editorial_selection_not_route_verified",
+  "estimated_narration_minutes": 6.2,
+  "editorial_notes": "Порядок рассказов предложен редакционно. Внутренние проходы и доступ к зонам не проверялись на месте.",
+  "important": "Не гарантирует доступность, физический маршрут или время переходов.",
+  "ordered_point_ids": [
+    "IST-TOPKAPI-PALACE-01",
+    "IST-TOPKAPI-PALACE-02",
+    "IST-TOPKAPI-PALACE-03",
+    "IST-TOPKAPI-PALACE-04",
+    "IST-TOPKAPI-PALACE-05",
+    "IST-TOPKAPI-PALACE-06",
+    "IST-TOPKAPI-PALACE-07"
+  ],
+  "optional_point_ids": []
+}

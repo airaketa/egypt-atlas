@@ -1,0 +1,60 @@
+{
+  "id": "IST-SPICE-BAZAAR-02",
+  "title": "Пряности, прилавки и своды",
+  "role": "main",
+  "narrations": {
+    "main": {
+      "text": "main.txt",
+      "status": "source_reviewed",
+      "words": 115,
+      "estimated_minutes": 0.9,
+      "audio": "audio/main.mp3",
+      "text_sha256": "89fdea83ea0c8ddde8f714632824527c1453138ca90ee2e852f4dddfda7cf7e8"
+    },
+    "learn_more": {
+      "text": "learn_more.txt",
+      "status": "source_reviewed",
+      "words": 158,
+      "estimated_minutes": 1.2,
+      "audio": "audio/learn_more.mp3",
+      "text_sha256": "891f0aeb8726faa9e2823d2443f106a94dcf7b881e3afb8e929d44960cae2c01"
+    }
+  },
+  "source_candidates_unchecked": [
+    "https://istanbuluseyret.ibb.istanbul/en/touristic-camera/misir-carsisi",
+    "https://visit.istanbul/spice-bazaar"
+  ],
+  "sources_checked": [
+    "https://istanbuluseyret.ibb.istanbul/en/touristic-camera/misir-carsisi",
+    "https://visit.istanbul/spice-bazaar"
+  ],
+  "factcheck_status": "source_reviewed_field_unverified",
+  "summary": "Торговля пряностями, растениями и продуктами в памятнике живого города.",
+  "where_to_listen": "В любом спокойном и безопасном участке крытого рынка; не стойте посреди движения покупателей.",
+  "location": {
+    "lng": 28.97087,
+    "lat": 41.01686,
+    "note": "Внутренний ориентир в районе крытого рынка, не конкретная лавка или поворот.",
+    "source": "https://commons.wikimedia.org/wiki/Category:Spice_Bazaar,_Istanbul",
+    "precision": "approx_plan"
+  },
+  "map_note": {
+    "status": "B",
+    "description": "Внутренний ориентир в районе крытого рынка, не конкретная лавка или поворот.",
+    "source": "https://commons.wikimedia.org/wiki/Category:Spice_Bazaar,_Istanbul"
+  },
+  "media": {
+    "photo": {
+      "source_url": "https://commons.wikimedia.org/wiki/File:Spices_on_Spice_Bazaar_in_Istanbul_02.jpg",
+      "source_filename": "Spices on Spice Bazaar in Istanbul 02.jpg",
+      "download_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Spices_on_Spice_Bazaar_in_Istanbul_02.jpg",
+      "accuracy_note": "Контекстный вид торговой выкладки внутри рынка; конкретная лавка не является частью маршрута.",
+      "author": "Miomir Magdevski",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "credit": "Miomir Magdevski / Wikimedia Commons — CC BY-SA 4.0",
+      "path": "content/countries/turkey/cities/istanbul/attractions/spice-bazaar/points/IST-SPICE-BAZAAR-02/photo.jpg",
+      "review_status": "candidate"
+    }
+  }
+}

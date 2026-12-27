@@ -1,0 +1,65 @@
+{
+  "id": "IST-HAGIA-SOPHIA-05",
+  "title": "Османские надписи и михраб",
+  "role": "main",
+  "narrations": {
+    "main": {
+      "text": "main.txt",
+      "status": "source_reviewed",
+      "words": 113,
+      "estimated_minutes": 0.9,
+      "audio": "audio/main.mp3",
+      "text_sha256": "44f192cee29ec1d6bb77ce259af96ff7a36033505344df33ec983d44993c25a8"
+    },
+    "learn_more": {
+      "text": "learn_more.txt",
+      "status": "source_reviewed",
+      "words": 171,
+      "estimated_minutes": 1.3,
+      "audio": "audio/learn_more.mp3",
+      "text_sha256": "d03d715a7481ecb7ac2ace82611945a90aa9d1d25b32b188a7c3d98d4329ecec"
+    }
+  },
+  "source_candidates_unchecked": [
+    "https://www.archnet.org/sites/1989",
+    "https://islamansiklopedisi.org.tr/fossati-gaspare-trajano",
+    "https://muze.gen.tr/muze-detay/ayasofya",
+    "https://www.geonames.org/6947665/hagia-sophia.html"
+  ],
+  "sources_checked": [
+    "https://www.archnet.org/sites/1989",
+    "https://islamansiklopedisi.org.tr/fossati-gaspare-trajano",
+    "https://muze.gen.tr/muze-detay/ayasofya",
+    "https://www.geonames.org/6947665/hagia-sophia.html"
+  ],
+  "factcheck_status": "source_reviewed_field_unverified",
+  "summary": "Как архитектура византийского собора приспособлена к мусульманской молитве.",
+  "where_to_listen": "С доступной точки обзора восточной части центрального зала; осмотрите круглые панели и нишу.",
+  "location": {
+    "lng": 28.9803,
+    "lat": 41.00872,
+    "note": "Приблизительное положение объекта по плану; метка не указывает точку допуска или точную позицию внутри.",
+    "source": "https://www.archnet.org/sites/1989",
+    "precision": "approx_plan"
+  },
+  "map_note": {
+    "status": "B",
+    "description": "Приблизительное положение объекта по плану; метка не указывает точку допуска или точную позицию внутри.",
+    "source": "https://www.archnet.org/sites/1989"
+  },
+  "media": {
+    "photo": {
+      "source_url": "https://commons.wikimedia.org/wiki/File:Hagia_Sophia_-_Minbar.jpg",
+      "source_filename": "Hagia_Sophia_-_Minbar.jpg",
+      "download_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Hagia_Sophia_-_Minbar.jpg",
+      "accuracy_note": "Минбар в восточной части зала; панели и михраб могут требовать отдельного ракурса.",
+      "author": "Rabe!",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "credit": "Rabe! — «Hagia Sophia - Minbar.jpg», Wikimedia Commons, CC BY-SA 3.0",
+      "attribution_status": "verified",
+      "path": "content/countries/turkey/cities/istanbul/attractions/hagia-sophia/points/IST-HAGIA-SOPHIA-05/photo.jpg",
+      "review_status": "candidate"
+    }
+  }
+}

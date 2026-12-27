@@ -1,0 +1,134 @@
+{
+  "schema_version": 1,
+  "id": "stories-turkey",
+  "title": "Радио Турция",
+  "country": "turkey",
+  "scope": "turkey",
+  "geo_trigger": false,
+  "sections": [
+    {
+      "id": "curiosity",
+      "title": "Любопытное: понять место",
+      "episode_ids": [
+        "TUR-C01",
+        "TUR-C02",
+        "TUR-C03",
+        "TUR-C04"
+      ]
+    }
+  ],
+  "episodes": [
+    {
+      "id": "TUR-C01",
+      "title": "Анатолия: задолго до Османской империи",
+      "kind": "story",
+      "section": "Любопытное",
+      "mode": "curiosity",
+      "scope": "turkey",
+      "audio_text_path": "stories/episodes/TUR-C01.txt",
+      "words": 186,
+      "estimated_min_at_130_wpm": 1.4,
+      "tts_profile": "ru-RU-SvetlanaNeural",
+      "content_status": "source_reviewed",
+      "dynamic_information": false,
+      "source_candidates_unchecked": [
+        "https://whc.unesco.org/en/list/1572/",
+        "https://whc.unesco.org/en/list/377/",
+        "https://whc.unesco.org/en/list/356"
+      ],
+      "sources_checked": [
+        "https://whc.unesco.org/en/list/1572/",
+        "https://whc.unesco.org/en/list/377/",
+        "https://whc.unesco.org/en/list/356"
+      ],
+      "gps_trigger": false,
+      "background_autoplay": false,
+      "editorial_lifecycle": "evergreen_source_reviewed",
+      "audio_path": "stories/audio/TUR-C01.mp3"
+    },
+    {
+      "id": "TUR-C02",
+      "title": "От Османа до великой державы",
+      "kind": "story",
+      "section": "Любопытное",
+      "mode": "curiosity",
+      "scope": "turkey",
+      "audio_text_path": "stories/episodes/TUR-C02.txt",
+      "words": 188,
+      "estimated_min_at_130_wpm": 1.4,
+      "tts_profile": "ru-RU-SvetlanaNeural",
+      "content_status": "source_reviewed",
+      "dynamic_information": false,
+      "source_candidates_unchecked": [
+        "https://www.metmuseum.org/ru/learn/educators/curriculum-resources/art-of-the-islamic-world/unit-five/chapter-two",
+        "https://whc.unesco.org/en/list/356",
+        "https://www.metmuseum.org/essays/the-age-of-suleyman-the-magnificent-r-1520-1566"
+      ],
+      "sources_checked": [
+        "https://www.metmuseum.org/ru/learn/educators/curriculum-resources/art-of-the-islamic-world/unit-five/chapter-two",
+        "https://whc.unesco.org/en/list/356",
+        "https://www.metmuseum.org/essays/the-age-of-suleyman-the-magnificent-r-1520-1566"
+      ],
+      "gps_trigger": false,
+      "background_autoplay": false,
+      "editorial_lifecycle": "evergreen_source_reviewed",
+      "audio_path": "stories/audio/TUR-C02.mp3"
+    },
+    {
+      "id": "TUR-C03",
+      "title": "Почему столица Турции — Анкара",
+      "kind": "story",
+      "section": "Любопытное",
+      "mode": "curiosity",
+      "scope": "turkey",
+      "audio_text_path": "stories/episodes/TUR-C03.txt",
+      "words": 188,
+      "estimated_min_at_130_wpm": 1.4,
+      "tts_profile": "ru-RU-SvetlanaNeural",
+      "content_status": "source_reviewed",
+      "dynamic_information": false,
+      "source_candidates_unchecked": [
+        "https://tile.loc.gov/storage-services/master/frd/copr/Turkey.pdf",
+        "https://tile.loc.gov/storage-services/master/frd/frdcstdy/tu/turkeycountrystu00metz_0/turkeycountrystu00metz_0.pdf"
+      ],
+      "sources_checked": [
+        "https://tile.loc.gov/storage-services/master/frd/copr/Turkey.pdf",
+        "https://tile.loc.gov/storage-services/master/frd/frdcstdy/tu/turkeycountrystu00metz_0/turkeycountrystu00metz_0.pdf"
+      ],
+      "gps_trigger": false,
+      "background_autoplay": false,
+      "editorial_lifecycle": "evergreen_source_reviewed",
+      "audio_path": "stories/audio/TUR-C03.mp3"
+    },
+    {
+      "id": "TUR-C04",
+      "title": "Кофе, чай и время на разговор",
+      "kind": "story",
+      "section": "Любопытное",
+      "mode": "curiosity",
+      "scope": "turkey",
+      "audio_text_path": "stories/episodes/TUR-C04.txt",
+      "words": 183,
+      "estimated_min_at_130_wpm": 1.4,
+      "tts_profile": "ru-RU-SvetlanaNeural",
+      "content_status": "source_reviewed",
+      "dynamic_information": false,
+      "source_candidates_unchecked": [
+        "https://ich.unesco.org/en/RL/turkish-coffee-culture-and-tradition-00645",
+        "https://ich.unesco.org/en/RL/turkish-tea-culture-cay-a-symbol-of-identity-hospitality-and-social-interaction-01685",
+        "https://www.unesco.org/en/articles/turkish-coffee-not-just-drink-culture"
+      ],
+      "sources_checked": [
+        "https://ich.unesco.org/en/RL/turkish-coffee-culture-and-tradition-00645",
+        "https://ich.unesco.org/en/RL/turkish-tea-culture-cay-a-symbol-of-identity-hospitality-and-social-interaction-01685",
+        "https://www.unesco.org/en/articles/turkish-coffee-not-just-drink-culture"
+      ],
+      "gps_trigger": false,
+      "background_autoplay": false,
+      "editorial_lifecycle": "evergreen_source_reviewed",
+      "audio_path": "stories/audio/TUR-C04.mp3"
+    }
+  ],
+  "content_status": "source_reviewed",
+  "kind": "stories"
+}

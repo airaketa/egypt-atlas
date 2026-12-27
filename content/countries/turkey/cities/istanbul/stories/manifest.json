@@ -1,0 +1,138 @@
+{
+  "schema_version": 1,
+  "id": "stories-turkey-istanbul",
+  "title": "Радио Стамбул",
+  "country": "turkey",
+  "scope": "turkey/istanbul",
+  "geo_trigger": false,
+  "sections": [
+    {
+      "id": "practical",
+      "title": "Практика: подготовиться и избежать ошибок",
+      "episode_ids": [
+        "IST-P01"
+      ]
+    },
+    {
+      "id": "curiosity",
+      "title": "Любопытное: понять место",
+      "episode_ids": [
+        "IST-C01",
+        "IST-C02",
+        "IST-C03"
+      ]
+    }
+  ],
+  "episodes": [
+    {
+      "id": "IST-C01",
+      "title": "Город, который стоит читать по воде",
+      "kind": "story",
+      "section": "Любопытное",
+      "mode": "curiosity",
+      "scope": "turkey/istanbul",
+      "audio_text_path": "stories/episodes/IST-C01.txt",
+      "words": 196,
+      "estimated_min_at_130_wpm": 1.5,
+      "tts_profile": "ru-RU-SvetlanaNeural",
+      "content_status": "source_reviewed",
+      "dynamic_information": false,
+      "source_candidates_unchecked": [
+        "https://whc.unesco.org/en/list/356",
+        "https://content.ucpress.edu/chapters/11549.ch01.pdf"
+      ],
+      "sources_checked": [
+        "https://whc.unesco.org/en/list/356",
+        "https://content.ucpress.edu/chapters/11549.ch01.pdf"
+      ],
+      "gps_trigger": false,
+      "background_autoplay": false,
+      "editorial_lifecycle": "evergreen_source_reviewed",
+      "audio_path": "stories/audio/IST-C01.mp3"
+    },
+    {
+      "id": "IST-C02",
+      "title": "Византий, Константинополь, Стамбул",
+      "kind": "story",
+      "section": "Любопытное",
+      "mode": "curiosity",
+      "scope": "turkey/istanbul",
+      "audio_text_path": "stories/episodes/IST-C02.txt",
+      "words": 184,
+      "estimated_min_at_130_wpm": 1.4,
+      "tts_profile": "ru-RU-SvetlanaNeural",
+      "content_status": "source_reviewed",
+      "dynamic_information": false,
+      "source_candidates_unchecked": [
+        "https://whc.unesco.org/en/list/356",
+        "https://content.ucpress.edu/chapters/11549.ch01.pdf",
+        "https://www.sc-politiche.unifi.it/upload/sub/mobilita-internazionale/Fact%20Sheet%20e%20Info%20Atenei%20Partner/1920/erasmus-guide_TR%20ISTANBU03.pdf"
+      ],
+      "sources_checked": [
+        "https://whc.unesco.org/en/list/356",
+        "https://content.ucpress.edu/chapters/11549.ch01.pdf",
+        "https://www.sc-politiche.unifi.it/upload/sub/mobilita-internazionale/Fact%20Sheet%20e%20Info%20Atenei%20Partner/1920/erasmus-guide_TR%20ISTANBU03.pdf"
+      ],
+      "gps_trigger": false,
+      "background_autoplay": false,
+      "editorial_lifecycle": "evergreen_source_reviewed",
+      "audio_path": "stories/audio/IST-C02.mp3"
+    },
+    {
+      "id": "IST-C03",
+      "title": "Как рассматривать османскую мечеть",
+      "kind": "story",
+      "section": "Любопытное",
+      "mode": "curiosity",
+      "scope": "turkey/istanbul",
+      "audio_text_path": "stories/episodes/IST-C03.txt",
+      "words": 188,
+      "estimated_min_at_130_wpm": 1.4,
+      "tts_profile": "ru-RU-SvetlanaNeural",
+      "content_status": "source_reviewed",
+      "dynamic_information": false,
+      "source_candidates_unchecked": [
+        "https://www.metmuseum.org/essays/the-art-of-the-ottomans-before-1600",
+        "https://www.metmuseum.org/essays/the-age-of-suleyman-the-magnificent-r-1520-1566",
+        "https://www.metmuseum.org/art/collection/search/447015",
+        "https://whc.unesco.org/en/list/356"
+      ],
+      "sources_checked": [
+        "https://www.metmuseum.org/essays/the-art-of-the-ottomans-before-1600",
+        "https://www.metmuseum.org/essays/the-age-of-suleyman-the-magnificent-r-1520-1566",
+        "https://www.metmuseum.org/art/collection/search/447015",
+        "https://whc.unesco.org/en/list/356"
+      ],
+      "gps_trigger": false,
+      "background_autoplay": false,
+      "editorial_lifecycle": "evergreen_source_reviewed",
+      "audio_path": "stories/audio/IST-C03.mp3"
+    },
+    {
+      "id": "IST-P01",
+      "title": "Как гулять по Стамбулу и не превратить день в марафон",
+      "kind": "story",
+      "section": "Практика",
+      "mode": "practical",
+      "scope": "turkey/istanbul",
+      "audio_text_path": "stories/episodes/IST-P01.txt",
+      "words": 187,
+      "estimated_min_at_130_wpm": 1.4,
+      "tts_profile": "ru-RU-SvetlanaNeural",
+      "content_status": "source_reviewed",
+      "dynamic_information": false,
+      "source_candidates_unchecked": [
+        "https://whc.unesco.org/en/list/356"
+      ],
+      "sources_checked": [
+        "https://whc.unesco.org/en/list/356"
+      ],
+      "gps_trigger": false,
+      "background_autoplay": false,
+      "editorial_lifecycle": "evergreen_source_reviewed",
+      "audio_path": "stories/audio/IST-P01.mp3"
+    }
+  ],
+  "content_status": "source_reviewed",
+  "kind": "stories"
+}

@@ -1,0 +1,61 @@
+{
+  "id": "IST-BLUE-MOSQUE-02",
+  "title": "Мраморный двор и фонтан",
+  "role": "main",
+  "narrations": {
+    "main": {
+      "text": "main.txt",
+      "status": "source_reviewed",
+      "words": 111,
+      "estimated_minutes": 0.9,
+      "audio": "audio/main.mp3",
+      "text_sha256": "0c02f0275ee6779ecd81c02d23ceede3dbcedd4f9e344d530895f20517c160ac"
+    },
+    "learn_more": {
+      "text": "learn_more.txt",
+      "status": "source_reviewed",
+      "words": 166,
+      "estimated_minutes": 1.3,
+      "audio": "audio/learn_more.mp3",
+      "text_sha256": "c3ea7940bd77211ab7e0989b44748ac3c33b18ea10232b582a5a062be2b32558"
+    }
+  },
+  "source_candidates_unchecked": [
+    "https://www.archnet.org/sites/2026",
+    "https://mapcarta.com/26240972/Map"
+  ],
+  "sources_checked": [
+    "https://www.archnet.org/sites/2026",
+    "https://mapcarta.com/26240972/Map"
+  ],
+  "factcheck_status": "source_reviewed_field_unverified",
+  "summary": "Пространство между городом и молитвенным залом.",
+  "where_to_listen": "Во внутреннем дворе, с открытым видом на портики, центральный фонтан и вход в мечеть.",
+  "location": {
+    "lng": 28.97624,
+    "lat": 41.00572,
+    "note": "Приблизительное положение объекта по плану; метка не указывает точку допуска или точную позицию внутри.",
+    "source": "https://www.archnet.org/sites/2026",
+    "precision": "approx_plan"
+  },
+  "map_note": {
+    "status": "B",
+    "description": "Приблизительное положение объекта по плану; метка не указывает точку допуска или точную позицию внутри.",
+    "source": "https://www.archnet.org/sites/2026"
+  },
+  "media": {
+    "photo": {
+      "source_url": "https://commons.wikimedia.org/wiki/File:Blue_Mosque_%28Sultan_Ahmet_Camii%29_shadirvan_DSCF4578.jpg",
+      "source_filename": "Blue_Mosque_(Sultan_Ahmet_Camii)_shadirvan_DSCF4578.jpg",
+      "download_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Blue_Mosque_%28Sultan_Ahmet_Camii%29_shadirvan_DSCF4578.jpg",
+      "accuracy_note": "Фонтан в центре двора.",
+      "author": "R Prazeres",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "credit": "R Prazeres — «Blue Mosque (Sultan Ahmet Camii) shadirvan DSCF4578.jpg», Wikimedia Commons, CC BY-SA 4.0",
+      "attribution_status": "verified",
+      "path": "content/countries/turkey/cities/istanbul/attractions/blue-mosque/points/IST-BLUE-MOSQUE-02/photo.jpg",
+      "review_status": "candidate"
+    }
+  }
+}

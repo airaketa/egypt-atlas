@@ -1,0 +1,61 @@
+{
+  "id": "IST-BASILICA-CISTERN-03",
+  "title": "Медуза Горгона",
+  "role": "main",
+  "narrations": {
+    "main": {
+      "text": "main.txt",
+      "status": "source_reviewed",
+      "words": 115,
+      "estimated_minutes": 0.9,
+      "audio": "audio/main.mp3",
+      "text_sha256": "0828dd51478b0e02a3c203ff5f58dfbac438ac058cf21025a7be2ed3325a32f7"
+    },
+    "learn_more": {
+      "text": "learn_more.txt",
+      "status": "source_reviewed",
+      "words": 178,
+      "estimated_minutes": 1.4,
+      "audio": "audio/learn_more.mp3",
+      "text_sha256": "c28a02eabcc9e299a8b4c8b2aa87c6100aa04d93ddde54aca07236e771b7b5a4"
+    }
+  },
+  "source_candidates_unchecked": [
+    "https://yerebatansarnici.gov.tr/en/history/",
+    "https://www.icvb.org.tr/wp-content/uploads/2020/07/Visitor-Guide-2024_dijital.pdf#page=10"
+  ],
+  "sources_checked": [
+    "https://yerebatansarnici.gov.tr/en/history/",
+    "https://www.icvb.org.tr/wp-content/uploads/2020/07/Visitor-Guide-2024_dijital.pdf#page=10"
+  ],
+  "factcheck_status": "source_reviewed_field_unverified",
+  "summary": "Античные скульптурные блоки, вторично использованные в фундаменте опор.",
+  "where_to_listen": "У двух резных каменных голов в основании колонн, если их площадка открыта.",
+  "location": {
+    "lng": 28.97758,
+    "lat": 41.00825,
+    "note": "Общая ориентировочная метка в дальнем секторе цистерны; местоположение скульптур искать по ориентиру и указателям, не посредством GPS.",
+    "source": "https://www.icvb.org.tr/wp-content/uploads/2020/07/Visitor-Guide-2024_dijital.pdf#page=10",
+    "precision": "approx_plan"
+  },
+  "map_note": {
+    "status": "B",
+    "description": "Общая ориентировочная метка в дальнем секторе цистерны; местоположение скульптур искать по ориентиру и указателям, не посредством GPS.",
+    "source": "https://www.icvb.org.tr/wp-content/uploads/2020/07/Visitor-Guide-2024_dijital.pdf#page=10"
+  },
+  "media": {
+    "photo": {
+      "source_url": "https://commons.wikimedia.org/wiki/File:Medusa_head_in_Basilica_Cistern.jpg",
+      "source_filename": "Medusa_head_in_Basilica_Cistern.jpg",
+      "download_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Medusa_head_in_Basilica_Cistern.jpg",
+      "accuracy_note": "Одна из подлинных голов Медузы; не обе головы вместе.",
+      "author": "Nan Palmero",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "credit": "Nan Palmero — «Medusa head in Basilica Cistern.jpg», Wikimedia Commons, CC BY 2.0",
+      "attribution_status": "verified",
+      "path": "content/countries/turkey/cities/istanbul/attractions/basilica-cistern/points/IST-BASILICA-CISTERN-03/photo.jpg",
+      "review_status": "candidate"
+    }
+  }
+}

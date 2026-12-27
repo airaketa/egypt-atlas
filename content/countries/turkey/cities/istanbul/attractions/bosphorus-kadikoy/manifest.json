@@ -1,0 +1,112 @@
+{
+  "schema_version": 1,
+  "id": "bosphorus-kadikoy",
+  "title": "Паром по Босфору и Кадыкёй",
+  "summary": "Переправа к азиатскому берегу, исторический рынок, бронзовый бык и набережная Моды.",
+  "city_id": "istanbul",
+  "country_id": "turkey",
+  "full_program": "programs/full.json",
+  "must_see_program": "programs/must-see.json",
+  "content_status": "source_reviewed",
+  "factcheck_status": "source_reviewed_field_unverified",
+  "points": [
+    {
+      "id": "IST-BOSPHORUS-KADIKOY-01",
+      "title": "Паром и Босфор",
+      "meta": "points/IST-BOSPHORUS-KADIKOY-01/meta.json"
+    },
+    {
+      "id": "IST-BOSPHORUS-KADIKOY-02",
+      "title": "Исторический рынок Кадыкёя",
+      "meta": "points/IST-BOSPHORUS-KADIKOY-02/meta.json"
+    },
+    {
+      "id": "IST-BOSPHORUS-KADIKOY-03",
+      "title": "Бык на площади Алтыйол",
+      "meta": "points/IST-BOSPHORUS-KADIKOY-03/meta.json"
+    },
+    {
+      "id": "IST-BOSPHORUS-KADIKOY-04",
+      "title": "Мода и исторический причал",
+      "meta": "points/IST-BOSPHORUS-KADIKOY-04/meta.json"
+    }
+  ],
+  "main_points": 4,
+  "optional_continuation_points": 0,
+  "content_type": "attraction",
+  "map": {
+    "center": [
+      29.0236,
+      40.9879
+    ],
+    "zoom": 14,
+    "geoPoints": {
+      "IST-BOSPHORUS-KADIKOY-01": {
+        "lng": 29.0187,
+        "lat": 40.9909,
+        "note": "Маркер азиатского причала; не положение судна и не указание маршрута на воде.",
+        "source": "https://en.wikipedia.org/wiki/Kad%C4%B1k%C3%B6y_Ferry_Terminal",
+        "precision": "approx_plan"
+      },
+      "IST-BOSPHORUS-KADIKOY-02": {
+        "lng": 29.02526,
+        "lat": 40.99044,
+        "note": "Ориентир у одной из рыбных лавок на рыночной улице; не отдельное обязательное заведение.",
+        "source": "https://mapcarta.com/tr/N6809444185",
+        "precision": "approx_plan"
+      },
+      "IST-BOSPHORUS-KADIKOY-03": {
+        "lng": 29.029193,
+        "lat": 40.990472,
+        "note": "Ориентир скульптуры на площади.",
+        "source": "https://kulturenvanteri.com/asset/kadikoy-boga-heykeli",
+        "precision": "approx_plan"
+      },
+      "IST-BOSPHORUS-KADIKOY-04": {
+        "lng": 29.02506,
+        "lat": 40.97895,
+        "note": "Приблизительный центр здания причала, не направление движения по берегу.",
+        "source": "https://www.wikidata.org/wiki/Q114871544",
+        "precision": "approx_plan"
+      }
+    },
+    "image": "content/countries/turkey/cities/istanbul/attractions/bosphorus-kadikoy/map-plan.svg",
+    "source": "https://www.openstreetmap.org/copyright",
+    "note": "Схема показывает порядок рассказов, а не физический маршрут. Метки внутри комплексов приблизительны; пользуйтесь указателями и безопасными доступными проходами.",
+    "points": {
+      "IST-BOSPHORUS-KADIKOY-01": {
+        "x": 16.67,
+        "y": 24.39
+      },
+      "IST-BOSPHORUS-KADIKOY-02": {
+        "x": 50.0,
+        "y": 24.39
+      },
+      "IST-BOSPHORUS-KADIKOY-03": {
+        "x": 83.33,
+        "y": 24.39
+      },
+      "IST-BOSPHORUS-KADIKOY-04": {
+        "x": 16.67,
+        "y": 59.76
+      }
+    },
+    "venueLabel": "Паром по Босфору и Кадыкёй",
+    "planKind": "ordered_route",
+    "defaultView": "live",
+    "geoCount": 4,
+    "navBounds": [
+      [
+        29.014535,
+        40.975806
+      ],
+      [
+        29.033358,
+        40.994044
+      ]
+    ],
+    "navPaddingMeters": 350,
+    "nearbyRadiusMeters": 450,
+    "archive": "content/countries/turkey/cities/istanbul/attractions/bosphorus-kadikoy/map.pmtiles"
+  }
+}

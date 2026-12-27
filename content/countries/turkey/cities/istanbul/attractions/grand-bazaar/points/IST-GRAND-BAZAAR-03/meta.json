@@ -1,0 +1,62 @@
+{
+  "id": "IST-GRAND-BAZAAR-03",
+  "title": "Сандал-бедестен",
+  "role": "main",
+  "narrations": {
+    "main": {
+      "text": "main.txt",
+      "status": "source_reviewed",
+      "words": 111,
+      "estimated_minutes": 0.9,
+      "audio": "audio/main.mp3",
+      "text_sha256": "839a64c7aa1b32bbb15b0423697482d89f3c15b513149ea54691fa3db6d932f0"
+    },
+    "learn_more": {
+      "text": "learn_more.txt",
+      "status": "source_reviewed",
+      "words": 154,
+      "estimated_minutes": 1.2,
+      "audio": "audio/learn_more.mp3",
+      "text_sha256": "ab33415b2b0cfea7a651bf73589bbfc0766dbe6f9183e3c277f1fcb945ebceb8"
+    }
+  },
+  "source_candidates_unchecked": [
+    "https://islamansiklopedisi.org.tr/buyuk-carsi--istanbul",
+    "https://istanbul.ktb.gov.tr/TR-276803/carsilar-bedestenler.html",
+    "https://goturkiye.com/istanbul/grand-bazaar"
+  ],
+  "sources_checked": [
+    "https://islamansiklopedisi.org.tr/buyuk-carsi--istanbul",
+    "https://istanbul.ktb.gov.tr/TR-276803/carsilar-bedestenler.html",
+    "https://goturkiye.com/istanbul/grand-bazaar"
+  ],
+  "factcheck_status": "source_reviewed_field_unverified",
+  "summary": "Второе ядро крытого комплекса и память о торговле тканями.",
+  "where_to_listen": "У Sandal Bedesteni, если доступен; можно слушать в любом проходе восточной части базара.",
+  "location": {
+    "lng": 28.96959,
+    "lat": 41.01038,
+    "note": "Ориентир на местности по положению исторического объекта; не точка входа и не навигация по комнатам.",
+    "source": "https://commons.wikimedia.org/wiki/Category:Sandal_Bedesten",
+    "precision": "approx_plan"
+  },
+  "map_note": {
+    "status": "B",
+    "description": "Ориентир на местности по положению исторического объекта; не точка входа и не навигация по комнатам.",
+    "source": "https://commons.wikimedia.org/wiki/Category:Sandal_Bedesten"
+  },
+  "media": {
+    "photo": {
+      "source_url": "https://commons.wikimedia.org/wiki/File:Sandal_Bedesten_DSCF1148.jpg",
+      "source_filename": "Sandal Bedesten DSCF1148.jpg",
+      "download_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Sandal_Bedesten_DSCF1148.jpg",
+      "accuracy_note": "Интерьер исторического Сандал-бедестена, по каталогу Wikimedia Commons.",
+      "author": "Robert Prazeres",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "credit": "Robert Prazeres / Wikimedia Commons — CC BY-SA 4.0",
+      "path": "content/countries/turkey/cities/istanbul/attractions/grand-bazaar/points/IST-GRAND-BAZAAR-03/photo.jpg",
+      "review_status": "candidate"
+    }
+  }
+}

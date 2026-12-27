@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "id": "spice-bazaar",
+  "title": "Египетский базар и Новая мечеть",
+  "summary": "Крытый рынок Эминёню: от османской торговли пряностями до благотворительного ансамбля Новой мечети у Золотого Рога.",
+  "city_id": "istanbul",
+  "country_id": "turkey",
+  "full_program": "programs/full.json",
+  "must_see_program": "programs/must-see.json",
+  "content_status": "source_reviewed",
+  "factcheck_status": "source_reviewed_field_unverified",
+  "points": [
+    {
+      "id": "IST-SPICE-BAZAAR-01",
+      "title": "Вход на Египетский базар",
+      "meta": "points/IST-SPICE-BAZAAR-01/meta.json"
+    },
+    {
+      "id": "IST-SPICE-BAZAAR-02",
+      "title": "Пряности, прилавки и своды",
+      "meta": "points/IST-SPICE-BAZAAR-02/meta.json"
+    },
+    {
+      "id": "IST-SPICE-BAZAAR-03",
+      "title": "Новая мечеть — Yeni Cami",
+      "meta": "points/IST-SPICE-BAZAAR-03/meta.json"
+    }
+  ],
+  "main_points": 3,
+  "optional_continuation_points": 0,
+  "content_type": "attraction",
+  "map": {
+    "center": [
+      28.9707,
+      41.0168
+    ],
+    "zoom": 17,
+    "geoPoints": {
+      "IST-SPICE-BAZAAR-01": {
+        "lng": 28.97037,
+        "lat": 41.0165,
+        "note": "Ориентир на местности по положению исторического объекта; не точка входа и не навигация по комнатам.",
+        "source": "https://commons.wikimedia.org/wiki/Category:Spice_Bazaar_-_Has%C4%B1rc%C4%B1lar_Gate",
+        "precision": "approx_plan"
+      },
+      "IST-SPICE-BAZAAR-02": {
+        "lng": 28.97087,
+        "lat": 41.01686,
+        "note": "Внутренний ориентир в районе крытого рынка, не конкретная лавка или поворот.",
+        "source": "https://commons.wikimedia.org/wiki/Category:Spice_Bazaar,_Istanbul",
+        "precision": "approx_plan"
+      },
+      "IST-SPICE-BAZAAR-03": {
+        "lng": 28.972,
+        "lat": 41.01696,
+        "note": "Ориентир на местности по положению исторического объекта; не точка входа и не навигация по комнатам.",
+        "source": "https://commons.wikimedia.org/wiki/New_Mosque_in_Istanbul",
+        "precision": "approx_plan"
+      }
+    },
+    "image": "content/countries/turkey/cities/istanbul/attractions/spice-bazaar/map-plan.svg",
+    "source": "https://www.openstreetmap.org/copyright",
+    "note": "Схема показывает порядок рассказов, а не физический маршрут. Метки внутри комплексов приблизительны; пользуйтесь указателями и безопасными доступными проходами.",
+    "points": {
+      "IST-SPICE-BAZAAR-01": {
+        "x": 16.67,
+        "y": 37.74
+      },
+      "IST-SPICE-BAZAAR-02": {
+        "x": 50.0,
+        "y": 37.74
+      },
+      "IST-SPICE-BAZAAR-03": {
+        "x": 83.33,
+        "y": 37.74
+      }
+    },
+    "venueLabel": "Египетский базар и Новая мечеть",
+    "planKind": "ordered_route",
+    "defaultView": "live",
+    "geoCount": 3,
+    "navBounds": [
+      [
+        28.966203,
+        41.013356
+      ],
+      [
+        28.976167,
+        41.020104
+      ]
+    ],
+    "navPaddingMeters": 350,
+    "nearbyRadiusMeters": 450,
+    "archive": "content/countries/turkey/cities/istanbul/attractions/spice-bazaar/map.pmtiles"
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "id": "IST-DOLMABAHCE-04",
+  "title": "Гарем и комната Ататюрка",
+  "role": "main",
+  "narrations": {
+    "main": {
+      "text": "main.txt",
+      "status": "source_reviewed",
+      "words": 112,
+      "estimated_minutes": 0.9,
+      "audio": "audio/main.mp3",
+      "text_sha256": "e0874e947f514143cc273f7c68133a1714b538d19d97fcbada283f9bebac2be1"
+    },
+    "learn_more": {
+      "text": "learn_more.txt",
+      "status": "source_reviewed",
+      "words": 171,
+      "estimated_minutes": 1.3,
+      "audio": "audio/learn_more.mp3",
+      "text_sha256": "4f77c7d928c788333adba0abb42f3b7ce5d237237f1e08ae8feebb4443ecee63"
+    }
+  },
+  "source_candidates_unchecked": [
+    "https://www.millisaraylar.gov.tr/Lokasyon/3/Dolmabahce-Sarayi?culture=en",
+    "https://panel.millisaraylar.gov.tr/uploads/faaliyetRaporlari/0f4701df-2eef-4626-84bb-ef62107b1552.pdf#page=8"
+  ],
+  "sources_checked": [
+    "https://www.millisaraylar.gov.tr/Lokasyon/3/Dolmabahce-Sarayi?culture=en",
+    "https://panel.millisaraylar.gov.tr/uploads/faaliyetRaporlari/0f4701df-2eef-4626-84bb-ef62107b1552.pdf#page=8"
+  ],
+  "factcheck_status": "source_reviewed_field_unverified",
+  "summary": "Дворец после падения империи: пребывание и смерть первого президента Турции.",
+  "where_to_listen": "В личных покоях дворца, если помещение доступно в вашем маршруте; перед комнатой Ататюрка соблюдай порядок посещения.",
+  "location": {
+    "lng": 28.9994,
+    "lat": 41.0398,
+    "note": "Условное положение северо-восточной части корпуса; координаты конкретной комнаты не верифицированы.",
+    "source": "https://commons.wikimedia.org/wiki/Category:Dolmabah%C3%A7e_Palace",
+    "precision": "approx_plan"
+  },
+  "map_note": {
+    "status": "B",
+    "description": "Условное положение северо-восточной части корпуса; координаты конкретной комнаты не верифицированы.",
+    "source": "https://commons.wikimedia.org/wiki/Category:Dolmabah%C3%A7e_Palace"
+  },
+  "media": {
+    "photo": {
+      "source_url": "https://commons.wikimedia.org/wiki/File:Ataturk_deathbed_Dolmabahce_March_2008pano.jpg",
+      "source_filename": "Ataturk deathbed Dolmabahce March 2008pano.jpg",
+      "download_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Ataturk_deathbed_Dolmabahce_March_2008pano.jpg",
+      "accuracy_note": "Вид объекта; не гарантирует точного совпадения с местом прослушивания. Gryffindor, CC BY-SA 4.0. https://creativecommons.org/licenses/by-sa/4.0/",
+      "author": "Gryffindor",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "credit": "Gryffindor / Wikimedia Commons / CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Ataturk_deathbed_Dolmabahce_March_2008pano.jpg",
+      "path": "content/countries/turkey/cities/istanbul/attractions/dolmabahce/points/IST-DOLMABAHCE-04/photo.jpg",
+      "review_status": "candidate"
+    }
+  }
+}

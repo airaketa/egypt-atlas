@@ -1,0 +1,62 @@
+{
+  "id": "IST-TOPKAPI-PALACE-01",
+  "title": "Императорские ворота и первый двор",
+  "role": "main",
+  "narrations": {
+    "main": {
+      "text": "main.txt",
+      "status": "source_reviewed",
+      "words": 114,
+      "estimated_minutes": 0.9,
+      "audio": "audio/main.mp3",
+      "text_sha256": "0b40623ae53b44a4f7500e0c91f8bd7f75028626cd8d8aa1b0a86e5b99833326"
+    },
+    "learn_more": {
+      "text": "learn_more.txt",
+      "status": "source_reviewed",
+      "words": 147,
+      "estimated_minutes": 1.1,
+      "audio": "audio/learn_more.mp3",
+      "text_sha256": "aa1ad6808bc4515a46e9c5146cb1e716b89850869f42d74b866fc8c42bf58252"
+    }
+  },
+  "source_candidates_unchecked": [
+    "https://www.millisaraylar.gov.tr/Lokasyon/2/Topkapi-Sarayi?culture=en",
+    "https://www.ktb.gov.tr/EN-113764/topkapi-palace.html",
+    "https://muze.gov.tr/s3/MysFileLibrary/I%CC%87stanbul%20Topkap%C4%B1_ENG-8c785668-cb5a-4918-bcc9-fda1eefbcd07.pdf"
+  ],
+  "sources_checked": [
+    "https://www.millisaraylar.gov.tr/Lokasyon/2/Topkapi-Sarayi?culture=en",
+    "https://www.ktb.gov.tr/EN-113764/topkapi-palace.html",
+    "https://muze.gov.tr/s3/MysFileLibrary/I%CC%87stanbul%20Topkap%C4%B1_ENG-8c785668-cb5a-4918-bcc9-fda1eefbcd07.pdf"
+  ],
+  "factcheck_status": "source_reviewed_field_unverified",
+  "summary": "Первый порог между городом и султанской резиденцией.",
+  "where_to_listen": "Перед Баб-ы Хюмаюн или сразу за ними, если проход доступен.",
+  "location": {
+    "lng": 28.98147,
+    "lat": 41.00861,
+    "note": "Ориентир на местности по положению исторического объекта; не точка входа и не навигация по комнатам.",
+    "source": "https://commons.wikimedia.org/wiki/Category:Imperial_Gate_(Topkap%C4%B1_Palace)",
+    "precision": "approx_plan"
+  },
+  "map_note": {
+    "status": "B",
+    "description": "Ориентир на местности по положению исторического объекта; не точка входа и не навигация по комнатам.",
+    "source": "https://commons.wikimedia.org/wiki/Category:Imperial_Gate_(Topkap%C4%B1_Palace)"
+  },
+  "media": {
+    "photo": {
+      "source_url": "https://commons.wikimedia.org/wiki/File:Imperial_Gate_(Topkap%C4%B1_Palace)_Istanbul.jpg",
+      "source_filename": "Imperial Gate (Topkapı Palace) Istanbul.jpg",
+      "download_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Imperial_Gate_(Topkap%C4%B1_Palace)_Istanbul.jpg",
+      "accuracy_note": "Внешний вид главных императорских ворот со стороны площади.",
+      "author": "Agentakt",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "credit": "Agentakt / Wikimedia Commons — CC BY-SA 4.0",
+      "path": "content/countries/turkey/cities/istanbul/attractions/topkapi-palace/points/IST-TOPKAPI-PALACE-01/photo.jpg",
+      "review_status": "candidate"
+    }
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "id": "galata",
+  "title": "Галата и Галатская башня",
+  "summary": "От рыбаков на Галатском мосту к торговому Каракёю и генуэзской башне над Золотым Рогом.",
+  "city_id": "istanbul",
+  "country_id": "turkey",
+  "full_program": "programs/full.json",
+  "must_see_program": "programs/must-see.json",
+  "content_status": "source_reviewed",
+  "factcheck_status": "source_reviewed_field_unverified",
+  "points": [
+    {
+      "id": "IST-GALATA-01",
+      "title": "Галатский мост",
+      "meta": "points/IST-GALATA-01/meta.json"
+    },
+    {
+      "id": "IST-GALATA-02",
+      "title": "Каракёй и исторический Тюнель",
+      "meta": "points/IST-GALATA-02/meta.json"
+    },
+    {
+      "id": "IST-GALATA-03",
+      "title": "Галатская башня",
+      "meta": "points/IST-GALATA-03/meta.json"
+    }
+  ],
+  "main_points": 3,
+  "optional_continuation_points": 0,
+  "content_type": "attraction",
+  "map": {
+    "center": [
+      28.974,
+      41.0236
+    ],
+    "zoom": 16,
+    "geoPoints": {
+      "IST-GALATA-01": {
+        "lng": 28.973876,
+        "lat": 41.020654,
+        "note": "Координаты места съемки на мосту из метаданных Commons.",
+        "source": "https://commons.wikimedia.org/wiki/File:Fishermen_on_Galata_Bridge.JPG",
+        "precision": "photo_viewpoint"
+      },
+      "IST-GALATA-02": {
+        "lng": 28.9739,
+        "lat": 41.0228,
+        "note": "Положение нижней станции, не точный вход.",
+        "source": "https://en.wikipedia.org/wiki/Karak%C3%B6y_(T%C3%BCnel)",
+        "precision": "approx_plan"
+      },
+      "IST-GALATA-03": {
+        "lng": 28.974156,
+        "lat": 41.025656,
+        "note": "Центр сооружения, не вход или смотровая площадка.",
+        "source": "https://en.wikipedia.org/wiki/Galata_Tower",
+        "precision": "approx_plan"
+      }
+    },
+    "image": "content/countries/turkey/cities/istanbul/attractions/galata/map-plan.svg",
+    "source": "https://www.openstreetmap.org/copyright",
+    "note": "Схема показывает порядок рассказов, а не физический маршрут. Метки внутри комплексов приблизительны; пользуйтесь указателями и безопасными доступными проходами.",
+    "points": {
+      "IST-GALATA-01": {
+        "x": 16.67,
+        "y": 37.74
+      },
+      "IST-GALATA-02": {
+        "x": 50.0,
+        "y": 37.74
+      },
+      "IST-GALATA-03": {
+        "x": 83.33,
+        "y": 37.74
+      }
+    },
+    "venueLabel": "Галата и Галатская башня",
+    "planKind": "ordered_route",
+    "defaultView": "live",
+    "geoCount": 3,
+    "navBounds": [
+      [
+        28.969709,
+        41.01751
+      ],
+      [
+        28.978323,
+        41.0288
+      ]
+    ],
+    "navPaddingMeters": 350,
+    "nearbyRadiusMeters": 450,
+    "archive": "content/countries/turkey/cities/istanbul/attractions/galata/map.pmtiles"
+  }
+}

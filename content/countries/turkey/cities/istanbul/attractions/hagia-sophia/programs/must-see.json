@@ -1,0 +1,15 @@
+{
+  "id": "hagia-sophia-must-see",
+  "title": "Главное · Must-see",
+  "validation": "editorial_selection_not_route_verified",
+  "estimated_narration_minutes": 3.5,
+  "editorial_notes": "Порядок рассказов предложен редакционно. Внутренние проходы и доступ к зонам не проверялись на месте.",
+  "important": "Не гарантирует доступность, физический маршрут или время переходов.",
+  "ordered_point_ids": [
+    "IST-HAGIA-SOPHIA-01",
+    "IST-HAGIA-SOPHIA-02",
+    "IST-HAGIA-SOPHIA-03",
+    "IST-HAGIA-SOPHIA-05"
+  ],
+  "optional_point_ids": []
+}

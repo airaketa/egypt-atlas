@@ -1,0 +1,60 @@
+{
+  "id": "IST-FENER-BALAT-02",
+  "title": "Красная школа Фенера",
+  "role": "main",
+  "narrations": {
+    "main": {
+      "text": "main.txt",
+      "status": "source_reviewed",
+      "words": 112,
+      "estimated_minutes": 0.9,
+      "audio": "audio/main.mp3",
+      "text_sha256": "1470f385eb2f0c0d3f58935538d3546125ddb209a6466b007fcb7b98fdc8035c"
+    },
+    "learn_more": {
+      "text": "learn_more.txt",
+      "status": "source_reviewed",
+      "words": 154,
+      "estimated_minutes": 1.2,
+      "audio": "audio/learn_more.mp3",
+      "text_sha256": "51c29e68b34d6953c83e5dca0883dc64a9477b9b4ce17af91a6fe33dee107bdf"
+    }
+  },
+  "source_candidates_unchecked": [
+    "https://kulturelmiras.ibb.istanbul/wp-content/uploads/2021/03/Egitim-Yapilari.pdf",
+    "https://istanbulseninhaber.ibb.istanbul/haber-detay/balat-sokaklarinda-tarihi-bir-yolculuk"
+  ],
+  "sources_checked": [
+    "https://kulturelmiras.ibb.istanbul/wp-content/uploads/2021/03/Egitim-Yapilari.pdf",
+    "https://istanbulseninhaber.ibb.istanbul/haber-detay/balat-sokaklarinda-tarihi-bir-yolculuk"
+  ],
+  "factcheck_status": "source_reviewed_field_unverified",
+  "summary": "Не готический храм, а историческое греческое учебное заведение.",
+  "where_to_listen": "На общедоступной улице, откуда виден краснокирпичный корпус школы.",
+  "location": {
+    "lng": 28.94939,
+    "lat": 41.02929,
+    "note": "Центр здания по OpenStreetMap; точку на улице для обзора выбирайте на месте.",
+    "source": "https://mapcarta.com/W708006751",
+    "precision": "approx_plan"
+  },
+  "map_note": {
+    "status": "B",
+    "description": "Центр здания по OpenStreetMap; точку на улице для обзора выбирайте на месте.",
+    "source": "https://mapcarta.com/W708006751"
+  },
+  "media": {
+    "photo": {
+      "source_url": "https://commons.wikimedia.org/wiki/File:Phanar_Greek_Orthodox_College_-_Main_facade.jpg",
+      "source_filename": "Phanar Greek Orthodox College - Main facade.jpg",
+      "download_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Phanar_Greek_Orthodox_College_-_Main_facade.jpg",
+      "accuracy_note": "Вид объекта; не гарантирует точного совпадения с местом прослушивания. Canercangul, CC BY-SA 4.0. https://creativecommons.org/licenses/by-sa/4.0/",
+      "author": "Canercangul",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "credit": "Canercangul / Wikimedia Commons / CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Phanar_Greek_Orthodox_College_-_Main_facade.jpg",
+      "path": "content/countries/turkey/cities/istanbul/attractions/fener-balat/points/IST-FENER-BALAT-02/photo.jpg",
+      "review_status": "candidate"
+    }
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "id": "istiklal-taksim",
+  "title": "Истикляль и Таксим",
+  "summary": "Главная прогулочная улица Бейоглу, пассажи Перы, красный трамвай и площадь Турецкой Республики.",
+  "city_id": "istanbul",
+  "country_id": "turkey",
+  "full_program": "programs/full.json",
+  "must_see_program": "programs/must-see.json",
+  "content_status": "source_reviewed",
+  "factcheck_status": "source_reviewed_field_unverified",
+  "points": [
+    {
+      "id": "IST-ISTIKLAL-TAKSIM-01",
+      "title": "Улица Истикляль и красный трамвай",
+      "meta": "points/IST-ISTIKLAL-TAKSIM-01/meta.json"
+    },
+    {
+      "id": "IST-ISTIKLAL-TAKSIM-02",
+      "title": "Цветочный пассаж",
+      "meta": "points/IST-ISTIKLAL-TAKSIM-02/meta.json"
+    },
+    {
+      "id": "IST-ISTIKLAL-TAKSIM-03",
+      "title": "Площадь Таксим и памятник Республике",
+      "meta": "points/IST-ISTIKLAL-TAKSIM-03/meta.json"
+    }
+  ],
+  "main_points": 3,
+  "optional_continuation_points": 0,
+  "content_type": "attraction",
+  "map": {
+    "center": [
+      28.981,
+      41.0336
+    ],
+    "zoom": 16,
+    "geoPoints": {
+      "IST-ISTIKLAL-TAKSIM-01": {
+        "lng": 28.9764,
+        "lat": 41.032501,
+        "note": "Ориентир у церкви Святого Антония; слушать на пешеходной улице, не внутри церкви.",
+        "source": "https://www.latlong.net/place/the-church-of-st-anthony-of-padua-istanbul-turkey-29096.html",
+        "precision": "approx_plan"
+      },
+      "IST-ISTIKLAL-TAKSIM-02": {
+        "lng": 28.97792,
+        "lat": 41.0341,
+        "note": "Ориентир входного участка пассажа.",
+        "source": "https://mapcarta.com/N5602054323",
+        "precision": "approx_plan"
+      },
+      "IST-ISTIKLAL-TAKSIM-03": {
+        "lng": 28.985,
+        "lat": 41.03694,
+        "note": "Координаты монумента, не проходов через площадь.",
+        "source": "https://en.wikipedia.org/wiki/Republic_Monument",
+        "precision": "approx_plan"
+      }
+    },
+    "image": "content/countries/turkey/cities/istanbul/attractions/istiklal-taksim/map-plan.svg",
+    "source": "https://www.openstreetmap.org/copyright",
+    "note": "Схема показывает порядок рассказов, а не физический маршрут. Метки внутри комплексов приблизительны; пользуйтесь указателями и безопасными доступными проходами.",
+    "points": {
+      "IST-ISTIKLAL-TAKSIM-01": {
+        "x": 16.67,
+        "y": 37.74
+      },
+      "IST-ISTIKLAL-TAKSIM-02": {
+        "x": 50.0,
+        "y": 37.74
+      },
+      "IST-ISTIKLAL-TAKSIM-03": {
+        "x": 83.33,
+        "y": 37.74
+      }
+    },
+    "venueLabel": "Истикляль и Таксим",
+    "planKind": "ordered_route",
+    "defaultView": "live",
+    "geoCount": 3,
+    "navBounds": [
+      [
+        28.972232,
+        41.029357
+      ],
+      [
+        28.989168,
+        41.040084
+      ]
+    ],
+    "navPaddingMeters": 350,
+    "nearbyRadiusMeters": 450,
+    "archive": "content/countries/turkey/cities/istanbul/attractions/istiklal-taksim/map.pmtiles"
+  }
+}

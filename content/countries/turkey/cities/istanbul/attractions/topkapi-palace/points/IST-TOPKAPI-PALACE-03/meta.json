@@ -1,0 +1,62 @@
+{
+  "id": "IST-TOPKAPI-PALACE-03",
+  "title": "Дворцовые кухни",
+  "role": "main",
+  "narrations": {
+    "main": {
+      "text": "main.txt",
+      "status": "source_reviewed",
+      "words": 118,
+      "estimated_minutes": 0.9,
+      "audio": "audio/main.mp3",
+      "text_sha256": "706efee4e7e686258e9eae524110241651a1c1f02e1bd779fbd5be1863e447ff"
+    },
+    "learn_more": {
+      "text": "learn_more.txt",
+      "status": "source_reviewed",
+      "words": 153,
+      "estimated_minutes": 1.2,
+      "audio": "audio/learn_more.mp3",
+      "text_sha256": "b6b64128c2c8e186b0f2517eb771db0f6edd534ec4f2a6d0be01b39097286f88"
+    }
+  },
+  "source_candidates_unchecked": [
+    "https://www.ktb.gov.tr/EN-113764/topkapi-palace.html",
+    "https://www.archnet.org/sites/10491",
+    "https://next.archnet.org/sites/10503"
+  ],
+  "sources_checked": [
+    "https://www.ktb.gov.tr/EN-113764/topkapi-palace.html",
+    "https://www.archnet.org/sites/10491",
+    "https://next.archnet.org/sites/10503"
+  ],
+  "factcheck_status": "source_reviewed_field_unverified",
+  "summary": "Питание большого двора было настоящей системой снабжения.",
+  "where_to_listen": "Во втором дворе, рядом с комплексом кухонь и характерными дымовыми трубами.",
+  "location": {
+    "lng": 28.98473,
+    "lat": 41.01214,
+    "note": "Ориентир на местности по положению исторического объекта; не точка входа и не навигация по комнатам.",
+    "source": "https://commons.wikimedia.org/wiki/Category:Palace_kitchens_(Topkap%C4%B1_Palace)",
+    "precision": "approx_plan"
+  },
+  "map_note": {
+    "status": "B",
+    "description": "Ориентир на местности по положению исторического объекта; не точка входа и не навигация по комнатам.",
+    "source": "https://commons.wikimedia.org/wiki/Category:Palace_kitchens_(Topkap%C4%B1_Palace)"
+  },
+  "media": {
+    "photo": {
+      "source_url": "https://commons.wikimedia.org/wiki/File:Topkap%C4%B1Kitchen.jpg",
+      "source_filename": "TopkapıKitchen.jpg",
+      "download_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Topkap%C4%B1Kitchen.jpg",
+      "accuracy_note": "Дворцовые кухни, внешний вид с соседнего участка двора.",
+      "author": "Metuboy",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "credit": "Metuboy / Wikimedia Commons — CC BY-SA 4.0",
+      "path": "content/countries/turkey/cities/istanbul/attractions/topkapi-palace/points/IST-TOPKAPI-PALACE-03/photo.jpg",
+      "review_status": "candidate"
+    }
+  }
+}

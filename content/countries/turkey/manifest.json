@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "id": "turkey-common",
+  "scope": "country",
+  "country_id": "turkey",
+  "title": "Турция · общий контент",
+  "language": "ru",
+  "revision": "istanbul-2026-12-27-source-v1",
+  "type": "content-only",
+  "install_policy": "shared_dependency_install_once",
+  "gps_optional": true,
+  "hero": {
+    "palette": [
+      "#1B3442",
+      "#38616D",
+      "#AD745B"
+    ],
+    "art": "hero-bosphorus.svg"
+  },
+  "theme": {
+    "ink": "#222F37",
+    "muted": "#62727B",
+    "paper": "#F4F1EB",
+    "surface": "#FFFDF8",
+    "line": "#D8D8D1",
+    "primary": "#235B6C",
+    "primary_alt": "#367F8C",
+    "soft": "#DCE9E9",
+    "accent": "#B96545",
+    "sand": "#EBD9C4",
+    "map": {
+      "background": "#F3EFE6",
+      "earth": "#F3EFE6",
+      "landcover": "#E6E4DA",
+      "landuse": "#E8E4DB",
+      "sand": "#E9D4AC",
+      "barren": "#E2D8C4",
+      "urban": "#E7E3DC",
+      "farmland": "#BAC99B",
+      "forest": "#7C9E85",
+      "grass": "#A7C09B",
+      "scrub": "#B2BC9E",
+      "park": "#9CC5A1",
+      "wetland": "#91B9AD",
+      "glacier": "#F4F7F8",
+      "aerodrome": "#D9DEDC",
+      "water": "#6F9FBC",
+      "building": "#DAD9D1",
+      "building_outline": "#B4B9B8",
+      "road_casing": "#D0AD81",
+      "road": "#FFFDF1",
+      "boundary": "#A47A68",
+      "poi": "#235B6C",
+      "marker": "#235B6C",
+      "marker_approximate": "#B96545",
+      "marker_secondary": "#A27846",
+      "route": "#367F8C"
+    }
+  },
+  "map": {
+    "center": [
+      35.2,
+      39.15
+    ],
+    "zoom": 4.9,
+    "minZoom": 4.2,
+    "maxZoom": 7,
+    "navBounds": [
+      [
+        25.5,
+        35.3
+      ],
+      [
+        45.1,
+        42.3
+      ]
+    ],
+    "archive": "content/countries/turkey/map.pmtiles"
+  },
+  "cities": [
+    {
+      "id": "istanbul",
+      "title": "Стамбул",
+      "package_id": "turkey-istanbul"
+    }
+  ],
+  "factcheck_status": "source_reviewed_field_unverified",
+  "editorial_policy": "evergreen_audio_only",
+  "stories": "stories/manifest.json",
+  "content_type": "country"
+}

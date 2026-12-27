@@ -1,0 +1,64 @@
+{
+  "id": "IST-TOPKAPI-PALACE-04",
+  "title": "Гарем: дом династии",
+  "role": "main",
+  "narrations": {
+    "main": {
+      "text": "main.txt",
+      "status": "source_reviewed",
+      "words": 113,
+      "estimated_minutes": 0.9,
+      "audio": "audio/main.mp3",
+      "text_sha256": "a3f38b6003c12b9916ab5206defaba078e1dd258bc55ba623f8789b4bbd624f9"
+    },
+    "learn_more": {
+      "text": "learn_more.txt",
+      "status": "source_reviewed",
+      "words": 149,
+      "estimated_minutes": 1.1,
+      "audio": "audio/learn_more.mp3",
+      "text_sha256": "8ab25f390a7eaf419c191e9ea0a60ad62b130f7b08c5b5160f5a0d50c4b2c138"
+    }
+  },
+  "source_candidates_unchecked": [
+    "https://www.millisaraylar.gov.tr/Lokasyon/2/Topkapi-Sarayi?culture=en",
+    "https://www.ktb.gov.tr/EN-113764/topkapi-palace.html",
+    "https://www.archnet.org/sites/10491",
+    "https://www.archnet.org/sites/10492"
+  ],
+  "sources_checked": [
+    "https://www.millisaraylar.gov.tr/Lokasyon/2/Topkapi-Sarayi?culture=en",
+    "https://www.ktb.gov.tr/EN-113764/topkapi-palace.html",
+    "https://www.archnet.org/sites/10491",
+    "https://www.archnet.org/sites/10492"
+  ],
+  "factcheck_status": "source_reviewed_field_unverified",
+  "summary": "Закрытый мир семьи султана и людей, обеспечивавших ее жизнь.",
+  "where_to_listen": "На пути из второго двора к доступной экскурсионной части гарема (следуйте музейным указателям), или в любом удобном месте гарема.",
+  "location": {
+    "lng": 28.98325,
+    "lat": 41.01285,
+    "note": "Геометка центра комплекса гарема, не действующий вход. Гарем связан со вторым и третьим дворами; доступ и направление устанавливаются музейными указателями. Порядок прослушивания тематический.",
+    "source": "https://commons.wikimedia.org/wiki/Category:Harem_(Topkap%C4%B1_Palace)",
+    "precision": "approx_plan"
+  },
+  "map_note": {
+    "status": "B",
+    "description": "Геометка центра комплекса гарема, не действующий вход. Гарем связан со вторым и третьим дворами; доступ и направление устанавливаются музейными указателями. Порядок прослушивания тематический.",
+    "source": "https://commons.wikimedia.org/wiki/Category:Harem_(Topkap%C4%B1_Palace)"
+  },
+  "media": {
+    "photo": {
+      "source_url": "https://commons.wikimedia.org/wiki/File:Interior_of_Harem_(Topkap%C4%B1_Palace)-2.jpg",
+      "source_filename": "Interior of Harem (Topkapı Palace)-2.jpg",
+      "download_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Interior_of_Harem_(Topkap%C4%B1_Palace)-2.jpg",
+      "accuracy_note": "Контекстный интерьер гарема, дверь возле бань султана и его матери; не точное место геометки.",
+      "author": "Yair Haklai",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "credit": "Yair Haklai / Wikimedia Commons — CC BY-SA 4.0",
+      "path": "content/countries/turkey/cities/istanbul/attractions/topkapi-palace/points/IST-TOPKAPI-PALACE-04/photo.jpg",
+      "review_status": "candidate"
+    }
+  }
+}

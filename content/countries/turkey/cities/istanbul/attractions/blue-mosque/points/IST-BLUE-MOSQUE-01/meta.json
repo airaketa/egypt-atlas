@@ -1,0 +1,63 @@
+{
+  "id": "IST-BLUE-MOSQUE-01",
+  "title": "Шесть минаретов",
+  "role": "main",
+  "narrations": {
+    "main": {
+      "text": "main.txt",
+      "status": "source_reviewed",
+      "words": 112,
+      "estimated_minutes": 0.9,
+      "audio": "audio/main.mp3",
+      "text_sha256": "946f13a5e718753af4b111f4dc1d7797dfab90409d7b4b9a4a96903022ab3816"
+    },
+    "learn_more": {
+      "text": "learn_more.txt",
+      "status": "source_reviewed",
+      "words": 152,
+      "estimated_minutes": 1.2,
+      "audio": "audio/learn_more.mp3",
+      "text_sha256": "ccb3d0257b5bfaee12b1dad3a0c348869f2b8ec07f93d3bd3480087aa7d42e1c"
+    }
+  },
+  "source_candidates_unchecked": [
+    "https://www.archnet.org/sites/2026",
+    "https://www.archnet.org/sites/2026?media_content_id=7791",
+    "https://mapcarta.com/26240972/Map"
+  ],
+  "sources_checked": [
+    "https://www.archnet.org/sites/2026",
+    "https://www.archnet.org/sites/2026?media_content_id=7791",
+    "https://mapcarta.com/26240972/Map"
+  ],
+  "factcheck_status": "source_reviewed_field_unverified",
+  "summary": "Внешний облик, история заказчика и архитектора.",
+  "where_to_listen": "С открытого пространства у мечети, откуда видна группа куполов и минаретов.",
+  "location": {
+    "lng": 28.9769,
+    "lat": 41.0065,
+    "note": "Приблизительное положение объекта по плану; метка не указывает точку допуска или точную позицию внутри.",
+    "source": "https://www.archnet.org/sites/2026",
+    "precision": "approx_plan"
+  },
+  "map_note": {
+    "status": "B",
+    "description": "Приблизительное положение объекта по плану; метка не указывает точку допуска или точную позицию внутри.",
+    "source": "https://www.archnet.org/sites/2026"
+  },
+  "media": {
+    "photo": {
+      "source_url": "https://commons.wikimedia.org/wiki/File:Turkey_%28Istanbul%29_Sultanahmet_Mosque_%28Blue_Mosque%29%2C_having_6_minarets_%2825457308960%29.jpg",
+      "source_filename": "Turkey_(Istanbul)_Sultanahmet_Mosque_(Blue_Mosque),_having_6_minarets_(25457308960).jpg",
+      "download_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Turkey_%28Istanbul%29_Sultanahmet_Mosque_%28Blue_Mosque%29%2C_having_6_minarets_%2825457308960%29.jpg",
+      "accuracy_note": "Общий внешний вид; ракурс изображения может отличаться.",
+      "author": "Güldem Üstün",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "credit": "Güldem Üstün — «Turkey (Istanbul) Sultanahmet Mosque (Blue Mosque), having 6 minarets (25457308960).jpg», Wikimedia Commons, CC BY 2.0",
+      "attribution_status": "verified",
+      "path": "content/countries/turkey/cities/istanbul/attractions/blue-mosque/points/IST-BLUE-MOSQUE-01/photo.jpg",
+      "review_status": "candidate"
+    }
+  }
+}

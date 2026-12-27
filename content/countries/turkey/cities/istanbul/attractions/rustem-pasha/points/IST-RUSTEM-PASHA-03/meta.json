@@ -1,0 +1,62 @@
+{
+  "id": "IST-RUSTEM-PASHA-03",
+  "title": "Изникские изразцы и купол",
+  "role": "main",
+  "narrations": {
+    "main": {
+      "text": "main.txt",
+      "status": "source_reviewed",
+      "words": 118,
+      "estimated_minutes": 0.9,
+      "audio": "audio/main.mp3",
+      "text_sha256": "ae99f61ce5e730c60e6835c44b623245ac3eaf237352bd7ed62a1939d2e57714"
+    },
+    "learn_more": {
+      "text": "learn_more.txt",
+      "status": "source_reviewed",
+      "words": 147,
+      "estimated_minutes": 1.1,
+      "audio": "audio/learn_more.mp3",
+      "text_sha256": "4916c5817c388003803f5397127bd105aad7e7861e6fd8987f7cb10ae304013c"
+    }
+  },
+  "source_candidates_unchecked": [
+    "https://next.archnet.org/sites/2017",
+    "https://collections.agakhanmuseum.org/collection/artifact/akm862",
+    "https://islamicceramics.ashmolean.org/Iznik/peak.htm"
+  ],
+  "sources_checked": [
+    "https://next.archnet.org/sites/2017",
+    "https://collections.agakhanmuseum.org/collection/artifact/akm862",
+    "https://islamicceramics.ashmolean.org/Iznik/peak.htm"
+  ],
+  "factcheck_status": "source_reviewed_field_unverified",
+  "summary": "Яркая расписная керамика и необычное восьмиугольное основание купола.",
+  "where_to_listen": "В доступной части молитвенного зала; при закрытом входе смотрите орнаменты портика.",
+  "location": {
+    "lng": 28.96875,
+    "lat": 41.01758,
+    "note": "Приблизительная геометка по координатам фотографии интерьера, положение плитки внутри зала не установлено.",
+    "source": "https://commons.wikimedia.org/wiki/File:R%C3%BCstem_Pa%C5%9Fa_Camii_2023-11-08_12.28.19_1792491416.jpg",
+    "precision": "approx_plan"
+  },
+  "map_note": {
+    "status": "B",
+    "description": "Приблизительная геометка по координатам фотографии интерьера, положение плитки внутри зала не установлено.",
+    "source": "https://commons.wikimedia.org/wiki/File:R%C3%BCstem_Pa%C5%9Fa_Camii_2023-11-08_12.28.19_1792491416.jpg"
+  },
+  "media": {
+    "photo": {
+      "source_url": "https://commons.wikimedia.org/wiki/File:R%C3%BCstem_Pasha_mosque_tiles.jpg",
+      "source_filename": "Rüstem Pasha mosque tiles.jpg",
+      "download_url": "https://commons.wikimedia.org/wiki/Special:FilePath/R%C3%BCstem_Pasha_mosque_tiles.jpg",
+      "accuracy_note": "Деталь изразцов самой мечети, не точное расположение панели внутри зала.",
+      "author": "Till Niermann",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "credit": "Till Niermann / Wikimedia Commons — CC BY-SA 3.0",
+      "path": "content/countries/turkey/cities/istanbul/attractions/rustem-pasha/points/IST-RUSTEM-PASHA-03/photo.jpg",
+      "review_status": "candidate"
+    }
+  }
+}

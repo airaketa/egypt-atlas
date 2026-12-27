@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "id": "rustem-pasha",
+  "title": "Мечеть Рустема-паши",
+  "summary": "Небольшая мечеть Синана над улицами торгового квартала, знаменитая изникскими изразцами.",
+  "city_id": "istanbul",
+  "country_id": "turkey",
+  "full_program": "programs/full.json",
+  "must_see_program": "programs/must-see.json",
+  "content_status": "source_reviewed",
+  "factcheck_status": "source_reviewed_field_unverified",
+  "points": [
+    {
+      "id": "IST-RUSTEM-PASHA-01",
+      "title": "Мечеть над торговыми улицами",
+      "meta": "points/IST-RUSTEM-PASHA-01/meta.json"
+    },
+    {
+      "id": "IST-RUSTEM-PASHA-02",
+      "title": "Верхний портик",
+      "meta": "points/IST-RUSTEM-PASHA-02/meta.json"
+    },
+    {
+      "id": "IST-RUSTEM-PASHA-03",
+      "title": "Изникские изразцы и купол",
+      "meta": "points/IST-RUSTEM-PASHA-03/meta.json"
+    }
+  ],
+  "main_points": 3,
+  "optional_continuation_points": 0,
+  "content_type": "attraction",
+  "map": {
+    "center": [
+      28.96872,
+      41.01768
+    ],
+    "zoom": 18,
+    "geoPoints": {
+      "IST-RUSTEM-PASHA-01": {
+        "lng": 28.96872,
+        "lat": 41.01768,
+        "note": "Ориентир на местности по положению исторического объекта; не точка входа и не навигация по комнатам.",
+        "source": "https://mapcarta.com/37062668",
+        "precision": "approx_plan"
+      },
+      "IST-RUSTEM-PASHA-02": {
+        "lng": 28.96866,
+        "lat": 41.01776,
+        "note": "Приблизительная позиция верхнего портика по ориентации фасада в плане Archnet; не вход и не отметка высоты.",
+        "source": "https://next.archnet.org/sites/2017",
+        "precision": "approx_plan"
+      },
+      "IST-RUSTEM-PASHA-03": {
+        "lng": 28.96875,
+        "lat": 41.01758,
+        "note": "Приблизительная геометка по координатам фотографии интерьера, положение плитки внутри зала не установлено.",
+        "source": "https://commons.wikimedia.org/wiki/File:R%C3%BCstem_Pa%C5%9Fa_Camii_2023-11-08_12.28.19_1792491416.jpg",
+        "precision": "approx_plan"
+      }
+    },
+    "image": "content/countries/turkey/cities/istanbul/attractions/rustem-pasha/map-plan.svg",
+    "source": "https://www.openstreetmap.org/copyright",
+    "note": "Схема показывает порядок рассказов, а не физический маршрут. Метки внутри комплексов приблизительны; пользуйтесь указателями и безопасными доступными проходами.",
+    "points": {
+      "IST-RUSTEM-PASHA-01": {
+        "x": 16.67,
+        "y": 37.74
+      },
+      "IST-RUSTEM-PASHA-02": {
+        "x": 50.0,
+        "y": 37.74
+      },
+      "IST-RUSTEM-PASHA-03": {
+        "x": 83.33,
+        "y": 37.74
+      }
+    },
+    "venueLabel": "Мечеть Рустема-паши",
+    "planKind": "ordered_route",
+    "defaultView": "live",
+    "geoCount": 3,
+    "navBounds": [
+      [
+        28.964493,
+        41.014436
+      ],
+      [
+        28.972917,
+        41.020904
+      ]
+    ],
+    "navPaddingMeters": 350,
+    "nearbyRadiusMeters": 450,
+    "archive": "content/countries/turkey/cities/istanbul/attractions/rustem-pasha/map.pmtiles"
+  }
+}

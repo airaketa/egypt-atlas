@@ -1,0 +1,14 @@
+{
+  "id": "bosphorus-kadikoy-must-see",
+  "title": "Главное · Must-see",
+  "validation": "editorial_selection_not_route_verified",
+  "estimated_narration_minutes": 2.8,
+  "editorial_notes": "Порядок рассказов предложен редакционно. Внутренние проходы и доступ к зонам не проверялись на месте.",
+  "important": "Не гарантирует доступность, физический маршрут или время переходов.",
+  "ordered_point_ids": [
+    "IST-BOSPHORUS-KADIKOY-01",
+    "IST-BOSPHORUS-KADIKOY-02",
+    "IST-BOSPHORUS-KADIKOY-04"
+  ],
+  "optional_point_ids": []
+}

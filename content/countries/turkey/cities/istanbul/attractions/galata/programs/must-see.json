@@ -1,0 +1,13 @@
+{
+  "id": "galata-must-see",
+  "title": "Главное · Must-see",
+  "validation": "editorial_selection_not_route_verified",
+  "estimated_narration_minutes": 1.8,
+  "editorial_notes": "Порядок рассказов предложен редакционно. Внутренние проходы и доступ к зонам не проверялись на месте.",
+  "important": "Не гарантирует доступность, физический маршрут или время переходов.",
+  "ordered_point_ids": [
+    "IST-GALATA-01",
+    "IST-GALATA-03"
+  ],
+  "optional_point_ids": []
+}

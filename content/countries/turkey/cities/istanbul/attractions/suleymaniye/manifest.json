@@ -1,0 +1,112 @@
+{
+  "schema_version": 1,
+  "id": "suleymaniye",
+  "title": "Мечеть Сулеймание",
+  "summary": "Главная городская композиция Сулеймана Великолепного и архитектора Синана: мечеть, благотворительные постройки, усыпальницы и панорама Золотого Рога.",
+  "city_id": "istanbul",
+  "country_id": "turkey",
+  "full_program": "programs/full.json",
+  "must_see_program": "programs/must-see.json",
+  "content_status": "source_reviewed",
+  "factcheck_status": "source_reviewed_field_unverified",
+  "points": [
+    {
+      "id": "IST-SULEYMANIYE-01",
+      "title": "Двор мечети и силуэт",
+      "meta": "points/IST-SULEYMANIYE-01/meta.json"
+    },
+    {
+      "id": "IST-SULEYMANIYE-02",
+      "title": "Под центральным куполом",
+      "meta": "points/IST-SULEYMANIYE-02/meta.json"
+    },
+    {
+      "id": "IST-SULEYMANIYE-03",
+      "title": "Усыпальницы Сулеймана и Хюррем",
+      "meta": "points/IST-SULEYMANIYE-03/meta.json"
+    },
+    {
+      "id": "IST-SULEYMANIYE-04",
+      "title": "Терраса и городская панорама",
+      "meta": "points/IST-SULEYMANIYE-04/meta.json"
+    }
+  ],
+  "main_points": 4,
+  "optional_continuation_points": 0,
+  "content_type": "attraction",
+  "map": {
+    "center": [
+      28.964,
+      41.0163
+    ],
+    "zoom": 17,
+    "geoPoints": {
+      "IST-SULEYMANIYE-01": {
+        "lng": 28.96314,
+        "lat": 41.01674,
+        "note": "Ориентир на местности по положению исторического объекта; не точка входа и не навигация по комнатам.",
+        "source": "https://istanbuldakicamiler.com/mosques/suleymaniye-mosque/",
+        "precision": "approx_plan"
+      },
+      "IST-SULEYMANIYE-02": {
+        "lng": 28.9639,
+        "lat": 41.0161,
+        "note": "Ориентир на местности по положению исторического объекта; не точка входа и не навигация по комнатам.",
+        "source": "https://www.geonames.org/6947681/sueleymaniye-moschee.html",
+        "precision": "approx_plan"
+      },
+      "IST-SULEYMANIYE-03": {
+        "lng": 28.9648,
+        "lat": 41.01562,
+        "note": "Ориентир на местности по положению исторического объекта; не точка входа и не навигация по комнатам.",
+        "source": "https://commons.wikimedia.org/wiki/File:Mausoleum_of_Roxelana_02.jpg",
+        "precision": "approx_plan"
+      },
+      "IST-SULEYMANIYE-04": {
+        "lng": 28.96415,
+        "lat": 41.01625,
+        "note": "Примерный ориентир восточной стороны ансамбля; найдите доступную обзорную площадку сами, не следуйте геометке через ограждения.",
+        "source": "https://gene7r.com/locations/suleymaniye-mosque",
+        "precision": "approx_plan"
+      }
+    },
+    "image": "content/countries/turkey/cities/istanbul/attractions/suleymaniye/map-plan.svg",
+    "source": "https://www.openstreetmap.org/copyright",
+    "note": "Схема показывает порядок рассказов, а не физический маршрут. Метки внутри комплексов приблизительны; пользуйтесь указателями и безопасными доступными проходами.",
+    "points": {
+      "IST-SULEYMANIYE-01": {
+        "x": 16.67,
+        "y": 24.39
+      },
+      "IST-SULEYMANIYE-02": {
+        "x": 50.0,
+        "y": 24.39
+      },
+      "IST-SULEYMANIYE-03": {
+        "x": 83.33,
+        "y": 24.39
+      },
+      "IST-SULEYMANIYE-04": {
+        "x": 16.67,
+        "y": 59.76
+      }
+    },
+    "venueLabel": "Мечеть Сулеймание",
+    "planKind": "ordered_route",
+    "defaultView": "live",
+    "geoCount": 4,
+    "navBounds": [
+      [
+        28.958973,
+        41.012476
+      ],
+      [
+        28.968967,
+        41.019884
+      ]
+    ],
+    "navPaddingMeters": 350,
+    "nearbyRadiusMeters": 450,
+    "archive": "content/countries/turkey/cities/istanbul/attractions/suleymaniye/map.pmtiles"
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "id": "IST-RUSTEM-PASHA-01",
+  "title": "Мечеть над торговыми улицами",
+  "role": "main",
+  "narrations": {
+    "main": {
+      "text": "main.txt",
+      "status": "source_reviewed",
+      "words": 118,
+      "estimated_minutes": 0.9,
+      "audio": "audio/main.mp3",
+      "text_sha256": "5a7d12d7cbbe3a4df28c7d896f9774a0e008aa5808ffd2a75fffb3ff46c66a8b"
+    },
+    "learn_more": {
+      "text": "learn_more.txt",
+      "status": "source_reviewed",
+      "words": 149,
+      "estimated_minutes": 1.1,
+      "audio": "audio/learn_more.mp3",
+      "text_sha256": "78b56fa2e55c0cd7ce7eae783dbbf646628ab59f1d04c1ef58896712f6d55bec"
+    }
+  },
+  "source_candidates_unchecked": [
+    "https://next.archnet.org/sites/2017",
+    "https://collections.agakhanmuseum.org/collection/artifact/akm862"
+  ],
+  "sources_checked": [
+    "https://next.archnet.org/sites/2017",
+    "https://collections.agakhanmuseum.org/collection/artifact/akm862"
+  ],
+  "factcheck_status": "source_reviewed_field_unverified",
+  "summary": "Мечеть поднята над торговым кварталом, а не отделена от него.",
+  "where_to_listen": "У подножия комплекса на Hasırcılar Çarşısı; проход к лестнице выбирайте по указателям.",
+  "location": {
+    "lng": 28.96872,
+    "lat": 41.01768,
+    "note": "Ориентир на местности по положению исторического объекта; не точка входа и не навигация по комнатам.",
+    "source": "https://mapcarta.com/37062668",
+    "precision": "approx_plan"
+  },
+  "map_note": {
+    "status": "B",
+    "description": "Ориентир на местности по положению исторического объекта; не точка входа и не навигация по комнатам.",
+    "source": "https://mapcarta.com/37062668"
+  },
+  "media": {
+    "photo": {
+      "source_url": "https://commons.wikimedia.org/wiki/File:R%C3%BCstem_Pa%C5%9Fa_Mosque_(273934261).jpg",
+      "source_filename": "Rüstem Paşa Mosque (273934261).jpg",
+      "download_url": "https://commons.wikimedia.org/wiki/Special:FilePath/R%C3%BCstem_Pa%C5%9Fa_Mosque_(273934261).jpg",
+      "accuracy_note": "Контекстный вид мечети; точка относится ко всему зданию.",
+      "author": "Carol Beatriz",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "credit": "Carol Beatriz / Wikimedia Commons — CC BY 2.0",
+      "path": "content/countries/turkey/cities/istanbul/attractions/rustem-pasha/points/IST-RUSTEM-PASHA-01/photo.jpg",
+      "review_status": "candidate"
+    }
+  }
+}

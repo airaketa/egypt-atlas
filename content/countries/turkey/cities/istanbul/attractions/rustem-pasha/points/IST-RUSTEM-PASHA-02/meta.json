@@ -1,0 +1,62 @@
+{
+  "id": "IST-RUSTEM-PASHA-02",
+  "title": "Верхний портик",
+  "role": "main",
+  "narrations": {
+    "main": {
+      "text": "main.txt",
+      "status": "source_reviewed",
+      "words": 117,
+      "estimated_minutes": 0.9,
+      "audio": "audio/main.mp3",
+      "text_sha256": "dd2064aae7ebfbcf3c2e0bc3ca256e8a6dbb6364b4f9e261fa8a994d1f7e18a9"
+    },
+    "learn_more": {
+      "text": "learn_more.txt",
+      "status": "source_reviewed",
+      "words": 151,
+      "estimated_minutes": 1.2,
+      "audio": "audio/learn_more.mp3",
+      "text_sha256": "420df5adb93dd1314e3615e129c50b9517bfe5a9f888add1cb208da1ca69f4aa"
+    }
+  },
+  "source_candidates_unchecked": [
+    "https://next.archnet.org/sites/2017",
+    "https://islamicceramics.ashmolean.org/Iznik/peak.htm",
+    "https://collections.agakhanmuseum.org/collection/artifact/akm862"
+  ],
+  "sources_checked": [
+    "https://next.archnet.org/sites/2017",
+    "https://islamicceramics.ashmolean.org/Iznik/peak.htm",
+    "https://collections.agakhanmuseum.org/collection/artifact/akm862"
+  ],
+  "factcheck_status": "source_reviewed_field_unverified",
+  "summary": "Переход от рынка к покрытой изразцами стене молитвенного зала.",
+  "where_to_listen": "На доступном верхнем уровне, перед входом в молитвенный зал.",
+  "location": {
+    "lng": 28.96866,
+    "lat": 41.01776,
+    "note": "Приблизительная позиция верхнего портика по ориентации фасада в плане Archnet; не вход и не отметка высоты.",
+    "source": "https://next.archnet.org/sites/2017",
+    "precision": "approx_plan"
+  },
+  "map_note": {
+    "status": "B",
+    "description": "Приблизительная позиция верхнего портика по ориентации фасада в плане Archnet; не вход и не отметка высоты.",
+    "source": "https://next.archnet.org/sites/2017"
+  },
+  "media": {
+    "photo": {
+      "source_url": "https://commons.wikimedia.org/wiki/File:R%C3%BCstem_Pasha_Mosque_courtyard_and_porch_in_2003_1826.jpg",
+      "source_filename": "Rüstem Pasha Mosque courtyard and porch in 2003 1826.jpg",
+      "download_url": "https://commons.wikimedia.org/wiki/Special:FilePath/R%C3%BCstem_Pasha_Mosque_courtyard_and_porch_in_2003_1826.jpg",
+      "accuracy_note": "Портик и облицованная изразцами внешняя стена молитвенного помещения; снимок 2003 года.",
+      "author": "Dosseman",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "credit": "Dosseman / Wikimedia Commons — CC BY-SA 4.0",
+      "path": "content/countries/turkey/cities/istanbul/attractions/rustem-pasha/points/IST-RUSTEM-PASHA-02/photo.jpg",
+      "review_status": "candidate"
+    }
+  }
+}

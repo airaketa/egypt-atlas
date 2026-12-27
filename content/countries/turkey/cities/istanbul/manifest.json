@@ -1,0 +1,123 @@
+{
+  "schema_version": 1,
+  "id": "turkey-istanbul",
+  "scope": "city",
+  "city_id": "istanbul",
+  "country_id": "turkey",
+  "title": "Стамбул",
+  "summary": "Византийские сооружения, османские мечети и дворцы, исторические базары, улицы Галаты и поездка по Босфору — город между Европой и Азией.",
+  "language": "ru",
+  "revision": "istanbul-2026-12-27-source-v1",
+  "requires": [
+    {
+      "package_id": "turkey-common",
+      "once": true
+    }
+  ],
+  "download_semantics": "Install turkey-common if absent, then this city; shared package not duplicated.",
+  "includes": [
+    "city-stories",
+    "city-attraction-texts",
+    "city-programs"
+  ],
+  "excludes": [
+    "audio-mp3",
+    "photos",
+    "offline-map-tiles"
+  ],
+  "content_status": "source_reviewed",
+  "editorial_policy": "evergreen_audio_only",
+  "factcheck_status": "source_reviewed_field_unverified",
+  "stories": "stories/manifest.json",
+  "map": {
+    "center": [
+      28.987,
+      41.016
+    ],
+    "zoom": 11.8,
+    "navBounds": [
+      [
+        28.83,
+        40.92
+      ],
+      [
+        29.19,
+        41.15
+      ]
+    ],
+    "maxZoom": 13,
+    "archive": "content/countries/turkey/cities/istanbul/map.pmtiles"
+  },
+  "attractions": [
+    {
+      "id": "hippodrome",
+      "title": "Ипподром Константинополя",
+      "manifest": "attractions/hippodrome/manifest.json"
+    },
+    {
+      "id": "blue-mosque",
+      "title": "Голубая мечеть",
+      "manifest": "attractions/blue-mosque/manifest.json"
+    },
+    {
+      "id": "hagia-sophia",
+      "title": "Айя-София",
+      "manifest": "attractions/hagia-sophia/manifest.json"
+    },
+    {
+      "id": "basilica-cistern",
+      "title": "Цистерна Базилика",
+      "manifest": "attractions/basilica-cistern/manifest.json"
+    },
+    {
+      "id": "topkapi-palace",
+      "title": "Дворец Топкапы",
+      "manifest": "attractions/topkapi-palace/manifest.json"
+    },
+    {
+      "id": "grand-bazaar",
+      "title": "Гранд-базар",
+      "manifest": "attractions/grand-bazaar/manifest.json"
+    },
+    {
+      "id": "suleymaniye",
+      "title": "Мечеть Сулеймание",
+      "manifest": "attractions/suleymaniye/manifest.json"
+    },
+    {
+      "id": "rustem-pasha",
+      "title": "Мечеть Рустема-паши",
+      "manifest": "attractions/rustem-pasha/manifest.json"
+    },
+    {
+      "id": "spice-bazaar",
+      "title": "Египетский базар и Новая мечеть",
+      "manifest": "attractions/spice-bazaar/manifest.json"
+    },
+    {
+      "id": "fener-balat",
+      "title": "Фенер и Балат",
+      "manifest": "attractions/fener-balat/manifest.json"
+    },
+    {
+      "id": "galata",
+      "title": "Галата и Галатская башня",
+      "manifest": "attractions/galata/manifest.json"
+    },
+    {
+      "id": "istiklal-taksim",
+      "title": "Истикляль и Таксим",
+      "manifest": "attractions/istiklal-taksim/manifest.json"
+    },
+    {
+      "id": "dolmabahce",
+      "title": "Дворец Долмабахче",
+      "manifest": "attractions/dolmabahce/manifest.json"
+    },
+    {
+      "id": "bosphorus-kadikoy",
+      "title": "Паром по Босфору и Кадыкёй",
+      "manifest": "attractions/bosphorus-kadikoy/manifest.json"
+    }
+  ]
+}

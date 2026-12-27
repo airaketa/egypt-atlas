@@ -1,0 +1,112 @@
+{
+  "schema_version": 1,
+  "id": "fener-balat",
+  "title": "Фенер и Балат",
+  "summary": "На берегу Золотого Рога: православный патриархат, греческая школа, болгарская Железная церковь и разноцветные жилые улицы.",
+  "city_id": "istanbul",
+  "country_id": "turkey",
+  "full_program": "programs/full.json",
+  "must_see_program": "programs/must-see.json",
+  "content_status": "source_reviewed",
+  "factcheck_status": "source_reviewed_field_unverified",
+  "points": [
+    {
+      "id": "IST-FENER-BALAT-01",
+      "title": "Вселенский патриархат и храм Святого Георгия",
+      "meta": "points/IST-FENER-BALAT-01/meta.json"
+    },
+    {
+      "id": "IST-FENER-BALAT-02",
+      "title": "Красная школа Фенера",
+      "meta": "points/IST-FENER-BALAT-02/meta.json"
+    },
+    {
+      "id": "IST-FENER-BALAT-03",
+      "title": "Церковь Святого Стефана",
+      "meta": "points/IST-FENER-BALAT-03/meta.json"
+    },
+    {
+      "id": "IST-FENER-BALAT-04",
+      "title": "Разноцветные улицы Балата",
+      "meta": "points/IST-FENER-BALAT-04/meta.json"
+    }
+  ],
+  "main_points": 4,
+  "optional_continuation_points": 0,
+  "content_type": "attraction",
+  "map": {
+    "center": [
+      28.9504,
+      41.0303
+    ],
+    "zoom": 16,
+    "geoPoints": {
+      "IST-FENER-BALAT-01": {
+        "lng": 28.95187,
+        "lat": 41.02913,
+        "note": "Приблизительное положение комплекса, не прохода внутрь.",
+        "source": "https://en.wikipedia.org/wiki/Church_of_St._George,_Istanbul",
+        "precision": "approx_plan"
+      },
+      "IST-FENER-BALAT-02": {
+        "lng": 28.94939,
+        "lat": 41.02929,
+        "note": "Центр здания по OpenStreetMap; точку на улице для обзора выбирайте на месте.",
+        "source": "https://mapcarta.com/W708006751",
+        "precision": "approx_plan"
+      },
+      "IST-FENER-BALAT-03": {
+        "lng": 28.9497,
+        "lat": 41.0318,
+        "note": "Приблизительное положение церкви.",
+        "source": "https://en.wikipedia.org/wiki/Bulgarian_St._Stephen_Church",
+        "precision": "approx_plan"
+      },
+      "IST-FENER-BALAT-04": {
+        "lng": 28.9485,
+        "lat": 41.0294,
+        "note": "Ориентир улицы; мозаика жилых фасадов, не конкретный дом.",
+        "source": "https://turkoloco.com/blog/balat-colorful-houses-gps-coordinates-photo-map/",
+        "precision": "approx_plan"
+      }
+    },
+    "image": "content/countries/turkey/cities/istanbul/attractions/fener-balat/map-plan.svg",
+    "source": "https://www.openstreetmap.org/copyright",
+    "note": "Схема показывает порядок рассказов, а не физический маршрут. Метки внутри комплексов приблизительны; пользуйтесь указателями и безопасными доступными проходами.",
+    "points": {
+      "IST-FENER-BALAT-01": {
+        "x": 16.67,
+        "y": 24.39
+      },
+      "IST-FENER-BALAT-02": {
+        "x": 50.0,
+        "y": 24.39
+      },
+      "IST-FENER-BALAT-03": {
+        "x": 83.33,
+        "y": 24.39
+      },
+      "IST-FENER-BALAT-04": {
+        "x": 16.67,
+        "y": 59.76
+      }
+    },
+    "venueLabel": "Фенер и Балат",
+    "planKind": "ordered_route",
+    "defaultView": "live",
+    "geoCount": 4,
+    "navBounds": [
+      [
+        28.944332,
+        41.025986
+      ],
+      [
+        28.956038,
+        41.034944
+      ]
+    ],
+    "navPaddingMeters": 350,
+    "nearbyRadiusMeters": 450,
+    "archive": "content/countries/turkey/cities/istanbul/attractions/fener-balat/map.pmtiles"
+  }
+}

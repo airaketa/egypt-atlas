@@ -1,0 +1,64 @@
+{
+  "id": "IST-ISTIKLAL-TAKSIM-03",
+  "title": "Площадь Таксим и памятник Республике",
+  "role": "main",
+  "narrations": {
+    "main": {
+      "text": "main.txt",
+      "status": "source_reviewed",
+      "words": 108,
+      "estimated_minutes": 0.8,
+      "audio": "audio/main.mp3",
+      "text_sha256": "b2d21d3de3fa93b4b386356dba6b2a490a90adb6ff77ec7282641a7c4c481aad"
+    },
+    "learn_more": {
+      "text": "learn_more.txt",
+      "status": "source_reviewed",
+      "words": 164,
+      "estimated_minutes": 1.3,
+      "audio": "audio/learn_more.mp3",
+      "text_sha256": "1bdf450be2d20dff69158096afae579132d2c4493a5d890ea2b1b754594742b1"
+    }
+  },
+  "source_candidates_unchecked": [
+    "https://goturkiye.com/istanbul/taksim-square",
+    "https://en.wikipedia.org/wiki/Republic_Monument",
+    "https://goturkiye.com/tr/istanbul/beyoglu",
+    "https://istanbuluseyret.ibb.istanbul/en/touristic-camera/taksim-meydan"
+  ],
+  "sources_checked": [
+    "https://goturkiye.com/istanbul/taksim-square",
+    "https://en.wikipedia.org/wiki/Republic_Monument",
+    "https://goturkiye.com/tr/istanbul/beyoglu",
+    "https://istanbuluseyret.ibb.istanbul/en/touristic-camera/taksim-meydan"
+  ],
+  "factcheck_status": "source_reviewed_field_unverified",
+  "summary": "Памятник основанию республики и преобразованию общественного пространства в двадцатом веке.",
+  "where_to_listen": "У монумента Cumhuriyet Anıtı; остановись сбоку на свободной части площади.",
+  "location": {
+    "lng": 28.985,
+    "lat": 41.03694,
+    "note": "Координаты монумента, не проходов через площадь.",
+    "source": "https://en.wikipedia.org/wiki/Republic_Monument",
+    "precision": "approx_plan"
+  },
+  "map_note": {
+    "status": "B",
+    "description": "Координаты монумента, не проходов через площадь.",
+    "source": "https://en.wikipedia.org/wiki/Republic_Monument"
+  },
+  "media": {
+    "photo": {
+      "source_url": "https://commons.wikimedia.org/wiki/File:Taksim_Cumhuriyet_An%C4%B1t%C4%B1.jpg",
+      "source_filename": "Taksim Cumhuriyet Anıtı.jpg",
+      "download_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Taksim_Cumhuriyet_An%C4%B1t%C4%B1.jpg",
+      "accuracy_note": "Вид объекта; не гарантирует точного совпадения с местом прослушивания. Ail Subway, CC BY 3.0. https://creativecommons.org/licenses/by/3.0/",
+      "author": "Ail Subway",
+      "license": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0/",
+      "credit": "Ail Subway / Wikimedia Commons / CC BY 3.0 — https://commons.wikimedia.org/wiki/File:Taksim_Cumhuriyet_An%C4%B1t%C4%B1.jpg",
+      "path": "content/countries/turkey/cities/istanbul/attractions/istiklal-taksim/points/IST-ISTIKLAL-TAKSIM-03/photo.jpg",
+      "review_status": "candidate"
+    }
+  }
+}

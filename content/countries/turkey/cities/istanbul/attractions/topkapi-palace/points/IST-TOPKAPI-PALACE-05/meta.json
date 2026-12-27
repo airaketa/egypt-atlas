@@ -1,0 +1,60 @@
+{
+  "id": "IST-TOPKAPI-PALACE-05",
+  "title": "Ворота Счастья и третий двор",
+  "role": "main",
+  "narrations": {
+    "main": {
+      "text": "main.txt",
+      "status": "source_reviewed",
+      "words": 121,
+      "estimated_minutes": 0.9,
+      "audio": "audio/main.mp3",
+      "text_sha256": "acaa41f8dfdb9d0547af2fbc3a76ec2882a17ce563414ba102fb98f3585e2ef0"
+    },
+    "learn_more": {
+      "text": "learn_more.txt",
+      "status": "source_reviewed",
+      "words": 152,
+      "estimated_minutes": 1.2,
+      "audio": "audio/learn_more.mp3",
+      "text_sha256": "1c9391f80b3f5e78b641df4c7a206a0a84575bc352081dff2ef571ec209414b5"
+    }
+  },
+  "source_candidates_unchecked": [
+    "https://www.ktb.gov.tr/EN-113764/topkapi-palace.html",
+    "https://www.archnet.org/sites/10492"
+  ],
+  "sources_checked": [
+    "https://www.ktb.gov.tr/EN-113764/topkapi-palace.html",
+    "https://www.archnet.org/sites/10492"
+  ],
+  "factcheck_status": "source_reviewed_field_unverified",
+  "summary": "Порог внутреннего дворца и церемониальная граница власти.",
+  "where_to_listen": "Перед Баб-юс Сааде, затем во внутреннем дворе; наблюдать можно и снаружи.",
+  "location": {
+    "lng": 28.98431,
+    "lat": 41.0125,
+    "note": "Ориентир на местности по положению исторического объекта; не точка входа и не навигация по комнатам.",
+    "source": "https://www.wikidata.org/wiki/Q6041550",
+    "precision": "approx_plan"
+  },
+  "map_note": {
+    "status": "B",
+    "description": "Ориентир на местности по положению исторического объекта; не точка входа и не навигация по комнатам.",
+    "source": "https://www.wikidata.org/wiki/Q6041550"
+  },
+  "media": {
+    "photo": {
+      "source_url": "https://commons.wikimedia.org/wiki/File:2013-01-02_Topkap%C4%B1_Palace_28.jpg",
+      "source_filename": "2013-01-02 Topkapı Palace 28.jpg",
+      "download_url": "https://commons.wikimedia.org/wiki/Special:FilePath/2013-01-02_Topkap%C4%B1_Palace_28.jpg",
+      "accuracy_note": "Ворота Счастья и прилегающая колоннада, вид со второго двора.",
+      "author": "Maksym Kozlenko",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "credit": "Maksym Kozlenko / Wikimedia Commons — CC BY-SA 4.0",
+      "path": "content/countries/turkey/cities/istanbul/attractions/topkapi-palace/points/IST-TOPKAPI-PALACE-05/photo.jpg",
+      "review_status": "candidate"
+    }
+  }
+}

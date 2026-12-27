@@ -1,0 +1,60 @@
+{
+  "id": "IST-TOPKAPI-PALACE-02",
+  "title": "Имперский совет и башня Правосудия",
+  "role": "main",
+  "narrations": {
+    "main": {
+      "text": "main.txt",
+      "status": "source_reviewed",
+      "words": 114,
+      "estimated_minutes": 0.9,
+      "audio": "audio/main.mp3",
+      "text_sha256": "2b34ae674a0f32cf993eba83c2235061ab78ef66130e7fbbd453866b7c3e427e"
+    },
+    "learn_more": {
+      "text": "learn_more.txt",
+      "status": "source_reviewed",
+      "words": 153,
+      "estimated_minutes": 1.2,
+      "audio": "audio/learn_more.mp3",
+      "text_sha256": "6603b97d4ceaccde98ee81f004beba77a03354e1b3d0b3af88b4778de36244d1"
+    }
+  },
+  "source_candidates_unchecked": [
+    "https://www.ktb.gov.tr/EN-113764/topkapi-palace.html",
+    "https://www.archnet.org/sites/10491"
+  ],
+  "sources_checked": [
+    "https://www.ktb.gov.tr/EN-113764/topkapi-palace.html",
+    "https://www.archnet.org/sites/10491"
+  ],
+  "factcheck_status": "source_reviewed_field_unverified",
+  "summary": "Здесь обсуждали управление огромной державой.",
+  "where_to_listen": "Во втором дворе, у Куббеалты и башни Правосудия.",
+  "location": {
+    "lng": 28.98346,
+    "lat": 41.01238,
+    "note": "Ориентир на местности по положению исторического объекта; не точка входа и не навигация по комнатам.",
+    "source": "https://www.wikidata.org/wiki/Q6605155",
+    "precision": "approx_plan"
+  },
+  "map_note": {
+    "status": "B",
+    "description": "Ориентир на местности по положению исторического объекта; не точка входа и не навигация по комнатам.",
+    "source": "https://www.wikidata.org/wiki/Q6605155"
+  },
+  "media": {
+    "photo": {
+      "source_url": "https://commons.wikimedia.org/wiki/File:Imperial_Council_Hall_Topkapi_2007.jpg",
+      "source_filename": "Imperial Council Hall Topkapi 2007.jpg",
+      "download_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Imperial_Council_Hall_Topkapi_2007.jpg",
+      "accuracy_note": "Историческое помещение совета, вид из второго двора.",
+      "author": "Gryffindor",
+      "license": "Public domain (declared by author)",
+      "license_url": "https://commons.wikimedia.org/wiki/File:Imperial_Council_Hall_Topkapi_2007.jpg",
+      "credit": "Gryffindor / Wikimedia Commons — Public domain (declared by author)",
+      "path": "content/countries/turkey/cities/istanbul/attractions/topkapi-palace/points/IST-TOPKAPI-PALACE-02/photo.jpg",
+      "review_status": "candidate"
+    }
+  }
+}

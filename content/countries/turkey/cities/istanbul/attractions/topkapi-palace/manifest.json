@@ -1,0 +1,160 @@
+{
+  "schema_version": 1,
+  "id": "topkapi-palace",
+  "title": "Дворец Топкапы",
+  "summary": "Резиденция османских султанов: дворы, дворцовые службы, тайны управления, гарем, сокровищница и павильоны над Босфором.",
+  "city_id": "istanbul",
+  "country_id": "turkey",
+  "full_program": "programs/full.json",
+  "must_see_program": "programs/must-see.json",
+  "content_status": "source_reviewed",
+  "factcheck_status": "source_reviewed_field_unverified",
+  "points": [
+    {
+      "id": "IST-TOPKAPI-PALACE-01",
+      "title": "Императорские ворота и первый двор",
+      "meta": "points/IST-TOPKAPI-PALACE-01/meta.json"
+    },
+    {
+      "id": "IST-TOPKAPI-PALACE-02",
+      "title": "Имперский совет и башня Правосудия",
+      "meta": "points/IST-TOPKAPI-PALACE-02/meta.json"
+    },
+    {
+      "id": "IST-TOPKAPI-PALACE-03",
+      "title": "Дворцовые кухни",
+      "meta": "points/IST-TOPKAPI-PALACE-03/meta.json"
+    },
+    {
+      "id": "IST-TOPKAPI-PALACE-04",
+      "title": "Гарем: дом династии",
+      "meta": "points/IST-TOPKAPI-PALACE-04/meta.json"
+    },
+    {
+      "id": "IST-TOPKAPI-PALACE-05",
+      "title": "Ворота Счастья и третий двор",
+      "meta": "points/IST-TOPKAPI-PALACE-05/meta.json"
+    },
+    {
+      "id": "IST-TOPKAPI-PALACE-06",
+      "title": "Имперская сокровищница и священные реликвии",
+      "meta": "points/IST-TOPKAPI-PALACE-06/meta.json"
+    },
+    {
+      "id": "IST-TOPKAPI-PALACE-07",
+      "title": "Четвертый двор и Багдадский павильон",
+      "meta": "points/IST-TOPKAPI-PALACE-07/meta.json"
+    }
+  ],
+  "main_points": 7,
+  "optional_continuation_points": 0,
+  "content_type": "attraction",
+  "map": {
+    "center": [
+      28.9837,
+      41.0127
+    ],
+    "zoom": 16,
+    "geoPoints": {
+      "IST-TOPKAPI-PALACE-01": {
+        "lng": 28.98147,
+        "lat": 41.00861,
+        "note": "Ориентир на местности по положению исторического объекта; не точка входа и не навигация по комнатам.",
+        "source": "https://commons.wikimedia.org/wiki/Category:Imperial_Gate_(Topkap%C4%B1_Palace)",
+        "precision": "approx_plan"
+      },
+      "IST-TOPKAPI-PALACE-02": {
+        "lng": 28.98346,
+        "lat": 41.01238,
+        "note": "Ориентир на местности по положению исторического объекта; не точка входа и не навигация по комнатам.",
+        "source": "https://www.wikidata.org/wiki/Q6605155",
+        "precision": "approx_plan"
+      },
+      "IST-TOPKAPI-PALACE-03": {
+        "lng": 28.98473,
+        "lat": 41.01214,
+        "note": "Ориентир на местности по положению исторического объекта; не точка входа и не навигация по комнатам.",
+        "source": "https://commons.wikimedia.org/wiki/Category:Palace_kitchens_(Topkap%C4%B1_Palace)",
+        "precision": "approx_plan"
+      },
+      "IST-TOPKAPI-PALACE-04": {
+        "lng": 28.98325,
+        "lat": 41.01285,
+        "note": "Геометка центра комплекса гарема, не действующий вход. Гарем связан со вторым и третьим дворами; доступ и направление устанавливаются музейными указателями. Порядок прослушивания тематический.",
+        "source": "https://commons.wikimedia.org/wiki/Category:Harem_(Topkap%C4%B1_Palace)",
+        "precision": "approx_plan"
+      },
+      "IST-TOPKAPI-PALACE-05": {
+        "lng": 28.98431,
+        "lat": 41.0125,
+        "note": "Ориентир на местности по положению исторического объекта; не точка входа и не навигация по комнатам.",
+        "source": "https://www.wikidata.org/wiki/Q6041550",
+        "precision": "approx_plan"
+      },
+      "IST-TOPKAPI-PALACE-06": {
+        "lng": 28.98435,
+        "lat": 41.01359,
+        "note": "Метка павильона священных реликвий; сокровищница в другой части третьего двора. Это две тематически объединенные экспозиции, не единое помещение.",
+        "source": "https://commons.wikimedia.org/wiki/Category:Chamber_of_the_Holy_Mantle_(Topkap%C4%B1_Saray%C4%B1)",
+        "precision": "approx_plan"
+      },
+      "IST-TOPKAPI-PALACE-07": {
+        "lng": 28.98501,
+        "lat": 41.01427,
+        "note": "Приблизительная позиция фотографии Багдадского павильона, обозначающая район террасы.",
+        "source": "https://commons.wikimedia.org/wiki/File:Istanbul_Topkap%C4%B1_Palace_Baghdad_Kiosk_IMG_8181_1920.jpg",
+        "precision": "approx_plan"
+      }
+    },
+    "image": "content/countries/turkey/cities/istanbul/attractions/topkapi-palace/map-plan.svg",
+    "source": "https://www.openstreetmap.org/copyright",
+    "note": "Схема показывает порядок рассказов, а не физический маршрут. Метки внутри комплексов приблизительны; пользуйтесь указателями и безопасными доступными проходами.",
+    "points": {
+      "IST-TOPKAPI-PALACE-01": {
+        "x": 16.67,
+        "y": 18.02
+      },
+      "IST-TOPKAPI-PALACE-02": {
+        "x": 50.0,
+        "y": 18.02
+      },
+      "IST-TOPKAPI-PALACE-03": {
+        "x": 83.33,
+        "y": 18.02
+      },
+      "IST-TOPKAPI-PALACE-04": {
+        "x": 16.67,
+        "y": 44.14
+      },
+      "IST-TOPKAPI-PALACE-05": {
+        "x": 50.0,
+        "y": 44.14
+      },
+      "IST-TOPKAPI-PALACE-06": {
+        "x": 83.33,
+        "y": 44.14
+      },
+      "IST-TOPKAPI-PALACE-07": {
+        "x": 16.67,
+        "y": 70.27
+      }
+    },
+    "venueLabel": "Дворец Топкапы",
+    "planKind": "ordered_route",
+    "defaultView": "live",
+    "geoCount": 7,
+    "navBounds": [
+      [
+        28.977303,
+        41.005466
+      ],
+      [
+        28.989177,
+        41.017414
+      ]
+    ],
+    "navPaddingMeters": 350,
+    "nearbyRadiusMeters": 450,
+    "archive": "content/countries/turkey/cities/istanbul/attractions/topkapi-palace/map.pmtiles"
+  }
+}

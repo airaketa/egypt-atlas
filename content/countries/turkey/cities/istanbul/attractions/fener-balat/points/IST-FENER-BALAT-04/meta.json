@@ -1,0 +1,60 @@
+{
+  "id": "IST-FENER-BALAT-04",
+  "title": "Разноцветные улицы Балата",
+  "role": "main",
+  "narrations": {
+    "main": {
+      "text": "main.txt",
+      "status": "source_reviewed",
+      "words": 111,
+      "estimated_minutes": 0.9,
+      "audio": "audio/main.mp3",
+      "text_sha256": "b37c51ca481f07f38761c6ecc16969052e0ef350407af60259b4162b02f61e53"
+    },
+    "learn_more": {
+      "text": "learn_more.txt",
+      "status": "source_reviewed",
+      "words": 161,
+      "estimated_minutes": 1.2,
+      "audio": "audio/learn_more.mp3",
+      "text_sha256": "c484f0420abf146027a2efbae3142e6d6f245efb87ac030fcdfed54a5c28afd7"
+    }
+  },
+  "source_candidates_unchecked": [
+    "https://istanbulseninhaber.ibb.istanbul/haber-detay/balat-sokaklarinda-tarihi-bir-yolculuk",
+    "https://goturkiye.com/architecture/local-architectural-styles"
+  ],
+  "sources_checked": [
+    "https://istanbulseninhaber.ibb.istanbul/haber-detay/balat-sokaklarinda-tarihi-bir-yolculuk",
+    "https://goturkiye.com/architecture/local-architectural-styles"
+  ],
+  "factcheck_status": "source_reviewed_field_unverified",
+  "summary": "Жилая архитектура квартала, многоконфессиональное прошлое и современное переосмысление.",
+  "where_to_listen": "На Киремит-джаддеси или соседних общедоступных дорожках; не заходи в жилые дома.",
+  "location": {
+    "lng": 28.9485,
+    "lat": 41.0294,
+    "note": "Ориентир улицы; мозаика жилых фасадов, не конкретный дом.",
+    "source": "https://turkoloco.com/blog/balat-colorful-houses-gps-coordinates-photo-map/",
+    "precision": "approx_plan"
+  },
+  "map_note": {
+    "status": "B",
+    "description": "Ориентир улицы; мозаика жилых фасадов, не конкретный дом.",
+    "source": "https://turkoloco.com/blog/balat-colorful-houses-gps-coordinates-photo-map/"
+  },
+  "media": {
+    "photo": {
+      "source_url": "https://commons.wikimedia.org/wiki/File:Colorful_Balat_houses.jpg",
+      "source_filename": "Colorful Balat houses.jpg",
+      "download_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Colorful_Balat_houses.jpg",
+      "accuracy_note": "Контекстный вид разноцветных домов Балата; конкретный ряд домов может отличаться. Antoloji, CC BY-SA 4.0. https://creativecommons.org/licenses/by-sa/4.0/",
+      "author": "Antoloji",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "credit": "Antoloji / Wikimedia Commons / CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Colorful_Balat_houses.jpg",
+      "path": "content/countries/turkey/cities/istanbul/attractions/fener-balat/points/IST-FENER-BALAT-04/photo.jpg",
+      "review_status": "candidate"
+    }
+  }
+}

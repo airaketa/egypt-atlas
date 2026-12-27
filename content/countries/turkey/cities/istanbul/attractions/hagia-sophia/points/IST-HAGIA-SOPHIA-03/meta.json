@@ -1,0 +1,65 @@
+{
+  "id": "IST-HAGIA-SOPHIA-03",
+  "title": "Деисус: лица поздней Византии",
+  "role": "main",
+  "narrations": {
+    "main": {
+      "text": "main.txt",
+      "status": "source_reviewed",
+      "words": 109,
+      "estimated_minutes": 0.8,
+      "audio": "audio/main.mp3",
+      "text_sha256": "2b48a4dcfbd45d7794c1d8f27453c30b7410225f09860b7b233a830abbb5ec67"
+    },
+    "learn_more": {
+      "text": "learn_more.txt",
+      "status": "source_reviewed",
+      "words": 161,
+      "estimated_minutes": 1.2,
+      "audio": "audio/learn_more.mp3",
+      "text_sha256": "7d938b38f87d9705a8f5a0a169a1450cff4016e6750334d40b3d8ba089b1f57c"
+    }
+  },
+  "source_candidates_unchecked": [
+    "https://www.sussex.ac.uk/byzantine/mosaic/view/structure/id/1",
+    "https://smarthistory.org/late-byzantine-church-architecture",
+    "https://smarthistory.org/picturing-salvation",
+    "https://www.geonames.org/6947665/hagia-sophia.html"
+  ],
+  "sources_checked": [
+    "https://www.sussex.ac.uk/byzantine/mosaic/view/structure/id/1",
+    "https://smarthistory.org/late-byzantine-church-architecture",
+    "https://smarthistory.org/picturing-salvation",
+    "https://www.geonames.org/6947665/hagia-sophia.html"
+  ],
+  "factcheck_status": "source_reviewed_field_unverified",
+  "summary": "Христос, Богоматерь и Иоанн Предтеча в мозаике тринадцатого века.",
+  "where_to_listen": "В южной верхней галерее, у мозаики Деисус, если она доступна для обзора.",
+  "location": {
+    "lng": 28.97988,
+    "lat": 41.00837,
+    "note": "Приблизительное положение объекта по плану; метка не указывает точку допуска или точную позицию внутри.",
+    "source": "https://www.sussex.ac.uk/byzantine/mosaic/view/structure/id/1",
+    "precision": "approx_plan"
+  },
+  "map_note": {
+    "status": "B",
+    "description": "Приблизительное положение объекта по плану; метка не указывает точку допуска или точную позицию внутри.",
+    "source": "https://www.sussex.ac.uk/byzantine/mosaic/view/structure/id/1"
+  },
+  "media": {
+    "photo": {
+      "source_url": "https://commons.wikimedia.org/wiki/File:Deesis_Hagia_Sophia.jpg",
+      "source_filename": "Deesis_Hagia_Sophia.jpg",
+      "download_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Deesis_Hagia_Sophia.jpg",
+      "accuracy_note": "Мозаика Деисус; точное положение наблюдателя зависит от доступности галереи.",
+      "author": "Georges Jansoone (JoJan)",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "credit": "Georges Jansoone (JoJan) — «Deesis Hagia Sophia.jpg», Wikimedia Commons, CC BY-SA 3.0",
+      "attribution_status": "verified",
+      "path": "content/countries/turkey/cities/istanbul/attractions/hagia-sophia/points/IST-HAGIA-SOPHIA-03/photo.jpg",
+      "review_status": "candidate"
+    }
+  }
+}

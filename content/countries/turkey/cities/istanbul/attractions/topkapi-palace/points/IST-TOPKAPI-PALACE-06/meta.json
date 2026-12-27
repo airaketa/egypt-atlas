@@ -1,0 +1,62 @@
+{
+  "id": "IST-TOPKAPI-PALACE-06",
+  "title": "Имперская сокровищница и священные реликвии",
+  "role": "main",
+  "narrations": {
+    "main": {
+      "text": "main.txt",
+      "status": "source_reviewed",
+      "words": 112,
+      "estimated_minutes": 0.9,
+      "audio": "audio/main.mp3",
+      "text_sha256": "506f8e2f409d3e36d55918ff1806ee343495a71f95115a9f9ace794e1792e3b2"
+    },
+    "learn_more": {
+      "text": "learn_more.txt",
+      "status": "source_reviewed",
+      "words": 153,
+      "estimated_minutes": 1.2,
+      "audio": "audio/learn_more.mp3",
+      "text_sha256": "506ff3acd800f8d8cddaad586e7a078df6549174c40a9b68a56f8df15510a931"
+    }
+  },
+  "source_candidates_unchecked": [
+    "https://www.ktb.gov.tr/EN-113764/topkapi-palace.html",
+    "https://www.archnet.org/sites/10492",
+    "https://goturkiye.com/faith/sacred-relics-topkapi-palace"
+  ],
+  "sources_checked": [
+    "https://www.ktb.gov.tr/EN-113764/topkapi-palace.html",
+    "https://www.archnet.org/sites/10492",
+    "https://goturkiye.com/faith/sacred-relics-topkapi-palace"
+  ],
+  "factcheck_status": "source_reviewed_field_unverified",
+  "summary": "Два разных вида дворцового богатства: драгоценности власти и почитаемые реликвии.",
+  "where_to_listen": "В третьем дворе рядом с павильоном священных реликвий; учитывайте музейные указатели к сокровищнице по другую сторону двора.",
+  "location": {
+    "lng": 28.98435,
+    "lat": 41.01359,
+    "note": "Метка павильона священных реликвий; сокровищница в другой части третьего двора. Это две тематически объединенные экспозиции, не единое помещение.",
+    "source": "https://commons.wikimedia.org/wiki/Category:Chamber_of_the_Holy_Mantle_(Topkap%C4%B1_Saray%C4%B1)",
+    "precision": "approx_plan"
+  },
+  "map_note": {
+    "status": "B",
+    "description": "Метка павильона священных реликвий; сокровищница в другой части третьего двора. Это две тематически объединенные экспозиции, не единое помещение.",
+    "source": "https://commons.wikimedia.org/wiki/Category:Chamber_of_the_Holy_Mantle_(Topkap%C4%B1_Saray%C4%B1)"
+  },
+  "media": {
+    "photo": {
+      "source_url": "https://commons.wikimedia.org/wiki/File:Estambul._Entrance_to_Chamber_of_the_Holy_Mantle.jpg",
+      "source_filename": "Estambul. Entrance to Chamber of the Holy Mantle.jpg",
+      "download_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Estambul._Entrance_to_Chamber_of_the_Holy_Mantle.jpg",
+      "accuracy_note": "Вход в павильон Священной мантии, не изображение экспозиции сокровищницы.",
+      "author": "LBM1948",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "credit": "LBM1948 / Wikimedia Commons — CC BY-SA 4.0",
+      "path": "content/countries/turkey/cities/istanbul/attractions/topkapi-palace/points/IST-TOPKAPI-PALACE-06/photo.jpg",
+      "review_status": "candidate"
+    }
+  }
+}

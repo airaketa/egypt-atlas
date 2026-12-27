@@ -1,0 +1,62 @@
+{
+  "id": "IST-BOSPHORUS-KADIKOY-03",
+  "title": "Бык на площади Алтыйол",
+  "role": "main",
+  "narrations": {
+    "main": {
+      "text": "main.txt",
+      "status": "source_reviewed",
+      "words": 112,
+      "estimated_minutes": 0.9,
+      "audio": "audio/main.mp3",
+      "text_sha256": "2097719e52ec1eeb8e97b14d8e2980e96dccdc5c8b690b4d4d1795263af9db10"
+    },
+    "learn_more": {
+      "text": "learn_more.txt",
+      "status": "source_reviewed",
+      "words": 169,
+      "estimated_minutes": 1.3,
+      "audio": "audio/learn_more.mp3",
+      "text_sha256": "328b00d867536e47ca50f1db84f8b19825e615c1f98953b0cc2fc11358c53ac0"
+    }
+  },
+  "source_candidates_unchecked": [
+    "https://kulturenvanteri.com/asset/kadikoy-boga-heykeli",
+    "https://floryatour.com/places/kadikoy-bull-statue/",
+    "https://goturkiye.com/istanbul/the-24-hour-hustle-and-bustle"
+  ],
+  "sources_checked": [
+    "https://kulturenvanteri.com/asset/kadikoy-boga-heykeli",
+    "https://floryatour.com/places/kadikoy-bull-statue/",
+    "https://goturkiye.com/istanbul/the-24-hour-hustle-and-bustle"
+  ],
+  "factcheck_status": "source_reviewed_field_unverified",
+  "summary": "Путешествовавшая по городу бронзовая скульптура, ставшая местом встреч.",
+  "where_to_listen": "На тротуаре рядом с площадью Altıyol; не выходи на автомобильную часть перекрёстка.",
+  "location": {
+    "lng": 29.029193,
+    "lat": 40.990472,
+    "note": "Ориентир скульптуры на площади.",
+    "source": "https://kulturenvanteri.com/asset/kadikoy-boga-heykeli",
+    "precision": "approx_plan"
+  },
+  "map_note": {
+    "status": "B",
+    "description": "Ориентир скульптуры на площади.",
+    "source": "https://kulturenvanteri.com/asset/kadikoy-boga-heykeli"
+  },
+  "media": {
+    "photo": {
+      "source_url": "https://commons.wikimedia.org/wiki/File:Kad%C4%B1k%C3%B6y_Bull_Statue.jpg",
+      "source_filename": "Kadıköy Bull Statue.jpg",
+      "download_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Kad%C4%B1k%C3%B6y_Bull_Statue.jpg",
+      "accuracy_note": "Вид объекта; не гарантирует точного совпадения с местом прослушивания. Louis.herman, CC BY-SA 3.0. https://creativecommons.org/licenses/by-sa/3.0/",
+      "author": "Louis.herman",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "credit": "Louis.herman / Wikimedia Commons / CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File:Kad%C4%B1k%C3%B6y_Bull_Statue.jpg",
+      "path": "content/countries/turkey/cities/istanbul/attractions/bosphorus-kadikoy/points/IST-BOSPHORUS-KADIKOY-03/photo.jpg",
+      "review_status": "candidate"
+    }
+  }
+}

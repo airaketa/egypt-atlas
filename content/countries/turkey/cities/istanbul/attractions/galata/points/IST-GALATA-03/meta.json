@@ -1,0 +1,62 @@
+{
+  "id": "IST-GALATA-03",
+  "title": "Галатская башня",
+  "role": "main",
+  "narrations": {
+    "main": {
+      "text": "main.txt",
+      "status": "source_reviewed",
+      "words": 117,
+      "estimated_minutes": 0.9,
+      "audio": "audio/main.mp3",
+      "text_sha256": "dafd670c016c0f2689dbb437ee3963f18712f55b354e75d3d5422159c6859022"
+    },
+    "learn_more": {
+      "text": "learn_more.txt",
+      "status": "source_reviewed",
+      "words": 168,
+      "estimated_minutes": 1.3,
+      "audio": "audio/learn_more.mp3",
+      "text_sha256": "31159d373195c2bf2ba0733051108c6664e8a4a38629f5ff6f55775963820ee4"
+    }
+  },
+  "source_candidates_unchecked": [
+    "https://muze.gov.tr/s3/MysFileLibrary/566f7fe8-c812-421d-9baa-86e7bb228337.pdf",
+    "https://galatakulesi.gov.tr/tarihce",
+    "https://muze.gov.tr/urun-detay?CatalogNo=WEB-GLT03-87-009"
+  ],
+  "sources_checked": [
+    "https://muze.gov.tr/s3/MysFileLibrary/566f7fe8-c812-421d-9baa-86e7bb228337.pdf",
+    "https://galatakulesi.gov.tr/tarihce",
+    "https://muze.gov.tr/urun-detay?CatalogNo=WEB-GLT03-87-009"
+  ],
+  "factcheck_status": "source_reviewed_field_unverified",
+  "summary": "Средневековая генуэзская башня, многократно перестроенная в османскую эпоху.",
+  "where_to_listen": "На площади возле башни. Если поднялся наверх, послушай также на смотровой площадке, не мешая другим.",
+  "location": {
+    "lng": 28.974156,
+    "lat": 41.025656,
+    "note": "Центр сооружения, не вход или смотровая площадка.",
+    "source": "https://en.wikipedia.org/wiki/Galata_Tower",
+    "precision": "approx_plan"
+  },
+  "map_note": {
+    "status": "B",
+    "description": "Центр сооружения, не вход или смотровая площадка.",
+    "source": "https://en.wikipedia.org/wiki/Galata_Tower"
+  },
+  "media": {
+    "photo": {
+      "source_url": "https://commons.wikimedia.org/wiki/File:Galata_Tower_-_Istanbul.jpg",
+      "source_filename": "Galata Tower - Istanbul.jpg",
+      "download_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Galata_Tower_-_Istanbul.jpg",
+      "accuracy_note": "Вид объекта; не гарантирует точного совпадения с местом прослушивания. İlke.bahceci, CC0 1.0. https://creativecommons.org/publicdomain/zero/1.0/",
+      "author": "İlke.bahceci",
+      "license": "CC0 1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "credit": "İlke.bahceci / Wikimedia Commons / CC0 1.0 — https://commons.wikimedia.org/wiki/File:Galata_Tower_-_Istanbul.jpg",
+      "path": "content/countries/turkey/cities/istanbul/attractions/galata/points/IST-GALATA-03/photo.jpg",
+      "review_status": "candidate"
+    }
+  }
+}

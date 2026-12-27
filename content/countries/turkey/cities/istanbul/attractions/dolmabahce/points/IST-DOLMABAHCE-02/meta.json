@@ -1,0 +1,60 @@
+{
+  "id": "IST-DOLMABAHCE-02",
+  "title": "Селямлык: парадная хрустальная лестница",
+  "role": "main",
+  "narrations": {
+    "main": {
+      "text": "main.txt",
+      "status": "source_reviewed",
+      "words": 107,
+      "estimated_minutes": 0.8,
+      "audio": "audio/main.mp3",
+      "text_sha256": "b2f04ec70ea6de1338ecf8f5d183d219e2fc5218466881aa4d0c122478bda753"
+    },
+    "learn_more": {
+      "text": "learn_more.txt",
+      "status": "source_reviewed",
+      "words": 171,
+      "estimated_minutes": 1.3,
+      "audio": "audio/learn_more.mp3",
+      "text_sha256": "4bf4294c6c6ab0b99f7d3801d48ec681d3502a9a4d49043fd9d1088e1191ae12"
+    }
+  },
+  "source_candidates_unchecked": [
+    "https://www.ktb.gov.tr/EN-103973/istanbul---dolmabahce-palace.html",
+    "https://www.millisaraylar.gov.tr/Lokasyon/3/Dolmabahce-Sarayi?culture=en"
+  ],
+  "sources_checked": [
+    "https://www.ktb.gov.tr/EN-103973/istanbul---dolmabahce-palace.html",
+    "https://www.millisaraylar.gov.tr/Lokasyon/3/Dolmabahce-Sarayi?culture=en"
+  ],
+  "factcheck_status": "source_reviewed_field_unverified",
+  "summary": "Парадная административная часть и демонстрация имперского статуса.",
+  "where_to_listen": "В административной части дворца, рядом с Хрустальной лестницей, если она входит в доступный маршрут.",
+  "location": {
+    "lng": 28.998,
+    "lat": 41.0386,
+    "note": "Приблизительный географический ориентир юго-западной части главного корпуса; точный зал по GPS не определяется.",
+    "source": "https://commons.wikimedia.org/wiki/Category:Dolmabah%C3%A7e_Palace",
+    "precision": "approx_plan"
+  },
+  "map_note": {
+    "status": "B",
+    "description": "Приблизительный географический ориентир юго-западной части главного корпуса; точный зал по GPS не определяется.",
+    "source": "https://commons.wikimedia.org/wiki/Category:Dolmabah%C3%A7e_Palace"
+  },
+  "media": {
+    "photo": {
+      "source_url": "https://commons.wikimedia.org/wiki/File:Dolmabache_crystal_staircase.JPG",
+      "source_filename": "Dolmabache crystal staircase.JPG",
+      "download_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Dolmabache_crystal_staircase.JPG",
+      "accuracy_note": "Вид объекта; не гарантирует точного совпадения с местом прослушивания. Lugwrench, public domain.",
+      "author": "Lugwrench",
+      "license": "Public domain (author release)",
+      "license_url": "https://commons.wikimedia.org/wiki/File:Dolmabache_crystal_staircase.JPG",
+      "credit": "Lugwrench / Wikimedia Commons / Public domain (author release) — https://commons.wikimedia.org/wiki/File:Dolmabache_crystal_staircase.JPG",
+      "path": "content/countries/turkey/cities/istanbul/attractions/dolmabahce/points/IST-DOLMABAHCE-02/photo.jpg",
+      "review_status": "candidate"
+    }
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "id": "IST-ISTIKLAL-TAKSIM-01",
+  "title": "Улица Истикляль и красный трамвай",
+  "role": "main",
+  "narrations": {
+    "main": {
+      "text": "main.txt",
+      "status": "source_reviewed",
+      "words": 113,
+      "estimated_minutes": 0.9,
+      "audio": "audio/main.mp3",
+      "text_sha256": "42e153a421c0e68e9131f3b47877781ed436833be472a7b26a1a9b1871fdf3b9"
+    },
+    "learn_more": {
+      "text": "learn_more.txt",
+      "status": "source_reviewed",
+      "words": 161,
+      "estimated_minutes": 1.2,
+      "audio": "audio/learn_more.mp3",
+      "text_sha256": "c4587039c56973c60b334e6c8711f0704d75ceaeca13f4065446f2bba205a8cf"
+    }
+  },
+  "source_candidates_unchecked": [
+    "https://goturkiye.com/tr/istanbul/grande-rue-de-p%C3%A9ra",
+    "https://goturkiye.com/tr/istanbul/beyoglu",
+    "https://iett.istanbul/bbimages/webimage/file/stratejik-plan_iett.pdf"
+  ],
+  "sources_checked": [
+    "https://goturkiye.com/tr/istanbul/grande-rue-de-p%C3%A9ra",
+    "https://goturkiye.com/tr/istanbul/beyoglu",
+    "https://iett.istanbul/bbimages/webimage/file/stratejik-plan_iett.pdf"
+  ],
+  "factcheck_status": "source_reviewed_field_unverified",
+  "summary": "Бывшая Гранд-рю-де-Пера: городская архитектура, торговля и общественная жизнь.",
+  "where_to_listen": "На пешеходной части Истикляль, в районе церкви Святого Антония; не стой на путях.",
+  "location": {
+    "lng": 28.9764,
+    "lat": 41.032501,
+    "note": "Ориентир у церкви Святого Антония; слушать на пешеходной улице, не внутри церкви.",
+    "source": "https://www.latlong.net/place/the-church-of-st-anthony-of-padua-istanbul-turkey-29096.html",
+    "precision": "approx_plan"
+  },
+  "map_note": {
+    "status": "B",
+    "description": "Ориентир у церкви Святого Антония; слушать на пешеходной улице, не внутри церкви.",
+    "source": "https://www.latlong.net/place/the-church-of-st-anthony-of-padua-istanbul-turkey-29096.html"
+  },
+  "media": {
+    "photo": {
+      "source_url": "https://commons.wikimedia.org/wiki/File:IstanbulNostalgicTram_%281%29.JPG",
+      "source_filename": "IstanbulNostalgicTram (1).JPG",
+      "download_url": "https://commons.wikimedia.org/wiki/Special:FilePath/IstanbulNostalgicTram_%281%29.JPG",
+      "accuracy_note": "Вид объекта; не гарантирует точного совпадения с местом прослушивания. CeeGee, CC BY-SA 4.0. https://creativecommons.org/licenses/by-sa/4.0/",
+      "author": "CeeGee",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "credit": "CeeGee / Wikimedia Commons / CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:IstanbulNostalgicTram_%281%29.JPG",
+      "path": "content/countries/turkey/cities/istanbul/attractions/istiklal-taksim/points/IST-ISTIKLAL-TAKSIM-01/photo.jpg",
+      "review_status": "candidate"
+    }
+  }
+}

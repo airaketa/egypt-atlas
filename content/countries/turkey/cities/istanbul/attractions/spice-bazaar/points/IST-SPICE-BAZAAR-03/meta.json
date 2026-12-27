@@ -1,0 +1,62 @@
+{
+  "id": "IST-SPICE-BAZAAR-03",
+  "title": "Новая мечеть — Yeni Cami",
+  "role": "main",
+  "narrations": {
+    "main": {
+      "text": "main.txt",
+      "status": "source_reviewed",
+      "words": 116,
+      "estimated_minutes": 0.9,
+      "audio": "audio/main.mp3",
+      "text_sha256": "84917f9023160916a077b8d248e6d35cf81163d6b0cedebb468aa1e1d4d5e3ad"
+    },
+    "learn_more": {
+      "text": "learn_more.txt",
+      "status": "source_reviewed",
+      "words": 155,
+      "estimated_minutes": 1.2,
+      "audio": "audio/learn_more.mp3",
+      "text_sha256": "536dc67eeef0da24f2b7e767070c645d671d5e57b400b985f90bca1e2de373ac"
+    }
+  },
+  "source_candidates_unchecked": [
+    "https://istanbuluseyret.ibb.istanbul/en/touristic-camera/misir-carsisi",
+    "https://www.ktb.gov.tr/EN-113802/egyptian-carsisi.html",
+    "https://basin.ktb.gov.tr/TR-336033/restorasyonu-tamamlanan-yeni-camii-acildi.html"
+  ],
+  "sources_checked": [
+    "https://istanbuluseyret.ibb.istanbul/en/touristic-camera/misir-carsisi",
+    "https://www.ktb.gov.tr/EN-113802/egyptian-carsisi.html",
+    "https://basin.ktb.gov.tr/TR-336033/restorasyonu-tamamlanan-yeni-camii-acildi.html"
+  ],
+  "factcheck_status": "source_reviewed_field_unverified",
+  "summary": "История двух валиде-султан и одной из самых заметных мечетей Эминёню.",
+  "where_to_listen": "С площади возле фасада Новой мечети, со стороны базара.",
+  "location": {
+    "lng": 28.972,
+    "lat": 41.01696,
+    "note": "Ориентир на местности по положению исторического объекта; не точка входа и не навигация по комнатам.",
+    "source": "https://commons.wikimedia.org/wiki/New_Mosque_in_Istanbul",
+    "precision": "approx_plan"
+  },
+  "map_note": {
+    "status": "B",
+    "description": "Ориентир на местности по положению исторического объекта; не точка входа и не навигация по комнатам.",
+    "source": "https://commons.wikimedia.org/wiki/New_Mosque_in_Istanbul"
+  },
+  "media": {
+    "photo": {
+      "source_url": "https://commons.wikimedia.org/wiki/File:Yeni_Cami-New_Mosque.jpg",
+      "source_filename": "Yeni Cami-New Mosque.jpg",
+      "download_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Yeni_Cami-New_Mosque.jpg",
+      "accuracy_note": "Новая мечеть, общий внешний вид; снимок сделан с прилегающего пространства.",
+      "author": "Sarbast.T.Hameed",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "credit": "Sarbast.T.Hameed / Wikimedia Commons — CC BY-SA 4.0",
+      "path": "content/countries/turkey/cities/istanbul/attractions/spice-bazaar/points/IST-SPICE-BAZAAR-03/photo.jpg",
+      "review_status": "candidate"
+    }
+  }
+}

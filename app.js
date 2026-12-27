@@ -273,8 +273,19 @@ function bindProgramSwitch(route,attraction) {
     renderRoute(false);
   }));
 }
-function attractionThumbnail(attraction) {
-  return attraction.points.find(point=>point.media?.photo?.path)?.media.photo.path||'';
+function attractionThumbnailPhoto(attraction) {
+  return attraction.points.find(point=>point.media?.photo?.path)?.media.photo||null;
+}
+function photoCreditLabel(photo) {
+  if(!photo?.author||!photo?.license)return '';
+  return `${photo.author} · ${photo.license}`;
+}
+function photoCreditHtml(photo,showLegacySource=false) {
+  const source=safeExternalUrl(photo?.source_url||''),license=safeExternalUrl(photo?.license_url||'');
+  const label=photoCreditLabel(photo);
+  if(!label)return showLegacySource&&source?`<a class="source-link" href="${escapeHtml(source)}" target="_blank" rel="noopener">Источник фотографии ↗</a>`:'';
+  const title=(photo.source_filename||'Wikimedia Commons').replaceAll('_',' ');
+  return `<p class="source-link">Фото: ${escapeHtml(label)}${source?` · <a href="${escapeHtml(source)}" target="_blank" rel="noopener">${escapeHtml(title)} ↗</a>`:''}${license?` · <a href="${escapeHtml(license)}" target="_blank" rel="noopener">Лицензия ↗</a>`:''}</p>`;
 }
 function pointList(route,attraction,points) {
   return `<div class="points-list">${points.map((point,index)=>`<a class="point-card" href="${href('point',route.countryId,route.cityId,attraction.id,point.id)}">
@@ -282,10 +293,10 @@ function pointList(route,attraction,points) {
 }
 function cityPreviewPhoto(data) {
   for(const attraction of data?.attractions||[]){
-    const photo=attractionThumbnail(attraction);
+    const photo=attractionThumbnailPhoto(attraction);
     if(photo)return photo;
   }
-  return '';
+  return null;
 }
 function showCityDialog(dialog) {
   dialog.scrollTop=0;
@@ -299,13 +310,13 @@ async function openCityDialog(countryId,cityId) {
   showCityDialog(dialog);
   try {
     const data=await cityData(countryId,cityId);if(token!==state.cityDialogToken||!dialog.open)return;
-    const image=cityPreviewPhoto(data),summary=data.city?.summary||ref.summary||`Аудиогид по городу ${ref.title}: главные места, маршруты и истории.`;
+    const photo=cityPreviewPhoto(data),image=photo?.path||'',summary=data.city?.summary||ref.summary||`Аудиогид по городу ${ref.title}: главные места, маршруты и истории.`;
     const attractionCount=data.attractions?.length||ref.attraction_count||0;
     const pointCount=(data.attractions||[]).reduce((sum,attraction)=>sum+(attraction.points?.length||0),0);
     const storyCount=data.stories?.episodes?.length||ref.story_count||0;
     $('city-dialog-content').innerHTML=`<article class="city-dialog-card">
       ${image?`<div class="city-dialog-photo"><img src="${escapeHtml(image)}" alt="${escapeHtml(ref.title)}"></div>`:''}
-      <div class="city-dialog-copy"><span class="eyebrow">Город</span><h2 id="city-dialog-title">${escapeHtml(ref.title)}</h2><p class="city-dialog-summary">${escapeHtml(summary)}</p>
+      <div class="city-dialog-copy"><span class="eyebrow">Город</span><h2 id="city-dialog-title">${escapeHtml(ref.title)}</h2><p class="city-dialog-summary">${escapeHtml(summary)}</p>${photoCreditHtml(photo)}
         <div class="city-dialog-stats" aria-label="Статистика города"><span><strong>${attractionCount}</strong> достопримечательностей</span><span><strong>${pointCount}</strong> точек</span><span><strong>${storyCount}</strong> историй</span></div>
         <div class="city-dialog-actions"><a class="primary-button" href="${href('radio',countryId,cityId)}">Радио города</a><a class="secondary-button" href="${href('map',countryId,cityId)}">Перейти на карту →</a></div>
       </div></article>`;
@@ -320,7 +331,7 @@ async function openCityDialog(countryId,cityId) {
 function openAttractionDialog(route,data,attractionId) {
   const attraction=data.attractions?.find(item=>item.id===attractionId);if(!attraction)return;
   state.cityDialogToken++;
-  const dialog=$('city-dialog'),image=attractionThumbnail(attraction),pointCount=attraction.points?.length||0;
+  const dialog=$('city-dialog'),photo=attractionThumbnailPhoto(attraction),image=photo?.path||'',pointCount=attraction.points?.length||0;
   const mustSeeCount=attraction.programs?.must_see?.ordered_point_ids?.length||0;
   const photoCount=(attraction.points||[]).filter(point=>point.media?.photo?.path).length;
   const summary=attraction.summary||attraction.description||`${attraction.title} — аудиомаршрут по ${pointCount} точкам с короткой и полной программой.`;
@@ -330,7 +341,7 @@ function openAttractionDialog(route,data,attractionId) {
   $('city-dialog-close').setAttribute('aria-label','Закрыть достопримечательность');
   $('city-dialog-content').innerHTML=`<article class="city-dialog-card">
     ${image?`<div class="city-dialog-photo"><img src="${escapeHtml(image)}" alt="${escapeHtml(attraction.title)}"></div>`:''}
-    <div class="city-dialog-copy"><span class="eyebrow">Достопримечательность</span><h2 id="city-dialog-title">${escapeHtml(attraction.title)}</h2><p class="city-dialog-summary">${escapeHtml(summary)}</p>
+    <div class="city-dialog-copy"><span class="eyebrow">Достопримечательность</span><h2 id="city-dialog-title">${escapeHtml(attraction.title)}</h2><p class="city-dialog-summary">${escapeHtml(summary)}</p>${photoCreditHtml(photo)}
       <div class="city-dialog-stats" aria-label="Статистика достопримечательности"><span><strong>${pointCount}</strong> точек</span><span><strong>${mustSeeCount}</strong> в главном</span><span><strong>${photoCount}</strong> фото</span></div>
       <div class="city-dialog-actions city-dialog-actions-single"><a class="primary-button" href="${destination}">${actionLabel}</a></div>
     </div></article>`;
@@ -393,8 +404,8 @@ async function renderCityList(route) {
   $('app-main').innerHTML=`<div class="page list-tab-page">
     ${listSectionBreadcrumb([{title:country.title,url:href('list',country.id)}])}
     <div class="list-page-head"><h1 class="page-title">${escapeHtml(city.title)}</h1><p class="page-lead">Выберите достопримечательность, чтобы открыть список её точек.</p></div>
-    <div class="hierarchy-list">${data.attractions.map((attraction,index)=>{const image=attractionThumbnail(attraction);return `<a class="hierarchy-card attraction-list-card" href="${href('list',route.countryId,route.cityId,attraction.id)}">
-      ${image?`<img src="${escapeHtml(image)}" alt="" loading="lazy">`:`<span class="hierarchy-index">${String(index+1).padStart(2,'0')}</span>`}<span><strong>${escapeHtml(attraction.title)}</strong><small>${attraction.points.length} точек · полный и must-see</small></span><span class="chevron">›</span>
+    <div class="hierarchy-list">${data.attractions.map((attraction,index)=>{const photo=attractionThumbnailPhoto(attraction),image=photo?.path||'',credit=photoCreditLabel(photo);return `<a class="hierarchy-card attraction-list-card" href="${href('list',route.countryId,route.cityId,attraction.id)}">
+      ${image?`<img src="${escapeHtml(image)}" alt="" loading="lazy">`:`<span class="hierarchy-index">${String(index+1).padStart(2,'0')}</span>`}<span><strong>${escapeHtml(attraction.title)}</strong><small>${attraction.points.length} точек · полный и must-see</small>${credit?`<small>Фото: ${escapeHtml(credit)}</small>`:''}</span><span class="chevron">›</span>
     </a>`;}).join('')}</div>
   </div>`;
 }
@@ -485,6 +496,7 @@ function openPointDialog(route,attraction,programPoints,pointId) {
       </div>
     </div>
     <div class="point-dialog-body">
+      ${photoCreditHtml(photo)}
       <div class="point-dialog-actions"><button class="primary-button" type="button" data-play="${escapeHtml(main.audio)}" data-title="${escapeHtml(point.title)}" data-next-play="${escapeHtml(more.audio)}" data-next-title="${escapeHtml(point.title)} · Хочу узнать больше"><span data-play-glyph>▶</span> Основной рассказ</button>
       <button class="secondary-button" type="button" data-play="${escapeHtml(more.audio)}" data-title="${escapeHtml(point.title)} · Хочу узнать больше"><span data-play-glyph>▶</span> Хочу узнать больше</button></div>
       <details class="point-dialog-text"><summary>Подробнее и тексты рассказов</summary><p class="point-dialog-details-location"><strong>Где слушать:</strong> ${escapeHtml(point.where_to_listen||'У памятника, не мешая проходу.')}</p><h3>Основной рассказ</h3><p class="narration-text">${escapeHtml(main.text)}</p><h3>Хочу узнать больше</h3><p class="narration-text">${escapeHtml(more.text)}</p>${sources.length?`<p>${sources.map(url=>`<a class="source-link" href="${escapeHtml(url)}" target="_blank" rel="noopener">Источник-кандидат ↗</a>`).join('<br>')}</p>`:''}</details>
@@ -542,7 +554,7 @@ async function renderPoint(route) {
         ${sources.length?`<p>${sources.map(url=>`<a class="source-link" href="${escapeHtml(url)}" target="_blank" rel="noopener">Источник-кандидат ↗</a>`).join('<br>')}</p>`:''}
       </details>
     </section>
-    ${photo.source_url?`<a class="source-link" href="${escapeHtml(safeExternalUrl(photo.source_url))}" target="_blank" rel="noopener">Источник фотографии ↗</a>`:''}
+    ${photoCreditHtml(photo,true)}
   </div>`;
 }
 

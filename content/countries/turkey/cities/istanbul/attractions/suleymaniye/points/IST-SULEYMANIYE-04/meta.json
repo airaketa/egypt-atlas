@@ -1,0 +1,62 @@
+{
+  "id": "IST-SULEYMANIYE-04",
+  "title": "Терраса и городская панорама",
+  "role": "main",
+  "narrations": {
+    "main": {
+      "text": "main.txt",
+      "status": "source_reviewed",
+      "words": 112,
+      "estimated_minutes": 0.9,
+      "audio": "audio/main.mp3",
+      "text_sha256": "d7154fccdff41d16de8f7088de898b165638c2bd908d14b8d117d2b819f6575e"
+    },
+    "learn_more": {
+      "text": "learn_more.txt",
+      "status": "source_reviewed",
+      "words": 151,
+      "estimated_minutes": 1.2,
+      "audio": "audio/learn_more.mp3",
+      "text_sha256": "c29106e4a8cb3e521f21a65c9e0399a3a865d43cf9bf3027d2270bf8027290e3"
+    }
+  },
+  "source_candidates_unchecked": [
+    "https://www.archnet.org/sites/2024",
+    "https://next.archnet.org/publications/1446",
+    "https://www.islamicarchitecturalheritage.com/listings/suleymaniye-mosque"
+  ],
+  "sources_checked": [
+    "https://www.archnet.org/sites/2024",
+    "https://next.archnet.org/publications/1446",
+    "https://www.islamicarchitecturalheritage.com/listings/suleymaniye-mosque"
+  ],
+  "factcheck_status": "source_reviewed_field_unverified",
+  "summary": "Мечеть как центр общественной жизни и доминанта городской панорамы.",
+  "where_to_listen": "На стороне комплекса, обращенной к Золотому Рогу, у любого разрешенного обзорного места.",
+  "location": {
+    "lng": 28.96415,
+    "lat": 41.01625,
+    "note": "Примерный ориентир восточной стороны ансамбля; найдите доступную обзорную площадку сами, не следуйте геометке через ограждения.",
+    "source": "https://gene7r.com/locations/suleymaniye-mosque",
+    "precision": "approx_plan"
+  },
+  "map_note": {
+    "status": "B",
+    "description": "Примерный ориентир восточной стороны ансамбля; найдите доступную обзорную площадку сами, не следуйте геометке через ограждения.",
+    "source": "https://gene7r.com/locations/suleymaniye-mosque"
+  },
+  "media": {
+    "photo": {
+      "source_url": "https://commons.wikimedia.org/wiki/File:Views_of_S%C3%BCleymaniye_Mosque_from_the_Golden_Horn.jpg",
+      "source_filename": "Views of Süleymaniye Mosque from the Golden Horn.jpg",
+      "download_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Views_of_S%C3%BCleymaniye_Mosque_from_the_Golden_Horn.jpg",
+      "accuracy_note": "Контекстный внешний вид мечети со стороны Золотого Рога, не изображение с террасы.",
+      "author": "Canercangul",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "credit": "Canercangul / Wikimedia Commons — CC BY-SA 4.0",
+      "path": "content/countries/turkey/cities/istanbul/attractions/suleymaniye/points/IST-SULEYMANIYE-04/photo.jpg",
+      "review_status": "candidate"
+    }
+  }
+}

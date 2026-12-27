@@ -29,8 +29,20 @@ def fail(message: str) -> None:
 def main() -> int:
     tree = ContentTree()
     summary = tree.summary()
-    if (summary["countries"], summary["cities"], summary["attractions"], summary["points"], summary["audio"]) != (1, 3, 12, 82, 217):
-        fail(f"Unexpected migrated Egypt baseline: {summary}")
+    # Content grows by adding country/city packages. Validate the declared counts
+    # instead of assuming the original Egypt-only migration is the whole catalog.
+    if not all(summary[key] > 0 for key in ("countries", "cities", "attractions", "points", "audio")):
+        fail(f"Empty Atlas content: {summary}")
+    for country in tree.countries:
+        catalog_cities = {item["id"] for item in country.catalog.get("cities", [])}
+        manifest_cities = {city.manifest["city_id"] for city in tree.cities if city.country.path == country.path}
+        if catalog_cities != manifest_cities:
+            fail(f"Country city index mismatch: {country.manifest['country_id']}")
+    for city in tree.cities:
+        attractions = [item for item in tree.attractions if item.city.path == city.path]
+        episodes = tree.city_stories(city)[0].get("episodes", [])
+        if city.catalog.get("attraction_count") != len(attractions) or city.catalog.get("story_count") != len(episodes):
+            fail(f"Catalog counts differ from source: {city.manifest['id']}")
 
     point_ids = {point.meta["id"] for point in tree.points}
     for country in tree.countries:

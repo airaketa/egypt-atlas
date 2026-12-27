@@ -1,0 +1,62 @@
+{
+  "id": "IST-SULEYMANIYE-03",
+  "title": "Усыпальницы Сулеймана и Хюррем",
+  "role": "main",
+  "narrations": {
+    "main": {
+      "text": "main.txt",
+      "status": "source_reviewed",
+      "words": 113,
+      "estimated_minutes": 0.9,
+      "audio": "audio/main.mp3",
+      "text_sha256": "159f15231494451c90e081429525f141e7a5a01ffb0dc40ebb4b30e3145bdb27"
+    },
+    "learn_more": {
+      "text": "learn_more.txt",
+      "status": "source_reviewed",
+      "words": 152,
+      "estimated_minutes": 1.2,
+      "audio": "audio/learn_more.mp3",
+      "text_sha256": "5145e7da2e5e6478aa454222547e158989882d01fb4ddd69e0352c080edb93b9"
+    }
+  },
+  "source_candidates_unchecked": [
+    "https://www.archnet.org/sites/2024",
+    "https://next.archnet.org/publications/1446",
+    "https://www.archnet.org/sites/20735"
+  ],
+  "sources_checked": [
+    "https://www.archnet.org/sites/2024",
+    "https://next.archnet.org/publications/1446",
+    "https://www.archnet.org/sites/20735"
+  ],
+  "factcheck_status": "source_reviewed_field_unverified",
+  "summary": "Две усыпальницы напоминают о правителе и влиятельной женщине османского дома.",
+  "where_to_listen": "У мавзолеев за молитвенным залом; слушайте снаружи, если вход недоступен.",
+  "location": {
+    "lng": 28.9648,
+    "lat": 41.01562,
+    "note": "Ориентир на местности по положению исторического объекта; не точка входа и не навигация по комнатам.",
+    "source": "https://commons.wikimedia.org/wiki/File:Mausoleum_of_Roxelana_02.jpg",
+    "precision": "approx_plan"
+  },
+  "map_note": {
+    "status": "B",
+    "description": "Ориентир на местности по положению исторического объекта; не точка входа и не навигация по комнатам.",
+    "source": "https://commons.wikimedia.org/wiki/File:Mausoleum_of_Roxelana_02.jpg"
+  },
+  "media": {
+    "photo": {
+      "source_url": "https://commons.wikimedia.org/wiki/File:Mausoleum_of_Roxelana_02.jpg",
+      "source_filename": "Mausoleum of Roxelana 02.jpg",
+      "download_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Mausoleum_of_Roxelana_02.jpg",
+      "accuracy_note": "Внешний вид мавзолея Хюррем с территории кладбища; султанский мавзолей расположен рядом.",
+      "author": "Bernard Gagnon",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "credit": "Bernard Gagnon / Wikimedia Commons — CC BY-SA 3.0",
+      "path": "content/countries/turkey/cities/istanbul/attractions/suleymaniye/points/IST-SULEYMANIYE-03/photo.jpg",
+      "review_status": "candidate"
+    }
+  }
+}

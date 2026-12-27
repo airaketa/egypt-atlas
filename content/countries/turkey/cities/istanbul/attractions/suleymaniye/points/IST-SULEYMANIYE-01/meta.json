@@ -1,0 +1,62 @@
+{
+  "id": "IST-SULEYMANIYE-01",
+  "title": "Двор мечети и силуэт",
+  "role": "main",
+  "narrations": {
+    "main": {
+      "text": "main.txt",
+      "status": "source_reviewed",
+      "words": 113,
+      "estimated_minutes": 0.9,
+      "audio": "audio/main.mp3",
+      "text_sha256": "05314a4a7af641f9effc42a845bd88be4e6c4a1cb979a0f2e794fbfc15660f4f"
+    },
+    "learn_more": {
+      "text": "learn_more.txt",
+      "status": "source_reviewed",
+      "words": 153,
+      "estimated_minutes": 1.2,
+      "audio": "audio/learn_more.mp3",
+      "text_sha256": "d5732a7f2bfd5d8b9615202b15ddd6c5b805ee1481564c10d44bf91329dd04f1"
+    }
+  },
+  "source_candidates_unchecked": [
+    "https://www.archnet.org/sites/2024",
+    "https://next.archnet.org/publications/1446",
+    "https://www.islamicarchitecturalheritage.com/listings/suleymaniye-mosque"
+  ],
+  "sources_checked": [
+    "https://www.archnet.org/sites/2024",
+    "https://next.archnet.org/publications/1446",
+    "https://www.islamicarchitecturalheritage.com/listings/suleymaniye-mosque"
+  ],
+  "factcheck_status": "source_reviewed_field_unverified",
+  "summary": "Один из главных архитектурных ансамблей эпохи Сулеймана Великолепного.",
+  "where_to_listen": "На просторном дворе Сулеймание с видом на главный фасад, если проход доступен.",
+  "location": {
+    "lng": 28.96314,
+    "lat": 41.01674,
+    "note": "Ориентир на местности по положению исторического объекта; не точка входа и не навигация по комнатам.",
+    "source": "https://istanbuldakicamiler.com/mosques/suleymaniye-mosque/",
+    "precision": "approx_plan"
+  },
+  "map_note": {
+    "status": "B",
+    "description": "Ориентир на местности по положению исторического объекта; не точка входа и не навигация по комнатам.",
+    "source": "https://istanbuldakicamiler.com/mosques/suleymaniye-mosque/"
+  },
+  "media": {
+    "photo": {
+      "source_url": "https://commons.wikimedia.org/wiki/File:Suleymaniye_DSCF3581.jpg",
+      "source_filename": "Suleymaniye DSCF3581.jpg",
+      "download_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Suleymaniye_DSCF3581.jpg",
+      "accuracy_note": "Вид двора Сулеймание с аркадой.",
+      "author": "R Prazeres",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "credit": "R Prazeres / Wikimedia Commons — CC BY-SA 4.0",
+      "path": "content/countries/turkey/cities/istanbul/attractions/suleymaniye/points/IST-SULEYMANIYE-01/photo.jpg",
+      "review_status": "candidate"
+    }
+  }
+}

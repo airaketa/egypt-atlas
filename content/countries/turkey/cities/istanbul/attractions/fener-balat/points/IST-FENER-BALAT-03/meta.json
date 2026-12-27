@@ -1,0 +1,62 @@
+{
+  "id": "IST-FENER-BALAT-03",
+  "title": "Церковь Святого Стефана",
+  "role": "main",
+  "narrations": {
+    "main": {
+      "text": "main.txt",
+      "status": "source_reviewed",
+      "words": 109,
+      "estimated_minutes": 0.8,
+      "audio": "audio/main.mp3",
+      "text_sha256": "4c5863c8c188be7f739d473ce7d33487a8325b17ba56085b8c6aa888b4bc85e5"
+    },
+    "learn_more": {
+      "text": "learn_more.txt",
+      "status": "source_reviewed",
+      "words": 160,
+      "estimated_minutes": 1.2,
+      "audio": "audio/learn_more.mp3",
+      "text_sha256": "a876581e981e27085bf9b8c7d3642de43e20408da8615e4cc69e00e9192acd36"
+    }
+  },
+  "source_candidates_unchecked": [
+    "https://www.visit.istanbul/bulgarian-st-stephen-church",
+    "https://goturkiye.com/architecture/local-architectural-styles",
+    "https://tile.loc.gov/storage-services/master/gdc/gdcebookspublic/20/19/72/58/44/2019725844/2019725844.pdf#page=70"
+  ],
+  "sources_checked": [
+    "https://www.visit.istanbul/bulgarian-st-stephen-church",
+    "https://goturkiye.com/architecture/local-architectural-styles",
+    "https://tile.loc.gov/storage-services/master/gdc/gdcebookspublic/20/19/72/58/44/2019725844/2019725844.pdf#page=70"
+  ],
+  "factcheck_status": "source_reviewed_field_unverified",
+  "summary": "Болгарская Железная церковь 1898 года — архитектура из сборных металлических элементов.",
+  "where_to_listen": "У храма на берегу Золотого Рога; посмотри на металлический декор фасада.",
+  "location": {
+    "lng": 28.9497,
+    "lat": 41.0318,
+    "note": "Приблизительное положение церкви.",
+    "source": "https://en.wikipedia.org/wiki/Bulgarian_St._Stephen_Church",
+    "precision": "approx_plan"
+  },
+  "map_note": {
+    "status": "B",
+    "description": "Приблизительное положение церкви.",
+    "source": "https://en.wikipedia.org/wiki/Bulgarian_St._Stephen_Church"
+  },
+  "media": {
+    "photo": {
+      "source_url": "https://commons.wikimedia.org/wiki/File:Bulgarian_St._Stephen_Church_2022_%281%29.jpg",
+      "source_filename": "Bulgarian St. Stephen Church 2022 (1).jpg",
+      "download_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Bulgarian_St._Stephen_Church_2022_%281%29.jpg",
+      "accuracy_note": "Вид объекта; не гарантирует точного совпадения с местом прослушивания. Antoloji, CC BY-SA 4.0. https://creativecommons.org/licenses/by-sa/4.0/",
+      "author": "Antoloji",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "credit": "Antoloji / Wikimedia Commons / CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Bulgarian_St._Stephen_Church_2022_%281%29.jpg",
+      "path": "content/countries/turkey/cities/istanbul/attractions/fener-balat/points/IST-FENER-BALAT-03/photo.jpg",
+      "review_status": "candidate"
+    }
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "schema_version": 1,
+  "id": "hippodrome",
+  "title": "Ипподром Константинополя",
+  "summary": "Ось древнего стадиона, где рядом стоят египетский обелиск, греческий памятник победы, византийская колонна и османско-германский фонтан.",
+  "city_id": "istanbul",
+  "country_id": "turkey",
+  "full_program": "programs/full.json",
+  "must_see_program": "programs/must-see.json",
+  "content_status": "source_reviewed",
+  "factcheck_status": "source_reviewed_field_unverified",
+  "points": [
+    {
+      "id": "IST-HIPPODROME-01",
+      "title": "Немецкий фонтан и исчезнувший стадион",
+      "meta": "points/IST-HIPPODROME-01/meta.json"
+    },
+    {
+      "id": "IST-HIPPODROME-02",
+      "title": "Обелиск Тутмоса Третьего",
+      "meta": "points/IST-HIPPODROME-02/meta.json"
+    },
+    {
+      "id": "IST-HIPPODROME-03",
+      "title": "Змеиная колонна",
+      "meta": "points/IST-HIPPODROME-03/meta.json"
+    },
+    {
+      "id": "IST-HIPPODROME-04",
+      "title": "Каменный обелиск",
+      "meta": "points/IST-HIPPODROME-04/meta.json"
+    }
+  ],
+  "main_points": 4,
+  "optional_continuation_points": 0,
+  "content_type": "attraction",
+  "map": {
+    "center": [
+      28.9756,
+      41.0062
+    ],
+    "zoom": 18,
+    "geoPoints": {
+      "IST-HIPPODROME-01": {
+        "lng": 28.9767,
+        "lat": 41.0071,
+        "note": "Приблизительная метка у самого наружного памятника; слушайте с доступной территории рядом с ним.",
+        "source": "https://en.wikipedia.org/wiki/German_Fountain",
+        "precision": "approx_plan"
+      },
+      "IST-HIPPODROME-02": {
+        "lng": 28.975397,
+        "lat": 41.005901,
+        "note": "Приблизительная метка у самого наружного памятника; слушайте с доступной территории рядом с ним.",
+        "source": "https://vici.org/vici/20642/",
+        "precision": "approx_plan"
+      },
+      "IST-HIPPODROME-03": {
+        "lng": 28.975119,
+        "lat": 41.005646,
+        "note": "Приблизительная метка у самого наружного памятника; слушайте с доступной территории рядом с ним.",
+        "source": "https://vici.org/vici/23848/",
+        "precision": "approx_plan"
+      },
+      "IST-HIPPODROME-04": {
+        "lng": 28.974844,
+        "lat": 41.005398,
+        "note": "Приблизительная метка у самого наружного памятника; слушайте с доступной территории рядом с ним.",
+        "source": "https://vici.org/vici/23707/?lang=en",
+        "precision": "approx_plan"
+      }
+    },
+    "image": "content/countries/turkey/cities/istanbul/attractions/hippodrome/map-plan.svg",
+    "source": "https://www.openstreetmap.org/copyright",
+    "note": "Схема показывает порядок рассказов, а не физический маршрут. Метки внутри комплексов приблизительны; пользуйтесь указателями и безопасными доступными проходами.",
+    "points": {
+      "IST-HIPPODROME-01": {
+        "x": 16.67,
+        "y": 24.39
+      },
+      "IST-HIPPODROME-02": {
+        "x": 50.0,
+        "y": 24.39
+      },
+      "IST-HIPPODROME-03": {
+        "x": 83.33,
+        "y": 24.39
+      },
+      "IST-HIPPODROME-04": {
+        "x": 16.67,
+        "y": 59.76
+      }
+    },
+    "venueLabel": "Ипподром Константинополя",
+    "planKind": "ordered_route",
+    "defaultView": "live",
+    "geoCount": 4,
+    "navBounds": [
+      [
+        28.970678,
+        41.002254
+      ],
+      [
+        28.980866,
+        41.010244
+      ]
+    ],
+    "navPaddingMeters": 350,
+    "nearbyRadiusMeters": 450,
+    "archive": "content/countries/turkey/cities/istanbul/attractions/hippodrome/map.pmtiles"
+  }
+}

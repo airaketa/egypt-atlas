@@ -1,0 +1,112 @@
+{
+  "schema_version": 1,
+  "id": "basilica-cistern",
+  "title": "Цистерна Базилика",
+  "summary": "Гигантское подземное хранилище воды эпохи Юстиниана с лесом античных колонн и загадочными головами Медузы.",
+  "city_id": "istanbul",
+  "country_id": "turkey",
+  "full_program": "programs/full.json",
+  "must_see_program": "programs/must-see.json",
+  "content_status": "source_reviewed",
+  "factcheck_status": "source_reviewed_field_unverified",
+  "points": [
+    {
+      "id": "IST-BASILICA-CISTERN-01",
+      "title": "Подземный дворец воды",
+      "meta": "points/IST-BASILICA-CISTERN-01/meta.json"
+    },
+    {
+      "id": "IST-BASILICA-CISTERN-02",
+      "title": "Лес из трёхсот тридцати шести колонн",
+      "meta": "points/IST-BASILICA-CISTERN-02/meta.json"
+    },
+    {
+      "id": "IST-BASILICA-CISTERN-03",
+      "title": "Медуза Горгона",
+      "meta": "points/IST-BASILICA-CISTERN-03/meta.json"
+    },
+    {
+      "id": "IST-BASILICA-CISTERN-04",
+      "title": "Цистерна после Византии",
+      "meta": "points/IST-BASILICA-CISTERN-04/meta.json"
+    }
+  ],
+  "main_points": 4,
+  "optional_continuation_points": 0,
+  "content_type": "attraction",
+  "map": {
+    "center": [
+      28.9778,
+      41.00835
+    ],
+    "zoom": 19,
+    "geoPoints": {
+      "IST-BASILICA-CISTERN-01": {
+        "lng": 28.97781,
+        "lat": 41.0084,
+        "note": "Метка у входной зоны по координатам комплекса, а не фактическая позиция под землёй.",
+        "source": "https://www.latlong.net/place/basilica-cistern-istanbul-turkey-32611.html",
+        "precision": "approx_plan"
+      },
+      "IST-BASILICA-CISTERN-02": {
+        "lng": 28.9777,
+        "lat": 41.0083,
+        "note": "Схематическая метка внутри контура комплекса; GPS не определяет расположение подземных рядов.",
+        "source": "https://www.latlong.net/place/basilica-cistern-istanbul-turkey-32611.html",
+        "precision": "approx_plan"
+      },
+      "IST-BASILICA-CISTERN-03": {
+        "lng": 28.97758,
+        "lat": 41.00825,
+        "note": "Общая ориентировочная метка в дальнем секторе цистерны; местоположение скульптур искать по ориентиру и указателям, не посредством GPS.",
+        "source": "https://www.icvb.org.tr/wp-content/uploads/2020/07/Visitor-Guide-2024_dijital.pdf#page=10",
+        "precision": "approx_plan"
+      },
+      "IST-BASILICA-CISTERN-04": {
+        "lng": 28.97782,
+        "lat": 41.00836,
+        "note": "Схематическое положение внутри комплекса: это точка для слушания у доступного общего вида, не отдельный археологический объект.",
+        "source": "https://www.latlong.net/place/basilica-cistern-istanbul-turkey-32611.html",
+        "precision": "approx_plan"
+      }
+    },
+    "image": "content/countries/turkey/cities/istanbul/attractions/basilica-cistern/map-plan.svg",
+    "source": "https://www.openstreetmap.org/copyright",
+    "note": "Схема показывает порядок рассказов, а не физический маршрут. Метки внутри комплексов приблизительны; пользуйтесь указателями и безопасными доступными проходами.",
+    "points": {
+      "IST-BASILICA-CISTERN-01": {
+        "x": 16.67,
+        "y": 24.39
+      },
+      "IST-BASILICA-CISTERN-02": {
+        "x": 50.0,
+        "y": 24.39
+      },
+      "IST-BASILICA-CISTERN-03": {
+        "x": 83.33,
+        "y": 24.39
+      },
+      "IST-BASILICA-CISTERN-04": {
+        "x": 16.67,
+        "y": 59.76
+      }
+    },
+    "venueLabel": "Цистерна Базилика",
+    "planKind": "ordered_route",
+    "defaultView": "live",
+    "geoCount": 4,
+    "navBounds": [
+      [
+        28.973414,
+        41.005106
+      ],
+      [
+        28.981986,
+        41.011544
+      ]
+    ],
+    "navPaddingMeters": 350,
+    "nearbyRadiusMeters": 450,
+    "archive": "content/countries/turkey/cities/istanbul/attractions/basilica-cistern/map.pmtiles"
+  }
+}

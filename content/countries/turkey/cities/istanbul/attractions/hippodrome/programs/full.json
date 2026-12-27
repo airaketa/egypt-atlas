@@ -1,0 +1,15 @@
+{
+  "id": "hippodrome-full",
+  "title": "Полная экскурсия",
+  "validation": "editorial_selection_not_route_verified",
+  "estimated_narration_minutes": 3.5,
+  "editorial_notes": "Порядок рассказов предложен редакционно. Внутренние проходы и доступ к зонам не проверялись на месте.",
+  "important": "Не гарантирует доступность, физический маршрут или время переходов.",
+  "ordered_point_ids": [
+    "IST-HIPPODROME-01",
+    "IST-HIPPODROME-02",
+    "IST-HIPPODROME-03",
+    "IST-HIPPODROME-04"
+  ],
+  "optional_point_ids": []
+}

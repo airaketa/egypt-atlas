@@ -1,0 +1,63 @@
+{
+  "id": "IST-HIPPODROME-01",
+  "title": "Немецкий фонтан и исчезнувший стадион",
+  "role": "main",
+  "narrations": {
+    "main": {
+      "text": "main.txt",
+      "status": "source_reviewed",
+      "words": 110,
+      "estimated_minutes": 0.8,
+      "audio": "audio/main.mp3",
+      "text_sha256": "2f118ba8f7f4dc1870b79c77e279ef0a2a06d1812419058f1c0f0bb405678bdd"
+    },
+    "learn_more": {
+      "text": "learn_more.txt",
+      "status": "source_reviewed",
+      "words": 156,
+      "estimated_minutes": 1.2,
+      "audio": "audio/learn_more.mp3",
+      "text_sha256": "51ae8375f5879481bc972c56c4807f0b7fd6b950bb7645f8bd7f73b04a233cc1"
+    }
+  },
+  "source_candidates_unchecked": [
+    "https://www.ktb.gov.tr/genel/medya/iltanitimbrosuru-eng/istanbul_eng.pdf#page=26",
+    "https://www.az.itu.edu.tr/jfa/article/view/423",
+    "https://goturkiye.com/istanbul/hippodrome"
+  ],
+  "sources_checked": [
+    "https://www.ktb.gov.tr/genel/medya/iltanitimbrosuru-eng/istanbul_eng.pdf#page=26",
+    "https://www.az.itu.edu.tr/jfa/article/view/423",
+    "https://goturkiye.com/istanbul/hippodrome"
+  ],
+  "factcheck_status": "source_reviewed_field_unverified",
+  "summary": "Бывший вход на ипподром и дипломатический подарок кайзера Вильгельма.",
+  "where_to_listen": "У восьмигранного павильона в северной части площади.",
+  "location": {
+    "lng": 28.9767,
+    "lat": 41.0071,
+    "note": "Приблизительная метка у самого наружного памятника; слушайте с доступной территории рядом с ним.",
+    "source": "https://en.wikipedia.org/wiki/German_Fountain",
+    "precision": "approx_plan"
+  },
+  "map_note": {
+    "status": "B",
+    "description": "Приблизительная метка у самого наружного памятника; слушайте с доступной территории рядом с ним.",
+    "source": "https://en.wikipedia.org/wiki/German_Fountain"
+  },
+  "media": {
+    "photo": {
+      "source_url": "https://commons.wikimedia.org/wiki/File:German_Fountain%2C_Istanbul.jpg",
+      "source_filename": "German_Fountain,_Istanbul.jpg",
+      "download_url": "https://commons.wikimedia.org/wiki/Special:FilePath/German_Fountain%2C_Istanbul.jpg",
+      "accuracy_note": "Общий вид павильона на месте.",
+      "author": "Dennis Jarvis",
+      "license": "CC BY-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "credit": "Dennis Jarvis — «German Fountain, Istanbul.jpg», Wikimedia Commons, CC BY-SA 2.0",
+      "attribution_status": "verified",
+      "path": "content/countries/turkey/cities/istanbul/attractions/hippodrome/points/IST-HIPPODROME-01/photo.jpg",
+      "review_status": "candidate"
+    }
+  }
+}

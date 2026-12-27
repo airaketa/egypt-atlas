@@ -1,0 +1,62 @@
+{
+  "id": "IST-BOSPHORUS-KADIKOY-04",
+  "title": "Мода и исторический причал",
+  "role": "main",
+  "narrations": {
+    "main": {
+      "text": "main.txt",
+      "status": "source_reviewed",
+      "words": 118,
+      "estimated_minutes": 0.9,
+      "audio": "audio/main.mp3",
+      "text_sha256": "96c015038ca86d954cc4475731308f57ce7f52d3e9a3221ba19b44c269741f30"
+    },
+    "learn_more": {
+      "text": "learn_more.txt",
+      "status": "source_reviewed",
+      "words": 158,
+      "estimated_minutes": 1.2,
+      "audio": "audio/learn_more.mp3",
+      "text_sha256": "f4a860d69c98fa8d6681ad432e770c89476916296bcaff0f7db47df5644bb050"
+    }
+  },
+  "source_candidates_unchecked": [
+    "https://ataturkkitapligi.ibb.gov.tr/en/Kitaplik/Kutuphanelerimiz/IMM-Moda-Iskele-Library/29",
+    "https://icraat.ibb.istanbul/proje-detay/moda-iskelesi-kutuphanesini-actik/7712caa1-8b1c-44e3-876f-092fd926cca3",
+    "https://www.kadikoy.gov.tr/gecmisin-modern-mimarisi-kadikoy-ilcemiz"
+  ],
+  "sources_checked": [
+    "https://ataturkkitapligi.ibb.gov.tr/en/Kitaplik/Kutuphanelerimiz/IMM-Moda-Iskele-Library/29",
+    "https://icraat.ibb.istanbul/proje-detay/moda-iskelesi-kutuphanesini-actik/7712caa1-8b1c-44e3-876f-092fd926cca3",
+    "https://www.kadikoy.gov.tr/gecmisin-modern-mimarisi-kadikoy-ilcemiz"
+  ],
+  "factcheck_status": "source_reviewed_field_unverified",
+  "summary": "Позднеосманский причал архитектора Ведата Тека и прогулка вдоль Мраморного моря.",
+  "where_to_listen": "На набережной Моды у подхода к историческому причалу Moda İskelesi.",
+  "location": {
+    "lng": 29.02506,
+    "lat": 40.97895,
+    "note": "Приблизительный центр здания причала, не направление движения по берегу.",
+    "source": "https://www.wikidata.org/wiki/Q114871544",
+    "precision": "approx_plan"
+  },
+  "map_note": {
+    "status": "B",
+    "description": "Приблизительный центр здания причала, не направление движения по берегу.",
+    "source": "https://www.wikidata.org/wiki/Q114871544"
+  },
+  "media": {
+    "photo": {
+      "source_url": "https://commons.wikimedia.org/wiki/File:Kad%C4%B1k%C3%B6y%2C_Moda_Pier_19.05.2025_01.jpg",
+      "source_filename": "Kadıköy, Moda Pier 19.05.2025 01.jpg",
+      "download_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Kad%C4%B1k%C3%B6y%2C_Moda_Pier_19.05.2025_01.jpg",
+      "accuracy_note": "Вид объекта; не гарантирует точного совпадения с местом прослушивания. Wiki leylek, CC BY 4.0. https://creativecommons.org/licenses/by/4.0/",
+      "author": "Wiki leylek",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "credit": "Wiki leylek / Wikimedia Commons / CC BY 4.0 — https://commons.wikimedia.org/wiki/File:Kad%C4%B1k%C3%B6y%2C_Moda_Pier_19.05.2025_01.jpg",
+      "path": "content/countries/turkey/cities/istanbul/attractions/bosphorus-kadikoy/points/IST-BOSPHORUS-KADIKOY-04/photo.jpg",
+      "review_status": "candidate"
+    }
+  }
+}

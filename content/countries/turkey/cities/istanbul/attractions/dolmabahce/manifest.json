@@ -1,0 +1,112 @@
+{
+  "schema_version": 1,
+  "id": "dolmabahce",
+  "title": "Дворец Долмабахче",
+  "summary": "Последняя имперская резиденция на Босфоре: ворота, парадные интерьеры, зал церемоний и память Ататюрка.",
+  "city_id": "istanbul",
+  "country_id": "turkey",
+  "full_program": "programs/full.json",
+  "must_see_program": "programs/must-see.json",
+  "content_status": "source_reviewed",
+  "factcheck_status": "source_reviewed_field_unverified",
+  "points": [
+    {
+      "id": "IST-DOLMABAHCE-01",
+      "title": "Часовая башня и дворцовый вход",
+      "meta": "points/IST-DOLMABAHCE-01/meta.json"
+    },
+    {
+      "id": "IST-DOLMABAHCE-02",
+      "title": "Селямлык: парадная хрустальная лестница",
+      "meta": "points/IST-DOLMABAHCE-02/meta.json"
+    },
+    {
+      "id": "IST-DOLMABAHCE-03",
+      "title": "Зал церемоний Муайеде",
+      "meta": "points/IST-DOLMABAHCE-03/meta.json"
+    },
+    {
+      "id": "IST-DOLMABAHCE-04",
+      "title": "Гарем и комната Ататюрка",
+      "meta": "points/IST-DOLMABAHCE-04/meta.json"
+    }
+  ],
+  "main_points": 4,
+  "optional_continuation_points": 0,
+  "content_type": "attraction",
+  "map": {
+    "center": [
+      28.9986,
+      41.0391
+    ],
+    "zoom": 17,
+    "geoPoints": {
+      "IST-DOLMABAHCE-01": {
+        "lng": 28.996436,
+        "lat": 41.037608,
+        "note": "Положение башни; конкретный вход зависит от организации посещения.",
+        "source": "https://en.wikipedia.org/wiki/Dolmabah%C3%A7e_Clock_Tower",
+        "precision": "approx_plan"
+      },
+      "IST-DOLMABAHCE-02": {
+        "lng": 28.998,
+        "lat": 41.0386,
+        "note": "Приблизительный географический ориентир юго-западной части главного корпуса; точный зал по GPS не определяется.",
+        "source": "https://commons.wikimedia.org/wiki/Category:Dolmabah%C3%A7e_Palace",
+        "precision": "approx_plan"
+      },
+      "IST-DOLMABAHCE-03": {
+        "lng": 28.998476,
+        "lat": 41.039087,
+        "note": "Общий центр главного корпуса; не точная геолокация внутри зала.",
+        "source": "https://commons.wikimedia.org/wiki/Category:Dolmabah%C3%A7e_Palace",
+        "precision": "approx_plan"
+      },
+      "IST-DOLMABAHCE-04": {
+        "lng": 28.9994,
+        "lat": 41.0398,
+        "note": "Условное положение северо-восточной части корпуса; координаты конкретной комнаты не верифицированы.",
+        "source": "https://commons.wikimedia.org/wiki/Category:Dolmabah%C3%A7e_Palace",
+        "precision": "approx_plan"
+      }
+    },
+    "image": "content/countries/turkey/cities/istanbul/attractions/dolmabahce/map-plan.svg",
+    "source": "https://www.openstreetmap.org/copyright",
+    "note": "Схема показывает порядок рассказов, а не физический маршрут. Метки внутри комплексов приблизительны; пользуйтесь указателями и безопасными доступными проходами.",
+    "points": {
+      "IST-DOLMABAHCE-01": {
+        "x": 16.67,
+        "y": 24.39
+      },
+      "IST-DOLMABAHCE-02": {
+        "x": 50.0,
+        "y": 24.39
+      },
+      "IST-DOLMABAHCE-03": {
+        "x": 83.33,
+        "y": 24.39
+      },
+      "IST-DOLMABAHCE-04": {
+        "x": 16.67,
+        "y": 59.76
+      }
+    },
+    "venueLabel": "Дворец Долмабахче",
+    "planKind": "ordered_route",
+    "defaultView": "live",
+    "geoCount": 4,
+    "navBounds": [
+      [
+        28.992268,
+        41.034464
+      ],
+      [
+        29.003568,
+        41.042944
+      ]
+    ],
+    "navPaddingMeters": 350,
+    "nearbyRadiusMeters": 450,
+    "archive": "content/countries/turkey/cities/istanbul/attractions/dolmabahce/map.pmtiles"
+  }
+}

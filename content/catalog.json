@@ -2,7 +2,7 @@
   "schema_version": 2,
   "project": "Atlas",
   "language": "ru",
-  "content_revision": "evergreen-draft-2026-11-09",
+  "content_revision": "evergreen-atlas-2026-12-27-turkey-v1",
   "countries": [
     {
       "id": "egypt",
@@ -38,6 +38,23 @@
           ],
           "attraction_count": 3,
           "story_count": 11
+        }
+      ]
+    },
+    {
+      "id": "turkey",
+      "title": "Турция",
+      "shared_package": "turkey-common",
+      "cities": [
+        {
+          "id": "istanbul",
+          "title": "Стамбул",
+          "package_id": "turkey-istanbul",
+          "requires": [
+            "turkey-common"
+          ],
+          "attraction_count": 14,
+          "story_count": 4
         }
       ]
     }

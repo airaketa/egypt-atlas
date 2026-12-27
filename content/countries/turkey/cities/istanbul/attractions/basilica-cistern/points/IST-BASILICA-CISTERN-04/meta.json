@@ -1,0 +1,61 @@
+{
+  "id": "IST-BASILICA-CISTERN-04",
+  "title": "Цистерна после Византии",
+  "role": "main",
+  "narrations": {
+    "main": {
+      "text": "main.txt",
+      "status": "source_reviewed",
+      "words": 119,
+      "estimated_minutes": 0.9,
+      "audio": "audio/main.mp3",
+      "text_sha256": "b0b7fb815db54fdd6d440c3cfaee564ea5b7751468105ecffa66fa30ad151459"
+    },
+    "learn_more": {
+      "text": "learn_more.txt",
+      "status": "source_reviewed",
+      "words": 181,
+      "estimated_minutes": 1.4,
+      "audio": "audio/learn_more.mp3",
+      "text_sha256": "7c9e28f0992158e81f3c9bce8c2fdfe37a549d2b660db78c9851d7256af66ecd"
+    }
+  },
+  "source_candidates_unchecked": [
+    "https://yerebatansarnici.gov.tr/en/history/",
+    "https://yerebatansarnici.gov.tr/en/about-us/"
+  ],
+  "sources_checked": [
+    "https://yerebatansarnici.gov.tr/en/history/",
+    "https://yerebatansarnici.gov.tr/en/about-us/"
+  ],
+  "factcheck_status": "source_reviewed_field_unverified",
+  "summary": "Жизнь резервуара в османском городе, изучение и сохранение.",
+  "where_to_listen": "На доступном участке с последним широким видом на колонны и отражения в воде.",
+  "location": {
+    "lng": 28.97782,
+    "lat": 41.00836,
+    "note": "Схематическое положение внутри комплекса: это точка для слушания у доступного общего вида, не отдельный археологический объект.",
+    "source": "https://www.latlong.net/place/basilica-cistern-istanbul-turkey-32611.html",
+    "precision": "approx_plan"
+  },
+  "map_note": {
+    "status": "B",
+    "description": "Схематическое положение внутри комплекса: это точка для слушания у доступного общего вида, не отдельный археологический объект.",
+    "source": "https://www.latlong.net/place/basilica-cistern-istanbul-turkey-32611.html"
+  },
+  "media": {
+    "photo": {
+      "source_url": "https://commons.wikimedia.org/wiki/File:Basilica_cistern_istanbul_mirror.jpg",
+      "source_filename": "Basilica_cistern_istanbul_mirror.jpg",
+      "download_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Basilica_cistern_istanbul_mirror.jpg",
+      "accuracy_note": "Контекстный вид отражений колонн и воды.",
+      "author": "Takeaway",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "credit": "Takeaway — «Basilica cistern istanbul mirror.jpg», Wikimedia Commons, CC BY-SA 3.0",
+      "attribution_status": "verified",
+      "path": "content/countries/turkey/cities/istanbul/attractions/basilica-cistern/points/IST-BASILICA-CISTERN-04/photo.jpg",
+      "review_status": "candidate"
+    }
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "id": "IST-SULEYMANIYE-02",
+  "title": "Под центральным куполом",
+  "role": "main",
+  "narrations": {
+    "main": {
+      "text": "main.txt",
+      "status": "source_reviewed",
+      "words": 113,
+      "estimated_minutes": 0.9,
+      "audio": "audio/main.mp3",
+      "text_sha256": "3bf671b9ddd085c9ef15cf1451a85c981d8fdf846265e3ce0fdbff86f59103ea"
+    },
+    "learn_more": {
+      "text": "learn_more.txt",
+      "status": "source_reviewed",
+      "words": 149,
+      "estimated_minutes": 1.1,
+      "audio": "audio/learn_more.mp3",
+      "text_sha256": "b6979d84da11cf3736f650ffe1a4c0fe9106b82fd62c304c235fa492ff6285e5"
+    }
+  },
+  "source_candidates_unchecked": [
+    "https://www.archnet.org/sites/2024",
+    "https://www.islamicarchitecturalheritage.com/listings/suleymaniye-mosque",
+    "https://istanbuldakicamiler.com/mosques/suleymaniye-mosque/"
+  ],
+  "sources_checked": [
+    "https://www.archnet.org/sites/2024",
+    "https://www.islamicarchitecturalheritage.com/listings/suleymaniye-mosque",
+    "https://istanbuldakicamiler.com/mosques/suleymaniye-mosque/"
+  ],
+  "factcheck_status": "source_reviewed_field_unverified",
+  "summary": "Свет, купольная конструкция и пространство общей молитвы.",
+  "where_to_listen": "В доступной посетителям части молитвенного зала, при необходимости слушайте снаружи.",
+  "location": {
+    "lng": 28.9639,
+    "lat": 41.0161,
+    "note": "Ориентир на местности по положению исторического объекта; не точка входа и не навигация по комнатам.",
+    "source": "https://www.geonames.org/6947681/sueleymaniye-moschee.html",
+    "precision": "approx_plan"
+  },
+  "map_note": {
+    "status": "B",
+    "description": "Ориентир на местности по положению исторического объекта; не точка входа и не навигация по комнатам.",
+    "source": "https://www.geonames.org/6947681/sueleymaniye-moschee.html"
+  },
+  "media": {
+    "photo": {
+      "source_url": "https://commons.wikimedia.org/wiki/File:S%C3%BCleymaniye_Mosque_interior.jpg",
+      "source_filename": "Süleymaniye Mosque interior.jpg",
+      "download_url": "https://commons.wikimedia.org/wiki/Special:FilePath/S%C3%BCleymaniye_Mosque_interior.jpg",
+      "accuracy_note": "Общий интерьер молитвенного зала.",
+      "author": "İhsan Deniz Kılıçoğlu",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "credit": "İhsan Deniz Kılıçoğlu / Wikimedia Commons — CC BY-SA 3.0",
+      "path": "content/countries/turkey/cities/istanbul/attractions/suleymaniye/points/IST-SULEYMANIYE-02/photo.jpg",
+      "review_status": "candidate"
+    }
+  }
+}

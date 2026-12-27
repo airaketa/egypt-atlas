@@ -1,0 +1,128 @@
+{
+  "schema_version": 1,
+  "id": "hagia-sophia",
+  "title": "Айя-София",
+  "summary": "Купольное чудо Юстиниана, главный византийский собор и османская имперская мечеть — полторы тысячи лет истории в едином здании.",
+  "city_id": "istanbul",
+  "country_id": "turkey",
+  "full_program": "programs/full.json",
+  "must_see_program": "programs/must-see.json",
+  "content_status": "source_reviewed",
+  "factcheck_status": "source_reviewed_field_unverified",
+  "points": [
+    {
+      "id": "IST-HAGIA-SOPHIA-01",
+      "title": "Храм Святой Премудрости",
+      "meta": "points/IST-HAGIA-SOPHIA-01/meta.json"
+    },
+    {
+      "id": "IST-HAGIA-SOPHIA-02",
+      "title": "Купол, который кажется невесомым",
+      "meta": "points/IST-HAGIA-SOPHIA-02/meta.json"
+    },
+    {
+      "id": "IST-HAGIA-SOPHIA-03",
+      "title": "Деисус: лица поздней Византии",
+      "meta": "points/IST-HAGIA-SOPHIA-03/meta.json"
+    },
+    {
+      "id": "IST-HAGIA-SOPHIA-04",
+      "title": "Императорские портреты",
+      "meta": "points/IST-HAGIA-SOPHIA-04/meta.json"
+    },
+    {
+      "id": "IST-HAGIA-SOPHIA-05",
+      "title": "Османские надписи и михраб",
+      "meta": "points/IST-HAGIA-SOPHIA-05/meta.json"
+    }
+  ],
+  "main_points": 5,
+  "optional_continuation_points": 0,
+  "content_type": "attraction",
+  "map": {
+    "center": [
+      28.98005,
+      41.00856
+    ],
+    "zoom": 19,
+    "geoPoints": {
+      "IST-HAGIA-SOPHIA-01": {
+        "lng": 28.9789,
+        "lat": 41.0083,
+        "note": "Приблизительное положение объекта по плану; метка не указывает точку допуска или точную позицию внутри.",
+        "source": "https://www.archnet.org/sites/1989",
+        "precision": "approx_plan"
+      },
+      "IST-HAGIA-SOPHIA-02": {
+        "lng": 28.98006,
+        "lat": 41.00859,
+        "note": "Приблизительное положение объекта по плану; метка не указывает точку допуска или точную позицию внутри.",
+        "source": "https://www.archnet.org/sites/1989",
+        "precision": "approx_plan"
+      },
+      "IST-HAGIA-SOPHIA-03": {
+        "lng": 28.97988,
+        "lat": 41.00837,
+        "note": "Приблизительное положение объекта по плану; метка не указывает точку допуска или точную позицию внутри.",
+        "source": "https://www.sussex.ac.uk/byzantine/mosaic/view/structure/id/1",
+        "precision": "approx_plan"
+      },
+      "IST-HAGIA-SOPHIA-04": {
+        "lng": 28.9804,
+        "lat": 41.00843,
+        "note": "Приблизительное положение объекта по плану; метка не указывает точку допуска или точную позицию внутри.",
+        "source": "https://www.sussex.ac.uk/byzantine/mosaic/view/structure/id/1",
+        "precision": "approx_plan"
+      },
+      "IST-HAGIA-SOPHIA-05": {
+        "lng": 28.9803,
+        "lat": 41.00872,
+        "note": "Приблизительное положение объекта по плану; метка не указывает точку допуска или точную позицию внутри.",
+        "source": "https://www.archnet.org/sites/1989",
+        "precision": "approx_plan"
+      }
+    },
+    "image": "content/countries/turkey/cities/istanbul/attractions/hagia-sophia/map-plan.svg",
+    "source": "https://www.openstreetmap.org/copyright",
+    "note": "Схема показывает порядок рассказов, а не физический маршрут. Метки внутри комплексов приблизительны; пользуйтесь указателями и безопасными доступными проходами.",
+    "points": {
+      "IST-HAGIA-SOPHIA-01": {
+        "x": 16.67,
+        "y": 24.39
+      },
+      "IST-HAGIA-SOPHIA-02": {
+        "x": 50.0,
+        "y": 24.39
+      },
+      "IST-HAGIA-SOPHIA-03": {
+        "x": 83.33,
+        "y": 24.39
+      },
+      "IST-HAGIA-SOPHIA-04": {
+        "x": 16.67,
+        "y": 59.76
+      },
+      "IST-HAGIA-SOPHIA-05": {
+        "x": 50.0,
+        "y": 59.76
+      }
+    },
+    "venueLabel": "Айя-София",
+    "planKind": "ordered_route",
+    "defaultView": "live",
+    "geoCount": 5,
+    "navBounds": [
+      [
+        28.974733,
+        41.005156
+      ],
+      [
+        28.984567,
+        41.011864
+      ]
+    ],
+    "navPaddingMeters": 350,
+    "nearbyRadiusMeters": 450,
+    "archive": "content/countries/turkey/cities/istanbul/attractions/hagia-sophia/map.pmtiles"
+  }
+}
