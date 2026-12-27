@@ -17,15 +17,15 @@ jobs:
   validate-and-release:
     if: github.ref == 'refs/heads/atlas/istanbul-release-validated'
     runs-on: ubuntu-latest
-    timeout-minutes: 115
+    timeout-minutes: 355
     env:
       GH_TOKEN: ${{ github.token }}
       SOURCE_SHA: da8fcb0b3a99be18532f84b5039f38fb309424db
       EXPECTED_MAIN: c639e2850dbce43d02762dc9faf0964b06c059a1
-      AUDIO_RUN: "52164980014"
-      AUDIO_SHA: f0e684bad27ecff40c41f473d24cc6edaad7aa67
-      PREP_RUN: "52165262448"
-      PREP_SHA: c6d73eae7a5a943df374601373eb5089140b3514
+      AUDIO_RUN: "52171447474"
+      AUDIO_SHA: f5754ab93a979f07ec7e077ba2a1fd993a39ae40
+      PREP_RUN: "52171399693"
+      PREP_SHA: c46137dec9bcd3620feb95b18dce4ad952d357df
       PYTHONUTF8: "1"
     steps:
       - uses: actions/checkout@v4
@@ -41,7 +41,7 @@ jobs:
         with:
           python-version: '3.12'
       - name: Wait for the two pinned preparation workflows
-        timeout-minutes: 95
+        timeout-minutes: 335
         run: |
           set -euo pipefail
           while true; do
@@ -60,7 +60,7 @@ jobs:
               fi
             done
             [ "$READY" = 2 ] && break
-            sleep 60
+            sleep 120
           done
       - name: Download the pinned verified artifacts
         run: |
