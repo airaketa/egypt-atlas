@@ -51,8 +51,6 @@ jobs:
           a=np.concatenate([blocks[0],np.zeros(sr//2,dtype=np.float32),blocks[1]])
           wav=out/"tiny-female.wav"
           sf.write(wav,np.clip(a,-1,1),sr,subtype="PCM_16")
-          subprocess.run(["ffmpeg","-nostdin","-hide_banner","-loglevel","error","-i",str(wav),"-af","loudnorm=I=-20:TP=-1.5:LRA=7","-ar","24000","-b:a","96k",str(out/"tiny-female.mp3")],check=True)
-          wav.unlink()
           print("Verified pilot duration:",len(a)/sr,"seconds")
           (out/"manifest.json").write_text(json.dumps({"model":"egnch/tiny-voca-ru","voice":"F","stress":"full","input":excerpts,"duration_sec":len(a)/sr},ensure_ascii=False,indent=2),encoding="utf-8")
           PY
