@@ -1,0 +1,166 @@
+name: Publish preflight-verified Istanbul release
+'on':
+  push:
+    branches: ["atlas/istanbul-tiny-publish"]
+    paths:
+      - .github/workflows/istanbul-tiny-publish.yml
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: istanbul-tiny-release-publication
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/atlas/istanbul-tiny-publish'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      GH_TOKEN: ${{ github.token }}
+      SOURCE_SHA: "9bcb6a04c25e743111d897ff73e08450d48eccc3"
+      EXPECTED_MAIN: "c639e2850dbce43d02762dc9faf0964b06c059a1"
+      PREFLIGHT_RUN: "52238047367"
+      PREFLIGHT_SHA: "12e7f72a96231fe735505ddf66c2a069647d144e"
+      PREFLIGHT_ARTIFACT_ID: "18027151126"
+      PREFLIGHT_ARTIFACT_DIGEST: "sha256:6bf20dcb357cbf2048254a4f44e66dec821b3480a940ab800dbae7d83a893b54"
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.SOURCE_SHA }}
+          path: atlas-source
+          fetch-depth: 0
+          persist-credentials: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Require the explicit successful preflight run and its artifact
+        run: |
+          set -euo pipefail
+          STATE="$(gh run view "$PREFLIGHT_RUN" --repo "$GITHUB_REPOSITORY" --json status,conclusion,headSha)"
+          test "$(jq -r .headSha <<<"$STATE")" = "$PREFLIGHT_SHA"
+          test "$(jq -r .status <<<"$STATE")" = completed
+          test "$(jq -r .conclusion <<<"$STATE")" = success
+          mkdir -p staging/release
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$PREFLIGHT_RUN/artifacts?per_page=100" > staging/preflight-artifacts.json
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          x=json.loads(Path("staging/preflight-artifacts.json").read_text())
+          a=[a for a in x["artifacts"] if a["name"]=="validated-atlas-media" and not a["expired"]]
+          assert len(a)==1 and str(a[0]["id"])==os.environ["PREFLIGHT_ARTIFACT_ID"]
+          assert a[0]["digest"]==os.environ["PREFLIGHT_ARTIFACT_DIGEST"]
+          PY
+          gh run download "$PREFLIGHT_RUN" --repo "$GITHUB_REPOSITORY" --name validated-atlas-media --dir staging/release
+      - name: Reverify archive digest, source and strict validation receipt
+        id: verify
+        run: |
+          set -euo pipefail
+          test "$(git -C atlas-source rev-parse HEAD)" = "$SOURCE_SHA"
+          test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq '.object.sha')" = "$EXPECTED_MAIN"
+          git -C atlas-source merge-base --is-ancestor "$EXPECTED_MAIN" "$SOURCE_SHA"
+          gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/releases?per_page=100" > staging/releases.json
+          python - <<'PY'
+          import hashlib,json,os,re,zipfile
+          from pathlib import Path
+          root=Path("staging/release")
+          plan=json.loads((root/"publication-plan.json").read_text())
+          summary=json.loads((root/"atlas-media-summary.json").read_text())
+          build=json.loads((root/"build-info.json").read_text())
+          assert plan["format"]=="atlas-publication-plan-v1"
+          assert plan["source_sha"]==summary["source_sha"]==build["git_commit"]==os.environ["SOURCE_SHA"]
+          assert plan["expected_main"]==os.environ["EXPECTED_MAIN"]
+          assert summary["status"]=="complete_verified_release" and summary["egypt_source_identical"] is True
+          assert summary["egypt_files_preserved"]==314 and summary["turkey_media_files"]==189
+          assert summary["voice"]=="tiny-voca-ru/F"
+          assert summary["turkey_audio_count"]==118 and summary["turkey_audio_sections"]==462
+          assert summary["turkey_words"]==16805 and summary["turkey_manual_accents"]==844
+          assert summary["media_files"]==build["media_files"]==503 and summary["missing"]==[] and build["media_missing"]==0
+          assert summary["content_revision"]==build["content_revision"]
+          tag=plan["tag"]
+          assert re.fullmatch(r"media-v[0-9]+",tag) and tag==build["media_release"]
+          releases=[r for page in json.loads(Path("staging/releases.json").read_text()) for r in page]
+          media=[r for r in releases if re.fullmatch(r"media-v[0-9]+(?:\.[0-9]+)*",r["tag_name"])]
+          previous=max([r for r in media if not r["draft"] and not r["prerelease"]],key=lambda r:r["published_at"])
+          assert previous["id"]==plan["previous_release_id"] and previous["tag_name"]==plan["previous_tag"]==summary["egypt_tag"]
+          assert not any(r["tag_name"]==tag for r in media), "New release tag already exists"
+          old=[a for a in previous["assets"] if a["name"]=="atlas-media.zip"]
+          assert len(old)==1 and old[0]["id"]==plan["previous_asset_id"]
+          assert plan["previous_asset_digest"]==summary["egypt_archive_sha256"]
+          if old[0].get("digest"): assert old[0]["digest"]=="sha256:"+plan["previous_asset_digest"]
+          p=root/"atlas-media.zip"
+          assert p.stat().st_size==plan["archive_bytes"]==summary["archive_bytes"]
+          with p.open("rb") as f: digest=hashlib.file_digest(f,"sha256").hexdigest()
+          assert digest==plan["archive_sha256"]==summary["archive_sha256"]
+          with zipfile.ZipFile(p) as z:
+              m=json.loads(z.read("media-package.json"))
+              assert m["format"]==3 and m["missing"]==[] and len(m["files"])==503
+              assert m["content_revision"]==summary["content_revision"]
+              assert m["narration_profiles"]["turkey"]=="tiny-voca-ru/F"
+              assert z.testzip() is None
+          with open(os.environ["GITHUB_OUTPUT"],"a") as f:
+              f.write("tag="+tag+"\n"+"archive_sha256="+digest+"\n")
+          print("Release receipt verified:",tag,digest)
+          PY
+          TAG="$(jq -r .tag staging/release/publication-plan.json)"
+          if git -C atlas-source show-ref --verify --quiet "refs/tags/$TAG"; then
+            echo "Release tag already exists; stopping before publication"; exit 1
+          fi
+      - name: Create draft release and verify its exact uploaded asset
+        env:
+          RELEASE_TAG: ${{ steps.verify.outputs.tag }}
+          ARCHIVE_SHA: ${{ steps.verify.outputs.archive_sha256 }}
+        run: |
+          set -euo pipefail
+          test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq '.object.sha')" = "$EXPECTED_MAIN"
+          gh release create "$RELEASE_TAG" staging/release/atlas-media.zip \
+            --repo "$GITHUB_REPOSITORY" --draft --target "$SOURCE_SHA" \
+            --title "$RELEASE_TAG — Istanbul" \
+            --notes "Turkey / Istanbul: 14 attractions, 55 points, 118 Russian narration tracks. Tiny Voca Russian female F voice (ONNX, egnch/tiny-voca-ru: https://huggingface.co/egnch/tiny-voca-ru; model/code Apache-2.0, bundled ruaccent MIT) generated from the reviewed Atlas scripts. Existing Egypt media preserved byte for byte. Verified strict complete build."
+          gh release view "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --json isDraft,assets,targetCommitish > staging/draft.json
+          python - <<'PY'
+          import hashlib,json,os
+          from pathlib import Path
+          x=json.loads(Path("staging/draft.json").read_text())
+          assert x["isDraft"] and x["targetCommitish"]==os.environ["SOURCE_SHA"]
+          assets=[a for a in x["assets"] if a["name"]=="atlas-media.zip"]
+          p=Path("staging/release/atlas-media.zip")
+          assert len(assets)==1 and assets[0]["size"]==p.stat().st_size
+          with p.open("rb") as f: digest=hashlib.file_digest(f,"sha256").hexdigest()
+          assert digest==os.environ["ARCHIVE_SHA"]
+          if assets[0].get("digest"):
+              assert assets[0]["digest"]=="sha256:"+digest
+              print("Draft asset verified by server digest:",digest)
+          else:
+              Path("staging/verify-draft-download").touch()
+          PY
+          if test -f staging/verify-draft-download; then
+            mkdir staging/draft-download
+            gh release download "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --pattern atlas-media.zip --dir staging/draft-download
+            echo "$ARCHIVE_SHA  staging/draft-download/atlas-media.zip" | sha256sum --check
+          fi
+      - name: Fast-forward main, publish verified draft, dispatch normal Pages deployment
+        env:
+          RELEASE_TAG: ${{ steps.verify.outputs.tag }}
+        run: |
+          set -euo pipefail
+          test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq '.object.sha')" = "$EXPECTED_MAIN"
+          # No force push, deleting files, or editing an existing release.
+          git -C atlas-source push origin "$SOURCE_SHA:refs/heads/main"
+          test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq '.object.sha')" = "$SOURCE_SHA"
+          gh release edit "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --draft=false --latest
+          gh release view "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --json isDraft,url,tagName,targetCommitish > staging/published.json
+          python - <<'PY'
+          import json,os
+          from pathlib import Path
+          x=json.loads(Path("staging/published.json").read_text())
+          assert not x["isDraft"] and x["tagName"]==os.environ["RELEASE_TAG"] and x["targetCommitish"]==os.environ["SOURCE_SHA"]
+          print(x)
+          PY
+          gh workflow run pages.yml --repo "$GITHUB_REPOSITORY" --ref main
