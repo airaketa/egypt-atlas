@@ -28,7 +28,7 @@
       "audio_text_path": "stories/episodes/TUR-C01.txt",
       "words": 186,
       "estimated_min_at_130_wpm": 1.4,
-      "tts_profile": "ru-RU-SvetlanaNeural",
+      "tts_profile": "tiny-voca-ru/F",
       "content_status": "source_reviewed",
       "dynamic_information": false,
       "source_candidates_unchecked": [
@@ -58,7 +58,7 @@
       "audio_text_path": "stories/episodes/TUR-C02.txt",
       "words": 188,
       "estimated_min_at_130_wpm": 1.4,
-      "tts_profile": "ru-RU-SvetlanaNeural",
+      "tts_profile": "tiny-voca-ru/F",
       "content_status": "source_reviewed",
       "dynamic_information": false,
       "source_candidates_unchecked": [
@@ -88,7 +88,7 @@
       "audio_text_path": "stories/episodes/TUR-C03.txt",
       "words": 188,
       "estimated_min_at_130_wpm": 1.4,
-      "tts_profile": "ru-RU-SvetlanaNeural",
+      "tts_profile": "tiny-voca-ru/F",
       "content_status": "source_reviewed",
       "dynamic_information": false,
       "source_candidates_unchecked": [
@@ -118,7 +118,7 @@
       "audio_text_path": "stories/episodes/TUR-C04.txt",
       "words": 183,
       "estimated_min_at_130_wpm": 1.4,
-      "tts_profile": "ru-RU-SvetlanaNeural",
+      "tts_profile": "tiny-voca-ru/F",
       "content_status": "source_reviewed",
       "dynamic_information": false,
       "source_candidates_unchecked": [

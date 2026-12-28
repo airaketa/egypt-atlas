@@ -246,6 +246,7 @@ class ContentTree:
                         title=f"{point.meta['title']} · {('Основной рассказ' if narration_id == 'main' else 'Хочу узнать больше')}",
                         package_id=point.attraction.city.manifest["id"],
                         pronunciation_id=point.meta["id"],
+                        voice=point.attraction.city.country.manifest.get("tts_profile", DEFAULT_VOICE),
                     )
                 )
         ids = [track.id for track in tracks]

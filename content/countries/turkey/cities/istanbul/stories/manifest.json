@@ -34,7 +34,7 @@
       "audio_text_path": "stories/episodes/IST-C01.txt",
       "words": 196,
       "estimated_min_at_130_wpm": 1.5,
-      "tts_profile": "ru-RU-SvetlanaNeural",
+      "tts_profile": "tiny-voca-ru/F",
       "content_status": "source_reviewed",
       "dynamic_information": false,
       "source_candidates_unchecked": [
@@ -64,7 +64,7 @@
       "audio_text_path": "stories/episodes/IST-C02.txt",
       "words": 184,
       "estimated_min_at_130_wpm": 1.4,
-      "tts_profile": "ru-RU-SvetlanaNeural",
+      "tts_profile": "tiny-voca-ru/F",
       "content_status": "source_reviewed",
       "dynamic_information": false,
       "source_candidates_unchecked": [
@@ -96,7 +96,7 @@
       "audio_text_path": "stories/episodes/IST-C03.txt",
       "words": 188,
       "estimated_min_at_130_wpm": 1.4,
-      "tts_profile": "ru-RU-SvetlanaNeural",
+      "tts_profile": "tiny-voca-ru/F",
       "content_status": "source_reviewed",
       "dynamic_information": false,
       "source_candidates_unchecked": [
@@ -128,7 +128,7 @@
       "audio_text_path": "stories/episodes/IST-P01.txt",
       "words": 187,
       "estimated_min_at_130_wpm": 1.4,
-      "tts_profile": "ru-RU-SvetlanaNeural",
+      "tts_profile": "tiny-voca-ru/F",
       "content_status": "source_reviewed",
       "dynamic_information": false,
       "source_candidates_unchecked": [

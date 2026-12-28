@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build a resumable, pronunciation-marked Istanbul narration queue (no network).
-Sound's saved voice is selected interactively; the private voice ID is not committed.
-The source MP3 manifests and the existing Edge generator are left unchanged.
+The pronunciation queue supplies the verified source text and section cuts to Tiny Voca.
+Its name/format is retained for compatibility with the original narration queue.
 """
 from __future__ import annotations
 import argparse

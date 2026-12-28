@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate every Atlas narration discovered in content/ with one command."""
+"""Generate Atlas Edge narrations. Tiny Voca narrations use the local Turkey workflow."""
 
 from __future__ import annotations
 
@@ -102,6 +102,8 @@ def select_tracks(tracks, value: str):
 
 
 async def render(edge_tts, track) -> float:
+    if track.voice.startswith("tiny-voca-ru/"):
+        raise ValueError("Tiny Voca narration is not an Edge voice; use the Turkey-specific generator.")
     raw_text = track.text
     tts_text = prepare_tts_text(track.pronunciation_id, raw_text)
     track.output.parent.mkdir(parents=True, exist_ok=True)
@@ -128,6 +130,11 @@ async def run(argv=None) -> int:
     tree = ContentTree()
     all_tracks = list(tree.audio_tracks())
     selected = all_tracks if args.all or not args.only else select_tracks(all_tracks, args.only)
+    if not args.verify and any(t.voice.startswith("tiny-voca-ru/") for t in selected):
+        print("В выбранных записях есть Tiny Voca (Турция). Этот скрипт вызывает только Edge TTS.")
+        print("Для Египта запусти с --only egypt; для Турции используй локальный Tiny Voca генератор.")
+        print("Ни одной записи не изменено.")
+        return 2
     status = load_status()
     for track in all_tracks:
         status.setdefault(track.id, {"status": "not_started"})

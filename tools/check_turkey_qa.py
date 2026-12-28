@@ -20,7 +20,7 @@ from content_model import ContentTree, ROOT
 
 COUNTRY = "turkey"
 CITY = "istanbul"
-VOICE = "ru-RU-SvetlanaNeural"
+VOICE = "tiny-voca-ru/F"
 EXPECTED_COUNTS = {"attractions": 14, "points": 55, "stories": 8, "audio": 118}
 WPM = 130
 PRICE = re.compile(
@@ -154,6 +154,7 @@ def main() -> int:
     check(country.manifest.get("scope") == "country" and country.manifest.get("content_type") == "country",
           "Turkey: wrong scope/content_type")
     check(country.manifest.get("language") == "ru", "Turkey: wrong language")
+    check(country.manifest.get("tts_profile") == VOICE, "Turkey: narrator profile mismatch")
     check(country.manifest.get("id") == "turkey-common", "Turkey: wrong package ID")
     check(city.manifest.get("scope") == "city" and city.manifest.get("country_id") == COUNTRY,
           "Istanbul: wrong city scope")

@@ -3,7 +3,7 @@
   "language": "ru",
   "revision": "istanbul-pronunciation-2026-12-27-v1",
   "content_revision": "evergreen-atlas-2026-12-27-turkey-v2-qa",
-  "voice_label": "Documentary female narrator (option 2; selected in Sound; no private voice ID)",
+  "voice_label": "Tiny Voca Russian female narrator F (local ONNX, full stress)",
   "status": "Editorial pronunciation hints, not proof of audible fidelity. No source text changes.",
   "global_words": {
     "абдул-азиза": "абду́л-ази́за",

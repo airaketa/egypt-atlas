@@ -5,6 +5,7 @@
   "country_id": "turkey",
   "title": "Турция · общий контент",
   "language": "ru",
+  "tts_profile": "tiny-voca-ru/F",
   "revision": "istanbul-2026-12-27-source-v2-qa",
   "type": "content-only",
   "install_policy": "shared_dependency_install_once",
