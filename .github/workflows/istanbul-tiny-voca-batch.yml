@@ -1,0 +1,67 @@
+name: Istanbul Tiny Voca verified audio batch
+'on':
+  push:
+    branches: ["atlas/istanbul-tiny-voca-batch"]
+    paths:
+      - tools/generate_istanbul_tiny_voca.py
+      - .github/workflows/istanbul-tiny-voca-batch.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: istanbul-tiny-voca-batch
+  cancel-in-progress: false
+jobs:
+  render:
+    if: github.ref == 'refs/heads/atlas/istanbul-tiny-voca-batch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      PYTHONUTF8: "1"
+      PYTHONUNBUFFERED: "1"
+      OMP_NUM_THREADS: "4"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install free local synthesis and validation dependencies
+        run: python -m pip install --disable-pip-version-check "tiny-voca-ru[onnx]==0.2.3" soundfile imageio-ffmpeg==0.6.0 mutagen==1.47.0
+      - name: Check reviewed content and pronunciation queue
+        run: |
+          python tools/check_turkey_qa.py
+          python tools/prepare_turkey_sound_queue.py --out /tmp/istanbul-queue.json
+      - name: Synthesize and validate every narration
+        id: synth
+        run: python tools/generate_istanbul_tiny_voca.py --queue /tmp/istanbul-queue.json --out tts-artifacts
+      - name: Require complete audio overlay
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          x=json.loads(Path("tts-artifacts/summary.json").read_text(encoding="utf-8"))
+          assert x["voice"]=="tiny-voca-ru/F"
+          assert x["complete"] and x["expected_count"]==x["ready_count"]==118 and x["missing"]==[]
+          assert x["total_sections"]==462 and x["total_words"]==16805 and x["total_accents"]==844
+          assert Path("tts-artifacts/egypt-atlas-turkey-audio-118.zip").stat().st_size>10_000_000
+          print("All 118 tracks passed local synthesis and verification.")
+          PY
+      - name: Upload release-ready verified Istanbul audio overlay
+        uses: actions/upload-artifact@v4
+        with:
+          name: istanbul-audio-overlay
+          path: tts-artifacts/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
+      - name: Preserve partial results if any section failed
+        if: ${{ always() && !cancelled() && steps.synth.outcome == 'failure' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: istanbul-tiny-voca-partial
+          path: tts-artifacts/
+          if-no-files-found: warn
+          compression-level: 0
+          retention-days: 7
