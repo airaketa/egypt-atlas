@@ -1,0 +1,168 @@
+name: Istanbul Tiny Voca release preflight
+'on':
+  push:
+    branches: ["atlas/istanbul-tiny-release-preflight"]
+    paths:
+      - .github/workflows/istanbul-tiny-validated-preflight.yml
+      - tools/assemble_istanbul_release.py
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: istanbul-tiny-release-preflight
+  cancel-in-progress: false
+
+jobs:
+  assemble:
+    if: github.ref == 'refs/heads/atlas/istanbul-tiny-release-preflight'
+    runs-on: ubuntu-latest
+    timeout-minutes: 65
+    env:
+      GH_TOKEN: ${{ github.token }}
+      SOURCE_SHA: "9bcb6a04c25e743111d897ff73e08450d48eccc3"
+      EXPECTED_MAIN: "c639e2850dbce43d02762dc9faf0964b06c059a1"
+      AUDIO_RUN: "52237699611"
+      AUDIO_SHA: "20c2fc36d88209f371c6895152488a099a9b5b33"
+      PREP_RUN: "52171399693"
+      PREP_SHA: "c46137dec9bcd3620feb95b18dce4ad952d357df"
+      PREP_ARTIFACT: "18000173421"
+      PREP_ARTIFACT_DIGEST: "sha256:f0b827f2b0873dc19c6341c15f23b35ae15915ec56d4363bf109adc04400c5c4"
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.SOURCE_SHA }}
+          path: atlas-source
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Wait for the two pinned preparation workflows
+        timeout-minutes: 60
+        run: |
+          set -euo pipefail
+          while true; do
+            READY=0
+            for ITEM in "$AUDIO_RUN:$AUDIO_SHA" "$PREP_RUN:$PREP_SHA"; do
+              ID="${ITEM%%:*}"
+              SHA="${ITEM#*:}"
+              STATE="$(gh run view "$ID" --repo "$GITHUB_REPOSITORY" --json status,conclusion,headSha)"
+              test "$(jq -r .headSha <<<"$STATE")" = "$SHA"
+              STATUS="$(jq -r .status <<<"$STATE")"
+              CONCLUSION="$(jq -r .conclusion <<<"$STATE")"
+              echo "$ID $STATUS $CONCLUSION"
+              if [ "$STATUS" = completed ]; then
+                test "$CONCLUSION" = success || { echo "Upstream workflow $ID did not succeed; no release"; exit 1; }
+                READY=$((READY + 1))
+              fi
+            done
+            [ "$READY" = 2 ] && break
+            sleep 25
+          done
+      - name: Download the exact artifacts from the validated runs
+        run: |
+          set -euo pipefail
+          mkdir -p staging/audio staging/prep staging/release
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$PREP_RUN/artifacts?per_page=100" > staging/prep-artifacts.json
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$AUDIO_RUN/artifacts?per_page=100" > staging/audio-artifacts.json
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          prep = json.loads(Path("staging/prep-artifacts.json").read_text())["artifacts"]
+          audio = json.loads(Path("staging/audio-artifacts.json").read_text())["artifacts"]
+          p = [a for a in prep if a["name"]=="istanbul-media-prep" and not a["expired"]]
+          a = [x for x in audio if x["name"]=="istanbul-audio-overlay" and not x["expired"]]
+          assert len(p)==len(a)==1, "Missing or ambiguous pinned artifacts"
+          assert str(p[0]["id"])==os.environ["PREP_ARTIFACT"] and p[0].get("digest")==os.environ["PREP_ARTIFACT_DIGEST"]
+          assert a[0]["size_in_bytes"]>10_000_000 and a[0].get("digest","").startswith("sha256:")
+          Path("staging/release/upstream-artifacts.json").write_text(json.dumps({
+              "prep_run": int(os.environ["PREP_RUN"]), "prep_sha": os.environ["PREP_SHA"], "prep_artifact": p[0]["id"],
+              "prep_artifact_digest": p[0]["digest"], "audio_run": int(os.environ["AUDIO_RUN"]), "audio_sha": os.environ["AUDIO_SHA"],
+              "audio_artifact": a[0]["id"], "audio_artifact_digest": a[0]["digest"]
+          }, indent=2)+"\n")
+          print("Pinned artifacts:", p[0]["id"], a[0]["id"])
+          PY
+          gh run download "$AUDIO_RUN" --repo "$GITHUB_REPOSITORY" --name istanbul-audio-overlay --dir staging/audio
+          gh run download "$PREP_RUN" --repo "$GITHUB_REPOSITORY" --name istanbul-media-prep --dir staging/prep
+          test -s staging/audio/egypt-atlas-turkey-audio-118.zip
+          test -s staging/prep/atlas-media-prep.zip
+      - name: Assemble and verify every declared media asset
+        run: |
+          set -euo pipefail
+          python -m pip install --disable-pip-version-check mutagen==1.47.0
+          python tools/assemble_istanbul_release.py --source-root atlas-source --prep staging/prep/atlas-media-prep.zip --audio staging/audio/egypt-atlas-turkey-audio-118.zip --out staging/release/atlas-media.zip
+          test -s staging/release/atlas-media.zip
+      - name: Resolve publication tag; verify main and the previous release have not moved
+        id: version
+        run: |
+          set -euo pipefail
+          test "$(git -C atlas-source rev-parse HEAD)" = "$SOURCE_SHA"
+          test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq '.object.sha')" = "$EXPECTED_MAIN"
+          git -C atlas-source merge-base --is-ancestor "$EXPECTED_MAIN" "$SOURCE_SHA"
+          gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/releases?per_page=100" > staging/releases.json
+          python - <<'PY'
+          import hashlib, json, os, re, zipfile
+          from pathlib import Path
+          releases=[r for page in json.loads(Path("staging/releases.json").read_text()) for r in page]
+          media=[r for r in releases if re.fullmatch(r"media-v[0-9]+(?:\.[0-9]+)*", r["tag_name"])]
+          published=[r for r in media if not r["draft"] and not r["prerelease"]]
+          assert published, "No previous media release"
+          latest=max(published,key=lambda r:r["published_at"])
+          with zipfile.ZipFile("staging/prep/atlas-media-prep.zip") as z:
+              prep=json.loads(z.read("media-prep-index.json"))
+          assert latest["tag_name"]==prep["egypt_tag"], "Previous media release changed"
+          old_assets=[a for a in latest["assets"] if a["name"]=="atlas-media.zip"]
+          assert len(old_assets)==1
+          if old_assets[0].get("digest"):
+              assert old_assets[0]["digest"]=="sha256:"+prep["egypt_archive_sha256"]
+          tag="media-v"+str(1+max(int(r["tag_name"].split("-v")[1].split(".")[0]) for r in media))
+          summary=json.loads(Path("staging/release/atlas-media-summary.json").read_text())
+          assert summary["source_sha"]==os.environ["SOURCE_SHA"]
+          p=Path("staging/release/atlas-media.zip")
+          assert summary["archive_bytes"]==p.stat().st_size
+          with p.open("rb") as f: assert summary["archive_sha256"]==hashlib.file_digest(f,"sha256").hexdigest()
+          plan={"format":"atlas-publication-plan-v1","tag":tag,"source_sha":os.environ["SOURCE_SHA"],
+                "expected_main":os.environ["EXPECTED_MAIN"],"previous_release_id":latest["id"],"previous_tag":latest["tag_name"],
+                "previous_asset_id":old_assets[0]["id"],"previous_asset_digest":prep["egypt_archive_sha256"],
+                "archive_bytes":summary["archive_bytes"],"archive_sha256":summary["archive_sha256"]}
+          Path("staging/release/publication-plan.json").write_text(json.dumps(plan,indent=2)+"\n")
+          with open(os.environ["GITHUB_OUTPUT"], "a") as f: f.write(f"tag={tag}\n")
+          print("Validated proposed release tag:", tag)
+          PY
+      - name: Strict site build and source checks (no publication)
+        env:
+          RELEASE_TAG: ${{ steps.version.outputs.tag }}
+        run: |
+          set -euo pipefail
+          test -n "$RELEASE_TAG"
+          if git -C atlas-source show-ref --verify --quiet "refs/tags/$RELEASE_TAG"; then
+            echo "Release tag already exists"; exit 1
+          fi
+          cd atlas-source
+          python tools/check_turkey_qa.py
+          python tools/self_check.py
+          node --check app.js
+          node --check map-logic.js
+          GITHUB_SHA="$SOURCE_SHA" python tools/build_site.py --media ../staging/release/atlas-media.zip --out _site --require-complete --release-tag "$RELEASE_TAG"
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          x=json.loads(Path("_site/content-data/build-info.json").read_text())
+          assert x["media_files"]==503 and x["media_missing"]==0 and x["git_commit"], x
+          Path("../staging/release/build-info.json").write_text(json.dumps(x,indent=2)+"\n")
+          print(x)
+          PY
+      - name: Upload completed preflight evidence (read-only validation)
+        uses: actions/upload-artifact@v4
+        with:
+          name: validated-atlas-media
+          path: staging/release/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
