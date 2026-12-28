@@ -1,4 +1,4 @@
-name: Tiny Voca Russian narration pilot (PCM fix)
+name: Tiny Voca Russian narration pilot (direct WAV)
 'on':
   push:
     branches: ["atlas/istanbul-tiny-voca-fixed-pilot"]
