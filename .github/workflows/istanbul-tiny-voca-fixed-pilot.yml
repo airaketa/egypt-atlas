@@ -1,13 +1,13 @@
 name: Tiny Voca Russian narration pilot (direct WAV)
 'on':
   push:
-    branches: ["atlas/istanbul-tiny-voca-fixed-pilot"]
+    branches: ["atlas/istanbul-tiny-voca-wav-pilot"]
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
   tiny:
-    if: github.ref == 'refs/heads/atlas/istanbul-tiny-voca-fixed-pilot'
+    if: github.ref == 'refs/heads/atlas/istanbul-tiny-voca-wav-pilot'
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:
